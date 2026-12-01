@@ -15,6 +15,7 @@
 :root{
   --night:#12141c; --ink:#1b1f2c; --ink2:#262b3b; --silver:#dfe3ea; --fog:#8d97ab; --navy:#2b3d6b;
   --accent:#8d97ab; --tone:rgba(0,0,0,0);
+  --tx2:#a3a9b8; --hair:rgba(223,227,234,.1); --hair2:rgba(223,227,234,.18); --r:8px; --r2:12px;   /* v1.22: 화면 공통 값 — 모서리 8/12, 헤어라인, 보조 글자색 */
   --serif:"Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif;
   --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --happy:#d9a566; --sad:#6f8fb8; --bad:#b4565c; --true:#9a82c9;
@@ -28,23 +29,30 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .screen{position:absolute;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 
 /* ---------- title ---------- */
-#title{display:flex;overflow:auto;background:
-  radial-gradient(120% 90% at 20% 10%,#2a3250 0%,transparent 55%),
-  radial-gradient(90% 80% at 90% 100%,#1f2438 0%,transparent 60%),var(--night)}
-.tframe{margin:auto;position:relative;width:min(92vw,560px);padding:clamp(28px,6vh,56px) clamp(24px,6vw,52px)}
-.tframe::before,.tframe::after,.tframe i::before,.tframe i::after{content:"";position:absolute;width:28px;height:28px;border:2px solid var(--silver);opacity:.8}
+#title{display:flex;overflow:auto;background:var(--night)}
+.tframe{margin:auto;position:relative;width:min(92vw,520px);padding:clamp(32px,6vh,48px) clamp(24px,6vw,48px)}
+.tframe::before,.tframe::after,.tframe i::before,.tframe i::after{content:"";position:absolute;width:24px;height:24px;border:1.5px solid var(--silver);opacity:.55}
 .tframe::before{top:0;left:0;border-right:0;border-bottom:0}
 .tframe::after{top:0;right:0;border-left:0;border-bottom:0}
 .tframe i::before{bottom:0;left:0;border-right:0;border-top:0}
 .tframe i::after{bottom:0;right:0;border-left:0;border-top:0}
-.tframe h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,10vw,64px);letter-spacing:.04em;line-height:1.15}
-.tframe .en{font-family:var(--sans);font-weight:300;color:var(--fog);letter-spacing:.18em;margin-top:8px;font-size:13px}
-.tmenu{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin-top:clamp(24px,6vh,48px)}
-.tmenu button{text-align:left;padding:12px 4px;font-size:17px;border-bottom:1px solid rgba(223,227,234,.12);display:flex;justify-content:space-between;align-items:baseline}
-.tmenu button small{color:var(--fog);font-size:12px}
-.tmenu button:hover:not(:disabled){background:rgba(223,227,234,.06)}
-.tmenu button:disabled{color:#5b6376;cursor:default}
-.src{position:absolute;left:16px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:11px;color:#5b6376}
+.tframe h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,10vw,60px);letter-spacing:0;line-height:1.2}
+.tframe .en{font-family:var(--sans);font-weight:400;color:var(--tx2);margin-top:8px;font-size:14px}
+.tprim{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:clamp(32px,6vh,48px)}
+.tprim button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:48px;padding:8px 12px;border-radius:var(--r);font-size:16px;border:1px solid var(--hair2);transition:background-color .15s,border-color .15s}
+.tprim button small{font-size:12px;color:var(--tx2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bNew{background:#eef0f5;color:var(--night);border-color:#eef0f5;font-weight:500}
+#bNew:hover{background:#fff}
+#bCont{background:rgba(223,227,234,.06);color:var(--silver)}
+#bCont:hover:not(:disabled){background:rgba(223,227,234,.12);border-color:rgba(223,227,234,.3)}
+#bCont:disabled{background:none;color:#7a8296;border-color:var(--hair);cursor:default}
+.tmenu{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin-top:16px}
+.tmenu button{text-align:left;min-height:44px;padding:0 8px;font-size:15px;border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center;transition:background-color .15s,box-shadow .15s}
+.tmenu button small{color:var(--tx2);font-size:13px;font-variant-numeric:tabular-nums}
+.tmenu button:hover:not(:disabled),.tmenu button:focus-visible{background:rgba(223,227,234,.05);box-shadow:inset 2px 0 0 #d9a566}
+.tmenu button:disabled{color:#7a8296;cursor:default}
+.tmenu button.dev{grid-column:1/-1;margin-top:16px;border-radius:var(--r);min-height:40px;font-size:13px}
+.src{position:absolute;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:12px;color:#7a8296;font-variant-numeric:tabular-nums}
 
 /* ---------- game ---------- */
 #game{background:var(--night);cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -100,7 +108,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .page .in{width:min(94vw,860px);margin:0 auto;padding:8px 0 56px}
 .page header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;position:sticky;top:0;background:linear-gradient(var(--night) 70%,transparent);padding:6px 0 14px;z-index:2}
 .page h3{font-family:var(--serif);font-size:24px}
-.page header button,.btn{padding:8px 14px;border:1px solid rgba(223,227,234,.3);font-size:13px;background:var(--ink)}
+.page header button,.btn{padding:8px 16px;border:1px solid var(--hair2);border-radius:var(--r);font-size:13px;background:var(--ink)}
 .btn:hover{border-color:var(--silver)}
 .row{display:grid;grid-template-columns:96px repeat(4,1fr);gap:6px;margin-bottom:6px;align-items:stretch}
 .row .nm{align-self:center;font-size:14px}
@@ -142,41 +150,50 @@ button.dev{border:1px dashed #c98a4a!important;color:#e0b27a!important}
 .cgc{aspect-ratio:16/9;background:var(--ink) center/cover;border:1px solid rgba(223,227,234,.15);font-size:12px;color:#566;display:flex;align-items:flex-end;padding:6px;text-align:left}
 .cgc.seen{color:var(--silver);cursor:pointer}.cgc span{padding:2px 6px}.cgc.seen span{background:rgba(10,12,18,.72)}
 #cgview{position:absolute;inset:0;z-index:6;background:rgba(6,7,10,.97) center/contain no-repeat;display:flex;align-items:center;justify-content:center;color:var(--fog);font-family:var(--serif);cursor:pointer}
-.jl button{display:inline-block;margin:0 6px 6px 0;padding:7px 10px;background:var(--ink);border:1px solid rgba(223,227,234,.18);font-size:12px;text-align:left}
-.jl button small{color:var(--fog);margin-left:6px}
+#jump .in{width:min(94vw,960px)}
+#jumpQ{width:100%;height:44px;padding:0 16px;border-radius:var(--r);background:var(--ink);border:1px solid var(--hair2);color:var(--silver);font-size:14px}
+.jl .grp{font-size:13px;font-weight:500;color:var(--tx2);margin:32px 0 8px}.jl .grp:first-child{margin-top:16px}
+.jrow{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:4px 12px;border-bottom:1px solid var(--hair);text-align:left;font-size:14px;color:var(--silver)}
+.jrow .t{flex:1;min-width:0}
+.jrow .id{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--fog)}
+.jrow .eps{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+button.jrow{transition:background-color .15s}
+button.jrow:hover,.jl button.ep:hover{background:rgba(223,227,234,.07)}
+.jl button.ep{min-width:48px;height:32px;padding:0 8px;border:1px solid var(--hair2);border-radius:var(--r);background:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums;color:var(--silver);transition:background-color .15s}
 #bar button.on{background:var(--silver);color:var(--night)}
 #bar #bAuto.on{background:var(--happy);border-color:var(--happy)}
 #ft{position:absolute;inset:0;z-index:3;display:flex;justify-content:center;background:rgba(10,12,18,.9);backdrop-filter:blur(4px);overflow-y:auto;padding:clamp(56px,9vh,72px) 14px 24px}
-#ft .in{width:min(100%,780px);display:flex;flex-direction:column;gap:12px;margin:auto 0}
+#ft .in{width:min(100%,780px);display:flex;flex-direction:column;gap:16px;margin:auto 0}
 #ft h3{font-family:var(--serif);font-size:clamp(19px,3.4vw,24px);font-weight:500}
 #ft .sub{font-size:12px;color:var(--fog);margin-top:2px}
 #ft .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
-#ft .ap{font-size:13px;padding:5px 14px;border:1px solid rgba(223,227,234,.3);border-radius:20px}
+#ft .ap{font-size:13px;padding:8px 16px;border:1px solid var(--hair2);border-radius:var(--r2);text-align:right;font-variant-numeric:tabular-nums;line-height:1.5}
 #ft .ap b{font-size:20px;color:var(--happy);margin:0 2px}
-#ft .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#ft .box{background:rgba(27,31,44,.85);border:1px solid rgba(223,227,234,.16);padding:12px 14px}
-#ft .box h4{font-size:12px;letter-spacing:.08em;color:var(--fog);margin-bottom:8px;font-weight:500}
-#ft .hint{font-size:11.5px;color:var(--fog);line-height:1.6;margin-top:6px}
-.sr{display:grid;grid-template-columns:58px 1fr 30px;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}
-.sr.aff{grid-template-columns:100px 1fr 30px}
-.sr i{display:block;height:6px;background:rgba(223,227,234,.12);border-radius:3px;overflow:hidden}
+#ft .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#ft .box{background:var(--ink);border:1px solid var(--hair);border-radius:var(--r2);padding:16px}
+#ft .box h4{font-size:13px;letter-spacing:0;color:var(--tx2);margin-bottom:12px;font-weight:500}
+#ft .hint{font-size:12px;color:var(--tx2);line-height:1.6;margin-top:8px}
+.ic{width:12px;height:12px;vertical-align:-1px;margin-right:6px;flex:none}
+.sr{display:grid;grid-template-columns:64px 1fr 32px;align-items:center;gap:12px;font-size:13px;margin:8px 0}
+.sr.aff{grid-template-columns:112px 1fr 32px}
+.sr i{display:block;height:4px;background:rgba(223,227,234,.12);border-radius:2px;overflow:hidden}
 .sr i u{display:block;height:100%;background:var(--silver);transition:width .35s}
 .sr.warm i u{background:var(--bad)}.sr.aff i u{background:var(--happy)}
-.sr em{font-style:normal;text-align:right;color:var(--fog)}
-.sr small{font-size:10px;color:var(--fog);margin-left:4px}
-.hn{font-size:11px;color:var(--fog);margin:-1px 0 7px}.hn.ok{color:#9fd3a9}.hn.bad{color:#e0868c}
+.sr em{font-style:normal;text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}
+.sr small{font-size:12px;color:var(--tx2);margin-left:4px}
+.hn{font-size:12px;color:var(--tx2);margin:0 0 12px;line-height:1.5}.hn.ok{color:#9fd3a9}.hn.bad{color:#e0868c}
 .ftb{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
-.ftb button{padding:12px 8px;background:rgba(43,61,107,.45);border:1px solid rgba(223,227,234,.25);font-size:14px;text-align:center;line-height:1.35}
-.ftb button small{display:block;font-size:10.5px;color:var(--fog);margin-top:2px}
+.ftb button{padding:12px 8px;background:var(--ink2);border:1px solid var(--hair2);border-radius:var(--r);font-size:14px;text-align:center;line-height:1.4;transition:background-color .15s,border-color .15s}
+.ftb button small{display:block;font-size:12px;color:var(--tx2);margin-top:4px}
 .ftb button:disabled{opacity:.35;cursor:not-allowed}
-.ftb button:not(:disabled):hover{border-color:var(--silver)}
+.ftb button:not(:disabled):hover{background:#2f3548;border-color:rgba(223,227,234,.32)}
 #ftLog{font-size:12.5px;line-height:1.7;color:#c4cad8;min-height:48px}
 #ftLog .ln{padding:5px 0;border-top:1px solid rgba(223,227,234,.08)}#ftLog .ln:first-child{border-top:0}
 #ftLog b{font-weight:500;color:var(--silver)}
-#ftLog .chip{display:inline-block;padding:1px 8px;margin:2px 4px 2px 0;border-radius:10px;background:rgba(223,227,234,.1);font-size:11.5px}
+#ftLog .chip{display:inline-block;padding:0 8px;margin:4px 4px 4px 0;border-radius:8px;background:rgba(223,227,234,.1);font-size:12px;font-variant-numeric:tabular-nums}
 #ftLog .chip.up{color:#9fd3a9}#ftLog .chip.dn{color:#e0868c}
-#ft .ftdone{padding:13px;background:rgba(223,227,234,.92);color:var(--night);font-size:14px}
-#ft .ftdone.dim{background:none;color:var(--fog);border:1px solid rgba(223,227,234,.25)}
+#ft .ftdone{min-height:48px;padding:12px;background:#eef0f5;color:var(--night);font-size:14px;font-weight:500;border-radius:var(--r)}
+#ft .ftdone.dim{background:none;color:var(--tx2);border:1px solid var(--hair2);font-weight:400}
 #game:has(#ft:not([hidden])) #bar{background:rgba(10,12,18,.95);padding:5px;border:1px solid rgba(223,227,234,.16)}
 #devbadge{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;padding:4px 10px;font-size:11px;background:rgba(201,138,74,.92);color:#1b1208;border-radius:2px}
 .set .val{min-width:44px;text-align:right;color:var(--fog);font-size:13px}
@@ -185,7 +202,9 @@ button.dev{border:1px dashed #c98a4a!important;color:#e0b27a!important}
 @media (max-width:640px){
   .tmenu{grid-template-columns:1fr}
   #ft .grid{grid-template-columns:1fr}
-  #ft{padding-top:96px}
+  #ft{padding-top:120px}
+  .jrow:has(.eps){flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+  .jrow .eps{justify-content:flex-start}
   #bar{max-width:calc(100vw - 2*clamp(14px,3vh,28px) - 12px);gap:3px}
   #bar button{padding:7px 9px;font-size:11px}
   #hud{font-size:11px;max-width:40vw}
@@ -205,10 +224,12 @@ button.dev{border:1px dashed #c98a4a!important;color:#e0b27a!important}
 <section id="title" class="screen">
   <div class="tframe">
     <h1>우리들의 시간</h1>
-    <div class="en">PROJECT Y</div>
-    <nav class="tmenu">
+    <div class="en">Project Y</div>
+    <div class="tprim">
       <button id="bNew">처음부터</button>
       <button id="bCont">이어하기 <small id="contInfo"></small></button>
+    </div>
+    <nav class="tmenu">
       <button id="bGal">엔딩 도감 <small id="galInfo"></small></button>
       <button id="bDlc">후일담 DLC <small id="dlcInfo"></small></button>
       <button id="bSave">저장</button>
@@ -262,7 +283,7 @@ button.dev{border:1px dashed #c98a4a!important;color:#e0b27a!important}
 
 <section id="jump" class="screen page dev" hidden><div class="in">
   <header><h3>챕터 바로 이동 <small style="font-size:12px;color:#c98a4a">테스트용</small></h3><button data-back>돌아가기</button></header>
-  <input type="text" id="jumpQ" placeholder="제목 또는 노드 ID로 검색">
+  <input type="text" id="jumpQ" placeholder="제목 또는 ID 검색">
   <div class="jl" id="jumpBody"></div></div></section>
 
 <section id="settings" class="screen page" hidden><div class="in">
@@ -445,8 +466,10 @@ function parseCSV(text){
 }
 
 /* ---------- data ---------- */
-const APP_VERSION='v1.21 (2026-11-14)';   // index.html 을 바꿀 때마다 올립니다 — CHANGELOG.md 참고
+const APP_VERSION='v1.22 (2026-12-01)';   // index.html 을 바꿀 때마다 올립니다 — CHANGELOG.md 참고
 let N={}, OUT={}, S={}, R={}, C={}, EDGES=[], srcLabel='내장';
+const _ic=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={ lock:_ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'), unlock:_ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.5"/>'), check:_ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>') };   // 선 아이콘 (이모지 대신)
 function build(d){
   ftLoad(d); $('bStat').hidden=!FT.on;
   N={}; OUT={}; S={}; R={}; C={}; EDGES=d.edges;
@@ -674,7 +697,7 @@ function ftShop(tab){
       h+=`<button class="btn" data-b="${it.id}" ${cant?'disabled':''} style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin:6px 0;padding:10px 12px;${cant?'opacity:.55':''}"><span>${ok?it.label:'???'} <small style="opacity:.7">${tn[it.tier]||''} · ${ok?`${stN[it.stat]} +${it.val} · ${it.tier>=3?'영구':'3회분'}`:(FT_WHEN[it.from]||'')+' 해금'}</small></span><b>${own?'구매 완료':'₩'+it.price.toLocaleString()}</b></button>`; });
   } else {
     if(!S.inv.length&&!S.pend.length&&!S.buffs.length&&!S.perm.length) h+='<div style="opacity:.6;padding:14px 2px">보유한 아이템이 없습니다.</div>';
-    S.pend.forEach(id=>{ const it=FT.items[id]; h+=`<button class="btn" data-p="${id}" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-color:#e6c47a">✨ ${it.label} 구매 완료 <small>(눌러서 ${stN[it.stat]} +${it.val} 영구 적용)</small></button>`; });
+    S.pend.forEach(id=>{ const it=FT.items[id]; h+=`<button class="btn" data-p="${id}" style="display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;border-color:var(--happy)">${it.label} 구매 완료 <small>(눌러서 ${stN[it.stat]} +${it.val} 영구 적용)</small></button>`; });
     S.inv.forEach(id=>{ const it=FT.items[id]; h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0;padding:8px 12px;border:1px solid #3a4258;border-radius:8px"><span>${it.label} <small style="opacity:.7">${stN[it.stat]} +${it.val} · 사용하면 3회분</small></span><button class="btn" data-u="${id}">사용</button></div>`; });
     if(S.buffs.length) h+='<div style="margin:12px 0 2px;font-size:12px;opacity:.6">적용 중</div>'+S.buffs.map(b=>`<div style="padding:4px 2px;font-size:14px">${FT.items[b.id].label} · ${stN[b.stat]} +${b.delta} · 자유시간 ${b.left}회 남음</div>`).join('');
     if(S.perm.length) h+='<div style="margin:12px 0 2px;font-size:12px;opacity:.6">영구 효과</div>'+S.perm.map(b=>`<div style="padding:4px 2px;font-size:14px">${FT.items[b.id].label} · ${stN[b.stat]} +${b.delta}</div>`).join('');
@@ -748,7 +771,7 @@ function ftHeroHtml(){
     const h=FT.heroines[id], v=ftGet(run.vars,h.aff), can=evalCond(h.unlock), fail=run.vars['fail_'+id];
     const dev=DEV_TOOLS&&h.trustVar?` · 신용 ${ftGet(run.vars,h.trustVar)} / 경계 ${ftGet(run.vars,h.alertVar)}`:'';
     return `<div class="sr aff"><span>${h.name}<small>${h.diff}</small></span><i><u style="width:${v}%"></u></i><em>${v}</em></div>`+
-      `<div class="hn ${fail?'bad':can?'ok':''}">${fail?'관계 경색 · ':''}${can?'✓ 루트 선택 가능':'🔒 '+h.lock}${dev}</div>`;
+      `<div class="hn ${fail?'bad':can?'ok':''}">${fail?'관계 경색 · ':''}${can?IC.check+'루트 선택 가능':IC.lock+h.lock}${dev}</div>`;
   }).join('')+`</div>`;
 }
 function ftBuild(mode,n){
@@ -762,7 +785,7 @@ function ftBuild(mode,n){
     h+=`<div class="box"><div id="ftLog">${(run._ftLog||[]).join('')||'<div class="hint">행동을 골라 보세요. 데이트는 누구와 어디로 갈지 고릅니다.</div>'}</div></div>`;
     if(DEV_TOOLS) h+=`<div class="box"><h4>테스트 모드</h4><div class="ftb"><button data-c="stats">스탯 +20</button><button data-c="aff">호감도 +30</button><button data-c="calm">스트레스·피로 0</button><button data-c="ap">행동력 +6</button><button data-c="won">₩ +50,000</button></div></div>`;
   }
-  if(play && run.vars._carried && !ft.n && (n.node_id==='FT_1'||n.node_id==='FT_QUICK')) h+=`<div class="hint">🔁 이전 회차에서 쌓은 스탯을 이어받았습니다. (설정 → 다회차 스탯 이월에서 끌 수 있어요)</div>`;
+  if(play && run.vars._carried && !ft.n && (n.node_id==='FT_1'||n.node_id==='FT_QUICK')) h+=`<div class="hint">이전 회차에서 쌓은 스탯을 이어받았습니다. (설정 → 다회차 스탯 이월에서 끌 수 있어요)</div>`;
   h+=`<div class="grid"><div class="box"><h4>주인공 스탯</h4>${['stamina','knowledge','charm'].map(i=>ftRow(i)).join('')}</div>`+
      `<div class="box"><h4>컨디션</h4>${ftRow('stress','warm')}${ftRow('fatigue','warm')}<div class="hint">스트레스가 높으면 말실수와 선택지 봉쇄 위험이 커지고, 피로가 쌓이면 성과가 줄어듭니다${effTxt}</div></div></div>`;
   h+=ftHeroHtml();
@@ -813,7 +836,7 @@ function ftPickDate(aid){
   };
   const step2=hid=>{
     const h=FT.heroines[hid], known=(run.vars._known&&run.vars._known[hid])||{};
-    p.innerHTML=`<div class="q">${h.name}와(과) 어디로 갈까?</div>`+Object.values(FT.places).map(pl=>{ const r=known[pl.id]; const hint=r==null?'':r>=1.2?'😊 좋아했던 곳':r<=.8?'😐 별로였던 곳':'🙂 무난했던 곳'; return `<button data-p="${pl.id}">${pl.label}<small>${hint||'아직 반응을 모른다'}</small></button>`; }).join('')+`<button class="x">뒤로</button>`;
+    p.innerHTML=`<div class="q">${h.name}와(과) 어디로 갈까?</div>`+Object.values(FT.places).map(pl=>{ const r=known[pl.id]; const hint=r==null?'':r>=1.2?'좋아했던 곳':r<=.8?'별로였던 곳':'무난했던 곳'; return `<button data-p="${pl.id}">${pl.label}<small>${hint||'아직 반응을 모른다'}</small></button>`; }).join('')+`<button class="x">뒤로</button>`;
     p.querySelectorAll('[data-p]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); close(); ftRun(aid,{heroine:hid,place:b.dataset.p}); });
     p.querySelector('.x').onclick=ev=>{ ev.stopPropagation(); step1(); };
   };
@@ -995,7 +1018,7 @@ function showMenu(n,items){
   const q = n.type==='route' ? `${n.title} · 엔딩 선택` : n.title;
   m.innerHTML=`<div class="q">${q}</div>`+(manualHint?`<div class="h">분기 조건이 아직 정해지지 않아 직접 고릅니다.</div>`:'')+
     items.map((x,i)=>{ const e=x.e, t=N[e.to_id], lab=e.label||t?.title||e.to_id;
-      const lk = x.locked ? `<small>${DEV_TOOLS?'🔓 테스트 모드로 선택 가능 · ':'🔒 '}${e.lock}</small>` : '';
+      const lk = x.locked ? `<small>${DEV_TOOLS?IC.unlock+'테스트 모드로 선택 가능 · ':IC.lock}${e.lock}</small>` : '';
       return `<button data-i="${i}" ${x.locked&&!DEV_TOOLS?'disabled':''}><b class="${t?.ending||''}"></b><span>${lab}${lk}</span></button>`; }).join('');
   m.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); m.hidden=true; const ed=items[+b.dataset.i].e; applySet(ed.set); if(ed.toast) toast(ed.toast); enter(ed.to_id); });
 }
@@ -1048,7 +1071,7 @@ function refreshTitle(){
   const unlocked=[...MAINS,...SUBS].filter(dlcOpen).length;
   $('dlcInfo').textContent=`${unlocked} / ${MAINS.length+SUBS.length}`;
   const cgs=Object.keys(C); $('cgInfo').textContent=`${cgs.filter(k=>save.cg[k]).length} / ${cgs.length}`;
-  $('srcInfo').textContent=APP_VERSION+' · '+srcLabel;
+  $('srcInfo').innerHTML=APP_VERSION+'<span class="dev"> · '+esc(srcLabel)+'</span>';   // 불러온 파일 정보는 테스트 모드에서만 보임
 }
 function buildGallery(){
   const body=$('galBody'); let h='<div class="gh"><span></span><span>해피</span><span>새드</span><span>배드</span><span>히든·진</span></div>';
@@ -1180,7 +1203,12 @@ function buildJump(q=''){
   const rk=Object.keys(R), gr=['ROUTE','ENDING','DLC'];   // 이동표 정렬: 공통 → 루트별(루트 → 엔딩·에필로그 → DLC) 로 같은 루트끼리 묶어 표시
   const ord=g=>{ const n=groups[g][0]; if(n.group==='COMMON') return -1; const i=gr.indexOf(n.group); return (rk.indexOf(n.route)+1)*10+(i<0?9:i); };
   const sorted=Object.keys(groups).sort((x,y)=>ord(x)-ord(y)).map(g=>[g,groups[g]]);
-  const el=$('jumpBody'); el.innerHTML=sorted.map(([g,a])=>`<div class="grp">${esc(g)}</div>`+a.map(n=>`<button data-id="${n.node_id}" ${n.ep?`data-ep="${n.ep}"`:''}>${esc(n.title||n.node_id)}<small>${n.node_id}${n.ep?' · '+n.ep:''}</small></button>`).join('')).join('')||'<p style="color:var(--fog)">결과 없음</p>';
+  const attr=n=>`data-id="${n.node_id}"${n.ep?` data-ep="${n.ep}"`:''}`;
+  const rowsOf=a=>{ let o='',i=0; while(i<a.length){ let j=i; while(j+1<a.length&&!a[i].ep&&!a[j+1].ep&&a[j+1].title===a[i].title) j++;   // 같은 제목이 이어지면 한 줄에 EP 버튼으로 묶음
+      if(j>i){ o+=`<div class="jrow"><div class="t">${esc(a[i].title||a[i].node_id)}</div><div class="eps">`+a.slice(i,j+1).map(n=>{ const m=n.node_id.match(/_EP(\d+)$/i); return `<button class="ep" ${attr(n)} title="${n.node_id}">${m?'EP'+m[1]:esc(n.node_id)}</button>`; }).join('')+`</div></div>`; }
+      else { const n=a[i]; o+=`<button class="jrow" ${attr(n)}><span class="t">${esc(n.title||n.node_id)}</span><span class="id">${n.node_id}${n.ep?' · '+n.ep.replace(/^.*_(EP\d+)$/,'$1'):''}</span></button>`; }
+      i=j+1; } return o; };
+  const el=$('jumpBody'); el.innerHTML=sorted.map(([g,a])=>`<div class="grp">${esc(g)}</div>`+rowsOf(a)).join('')||'<p style="color:var(--fog)">결과 없음</p>';
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ run.only=b.dataset.ep?{node:b.dataset.id,sid:b.dataset.ep}:null; devStart(b.dataset.id); });
 }
 
@@ -1263,7 +1291,7 @@ $('dReset')&&($('dReset').onclick=()=>{ if(confirm('저장 데이터를 초기�
 $('dGo')&&($('dGo').onclick=()=>{ const v=$('dJump').value.trim(); const id=N[v]?v:Object.keys(N).find(k=>N[k].title===v); if(id) devStart(id); else toast('없는 노드입니다'); });
 $('dVarSave')&&($('dVarSave').onclick=()=>{ try{ run.vars=JSON.parse($('dVars').value||'{}'); toast('변수 적용'); }catch(e){ toast('JSON 형식이 올바르지 않습니다'); } });
 
-if(TITLE_BG){ const t=$('title'); const tryBg=(list)=>{ if(!list.length) return; const u=list[0], im=new Image(); im.onload=()=>{ t.style.backgroundImage=`linear-gradient(rgba(18,20,28,.55),rgba(18,20,28,.78)),url("${u}")`; t.style.backgroundSize='cover'; t.style.backgroundPosition='center'; }; im.onerror=()=>tryBg(list.slice(1)); im.src=u; }; tryBg([IMG_DIR+TITLE_BG, TITLE_BG]); }
+if(TITLE_BG){ const t=$('title'); const tryBg=(list)=>{ if(!list.length) return; const u=list[0], im=new Image(); im.onload=()=>{ t.style.backgroundImage=`linear-gradient(rgba(18,20,28,.6),rgba(18,20,28,.82)),url("${u}")`; t.style.backgroundSize='cover'; t.style.backgroundPosition='center'; }; im.onerror=()=>tryBg(list.slice(1)); im.src=u; }; tryBg([IMG_DIR+TITLE_BG, TITLE_BG]); }
 (async()=>{ build(await loadData()); refreshTitle(); show('title'); playBgm(TITLE_BGM); })();
 </script>
 </body>
