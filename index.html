@@ -177,6 +177,8 @@ button.jrow:hover,.jl button.ep:hover{background:rgba(223,227,234,.07)}
 .ic{width:12px;height:12px;vertical-align:-1px;margin-right:6px;flex:none}
 .sr{display:grid;grid-template-columns:64px 1fr 32px;align-items:center;gap:12px;font-size:13px;margin:8px 0}
 .sr.aff{grid-template-columns:112px 1fr 32px}
+.sr.lockedhero{grid-template-columns:112px 1fr;color:var(--tx2)}.sr.lockedhero .hn{margin:0}
+#ftPick button:disabled{opacity:.55;cursor:default}
 .sr i{display:block;height:4px;background:rgba(223,227,234,.12);border-radius:2px;overflow:hidden}
 .sr i u{display:block;height:100%;background:var(--silver);transition:width .35s}
 .sr.warm i u{background:var(--bad)}.sr.aff i u{background:var(--happy)}
@@ -469,7 +471,7 @@ function parseCSV(text){
 }
 
 /* ---------- data ---------- */
-const APP_VERSION='v1.23 (2026-12-02)';   // index.html 을 바꿀 때마다 올립니다 — CHANGELOG.md 참고
+const APP_VERSION='v1.24 (2026-12-03)';   // index.html 을 바꿀 때마다 올립니다 — CHANGELOG.md 참고
 let N={}, OUT={}, S={}, R={}, C={}, EDGES=[], srcLabel='내장';
 const _ic=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={ lock:_ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'), unlock:_ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.5"/>'), check:_ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>') };   // 선 아이콘 (이모지 대신)
@@ -769,8 +771,10 @@ function ftDerived(name){
 /* ===== 자유시간 · 스탯 시스템 (화면) ===== */
 const _lbl=id=>(FT.S[id]?.label||id).replace(' 호감도','');
 function ftRow(id,cls){ const x=FT.S[id], v=ftGet(run.vars,id); return `<div class="sr ${cls||''}"><span>${_lbl(id)}</span><i><u style="width:${(v-x.min)/(x.max-x.min)*100}%"></u></i><em>${v}</em></div>`; }
+const heroHidden=id=>DEMO&&id!=='jiwoo';   // 사전 테스트 버전: 강지우 외 히로인은 이름·정보를 가림
 function ftHeroHtml(){
   return `<div class="box"><h4>히로인 호감도</h4>`+ftOrder().map(id=>{
+    if(heroHidden(id)) return `<div class="sr aff lockedhero"><span>???</span><span class="hn">정식 출시를 기다려 주세요</span></div>`;
     const h=FT.heroines[id], v=ftGet(run.vars,h.aff), can=evalCond(h.unlock), fail=run.vars['fail_'+id];
     const dev=DEV_TOOLS&&h.trustVar?` · 신용 ${ftGet(run.vars,h.trustVar)} / 경계 ${ftGet(run.vars,h.alertVar)}`:'';
     return `<div class="sr aff"><span>${h.name}<small>${h.diff}</small></span><i><u style="width:${v}%"></u></i><em>${v}</em></div>`+
@@ -833,7 +837,7 @@ function ftPickDate(aid){
   const p=$('ftPick'); p.hidden=false;
   const close=()=>{ p.hidden=true; };
   const step1=()=>{
-    p.innerHTML=`<div class="q">누구와 만날까?</div>`+ftOrder().map(id=>{ const h=FT.heroines[id]; return `<button data-h="${id}">${h.name}<small>${h.diff} · 호감도 ${ftGet(run.vars,h.aff)}</small></button>`; }).join('')+`<button class="x">취소</button>`;
+    p.innerHTML=`<div class="q">누구와 만날까?</div>`+ftOrder().map(id=>{ const h=FT.heroines[id]; if(heroHidden(id)) return `<button disabled>???<small>정식 출시를 기다려 주세요</small></button>`; return `<button data-h="${id}">${h.name}<small>${h.diff} · 호감도 ${ftGet(run.vars,h.aff)}</small></button>`; }).join('')+`<button class="x">취소</button>`;
     p.querySelectorAll('[data-h]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); step2(b.dataset.h); });
     p.querySelector('.x').onclick=ev=>{ ev.stopPropagation(); close(); };
   };

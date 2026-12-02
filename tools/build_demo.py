@@ -47,6 +47,24 @@ s = re.sub(r"const APP_VERSION='([^']*)'", lambda m: f"const APP_VERSION='{m.gro
 rep("<title>우리들의 시간 · Project Y</title>", "<title>우리들의 시간 · 사전 테스트 버전</title>")
 rep('<div class="en">Project Y</div>', '<div class="en">Project Y · 사전 테스트 버전</div>')
 rep("</style>", "#bGal,#bDlc,#bCg,#bCSkip,#bDevJump,#bDemo{display:none!important}   /* 사전 테스트 버전: 체험 범위 밖 메뉴 숨김 */\n</style>")
+# 1) 원고를 index.html 안에도 내장: story 폴더를 못 읽는 환경(파일만 따로 올린 경우 등)에서도 이야기가 나옵니다
+import json
+story_txt = open(os.path.join(D, 'story', 'project_y_common_route.csv'), encoding='utf-8-sig').read()
+rep("const DEMO = true;", "const DEMO = true;\nconst STORY_EMBED = {'story/project_y_common_route.csv': " + json.dumps(story_txt, ensure_ascii=False) + "};   // 사전 테스트 원고 내장본(폴더를 못 읽을 때 사용)")
+# 2) 배경·캐릭터·BGM 폴더 자동 선택: demo/ 안에 있으면 그것을, 없으면 한 단계 위(본 게임) 폴더를 씁니다
+first_char = sorted(os.listdir(os.path.join(ROOT, 'chars')))[0]
+rep("const IMG_DIR = 'img/', CHAR_DIR = 'chars/', CG_DIR = 'cg/', BGM_DIR = 'bgm/';", """let IMG_DIR = 'img/', CHAR_DIR = 'chars/', CG_DIR = 'cg/', BGM_DIR = 'bgm/';
+(function(){   // 사전 테스트 버전: demo/ 안에 파일이 없으면 상위 폴더(본 게임)의 img · chars · bgm 을 사용
+  const has=u=>{ try{ const x=new XMLHttpRequest(); x.open('HEAD',u,false); x.send(); return x.status>=200&&x.status<400; }catch(e){ return false; } };
+  if(!has(IMG_DIR+'bg_cafe.webp') && has('../img/bg_cafe.webp')) IMG_DIR='../img/';
+  if(!has(CHAR_DIR+'%s') && has('../chars/%s')) CHAR_DIR='../chars/';
+  if(!has(BGM_DIR+'bgm_title.mp3') && has('../bgm/bgm_title.mp3')) BGM_DIR='../bgm/';
+  CG_DIR='../cg/';
+})();""" % (first_char, first_char))
+rep("tryBg([IMG_DIR+TITLE_BG, TITLE_BG]);", "tryBg([IMG_DIR+TITLE_BG, TITLE_BG, '../img/'+TITLE_BG, '../'+TITLE_BG]);")
+# 3) 타이틀 안내 문구
+rep('<div class="en">Project Y · 사전 테스트 버전</div>', '<div class="en">Project Y</div>\n    <div class="demo-note">이 버전은 사전 플레이 테스트 버전입니다</div>')
+rep("</style>", ".demo-note{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid var(--hair2);border-radius:var(--r);font-size:13px;color:var(--silver)}\n</style>")
 open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(s)
 subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'embed_flow.py'), D], check=True)
 # --- 에셋: 이미지·캐릭터는 전부, BGM 은 쓰이는 곡만 ---
