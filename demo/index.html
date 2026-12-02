@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12141c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>우리들의 시간 · 사전 테스트 버전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#12141c; --ink:#1b1f2c; --ink2:#262b3b; --silver:#dfe3ea; --fog:#8d97ab; --navy:#2b3d6b;
+  --accent:#8d97ab; --tone:rgba(0,0,0,0);
+  --tx2:#a3a9b8; --hair:rgba(223,227,234,.1); --hair2:rgba(223,227,234,.18); --r:8px; --r2:12px;   /* v1.22: 화면 공통 값 — 모서리 8/12, 헤어라인, 보조 글자색 */
+  --serif:"Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --happy:#d9a566; --sad:#6f8fb8; --bad:#b4565c; --true:#9a82c9;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;height:100dvh;background:var(--night);color:var(--silver);font-family:var(--sans);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0}
+.screen{position:absolute;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* ---------- title ---------- */
+#title{display:flex;overflow:auto;background:var(--night)}
+.tframe{margin:auto;position:relative;width:min(92vw,520px);padding:clamp(32px,6vh,48px) clamp(24px,6vw,48px)}
+.tframe::before,.tframe::after,.tframe i::before,.tframe i::after{content:"";position:absolute;width:24px;height:24px;border:1.5px solid var(--silver);opacity:.55}
+.tframe::before{top:0;left:0;border-right:0;border-bottom:0}
+.tframe::after{top:0;right:0;border-left:0;border-bottom:0}
+.tframe i::before{bottom:0;left:0;border-right:0;border-top:0}
+.tframe i::after{bottom:0;right:0;border-left:0;border-top:0}
+.tframe h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,10vw,60px);letter-spacing:0;line-height:1.2}
+.tframe .en{font-family:var(--sans);font-weight:400;color:var(--tx2);margin-top:8px;font-size:14px}
+.tprim{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:clamp(32px,6vh,48px)}
+.tprim button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:48px;padding:8px 12px;border-radius:var(--r);font-size:16px;border:1px solid var(--hair2);transition:background-color .15s,border-color .15s}
+.tprim button small{font-size:12px;color:var(--tx2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bNew{background:#eef0f5;color:var(--night);border-color:#eef0f5;font-weight:500}
+#bNew:hover{background:#fff}
+#bCont{background:rgba(223,227,234,.06);color:var(--silver)}
+#bCont:hover:not(:disabled){background:rgba(223,227,234,.12);border-color:rgba(223,227,234,.3)}
+#bCont:disabled{background:none;color:#7a8296;border-color:var(--hair);cursor:default}
+.tmenu{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin-top:16px}
+.tmenu button{text-align:left;min-height:44px;padding:0 8px;font-size:15px;border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center;transition:background-color .15s,box-shadow .15s}
+.tmenu button small{color:var(--tx2);font-size:13px;font-variant-numeric:tabular-nums}
+.tmenu button:hover:not(:disabled),.tmenu button:focus-visible{background:rgba(223,227,234,.05);box-shadow:inset 2px 0 0 #d9a566}
+.tmenu button:disabled{color:#7a8296;cursor:default}
+.tmenu button.demo{grid-column:1/-1}
+.tmenu button.dev{grid-column:1/-1;margin-top:16px;border-radius:var(--r);min-height:40px;font-size:13px}
+.src{position:absolute;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:12px;color:#7a8296;font-variant-numeric:tabular-nums}
+
+/* ---------- game ---------- */
+#game{background:var(--night);cursor:pointer;user-select:none;-webkit-user-select:none}
+#bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:background .6s}
+#bgfx{position:absolute;inset:0;background:
+  linear-gradient(180deg,transparent 35%,rgba(10,12,18,.72) 100%),
+  radial-gradient(90% 70% at 50% 20%,var(--tone),transparent 70%)}
+#charwrap{position:absolute;inset:0 0 18% 0;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+#chimg{max-height:92%;max-width:80%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45))}
+#frame{position:absolute;inset:clamp(14px,3vh,28px);pointer-events:none}
+#frame i{position:absolute;width:22px;height:22px;border:2px solid rgba(223,227,234,.7)}
+#frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+#frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+#frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+#frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+#hud{z-index:4;position:absolute;top:calc(clamp(14px,3vh,28px) + 8px);left:calc(clamp(14px,3vh,28px) + 14px);font-size:12px;color:var(--silver);opacity:.85;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#vd{position:absolute;right:calc(clamp(14px,3vh,28px) + 14px);bottom:calc(clamp(14px,3vh,28px) + 8px);font-family:var(--serif);font-size:20px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+#vd small{display:block;font-family:var(--sans);font-size:10px;color:var(--fog);text-align:right}
+#bar{z-index:4;flex-wrap:wrap;justify-content:flex-end;max-width:72vw;position:absolute;top:calc(clamp(14px,3vh,28px) + 4px);right:calc(clamp(14px,3vh,28px) + 8px);display:flex;gap:4px}
+#bar button{padding:6px 10px;font-size:12px;background:rgba(18,20,28,.55);border:1px solid rgba(223,227,234,.25);border-radius:2px}
+#bar button.on{background:var(--silver);color:var(--night)}
+
+#dialog{position:absolute;left:clamp(18px,4vw,48px);right:clamp(18px,4vw,48px);bottom:calc(clamp(22px,5vh,44px) + env(safe-area-inset-bottom));min-height:clamp(120px,22vh,176px);
+  background:rgba(14,16,24,.82);border:1px solid rgba(223,227,234,.22);padding:22px clamp(18px,3vw,32px) 18px;backdrop-filter:blur(2px)}
+#spk{position:absolute;top:-14px;left:18px;background:var(--silver);color:var(--night);font-size:13px;font-weight:500;padding:3px 14px}
+#txt{font-family:var(--serif);font-size:clamp(16px,2.3vw,20px);line-height:1.85;white-space:pre-wrap;word-break:keep-all}
+#nx{position:absolute;right:14px;bottom:8px;color:var(--fog);font-size:12px}
+
+#card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;background:rgba(10,12,18,.72);backdrop-filter:blur(3px)}
+#card .k{font-size:13px;color:var(--fog);letter-spacing:.06em}
+#card h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,6vw,44px);margin:14px 0 10px;line-height:1.35;max-width:22ch;word-break:keep-all;text-wrap:balance}
+#card .a{font-size:13px;color:var(--silver);opacity:.8}
+#card .w{margin-top:34px;font-size:11px;color:#5b6376}
+#card .rule{width:44px;height:2px;background:var(--accent);margin-top:16px}
+#card.happy .rule{background:var(--happy)}#card.sad .rule{background:var(--sad)}#card.bad .rule{background:var(--bad)}#card.true .rule{background:var(--true)}
+#card button.go{margin-top:28px;padding:10px 22px;border:1px solid var(--silver);font-size:14px}
+
+#menu,#ftPick{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:24px;background:rgba(10,12,18,.66);backdrop-filter:blur(3px)}
+#menu .q,#ftPick .q{font-family:var(--serif);font-size:clamp(18px,3.4vw,24px);margin-bottom:6px;text-align:center}
+#menu .h{font-size:11px;color:#7d879b;margin-bottom:10px;text-align:center;max-width:44ch;line-height:1.6}
+#menu button,#ftPick button{width:min(88vw,420px);padding:13px 18px;text-align:left;background:rgba(27,31,44,.92);border:1px solid rgba(223,227,234,.22);font-size:15px;display:flex;align-items:center;gap:10px}
+#menu button:hover,#ftPick button:hover{border-color:var(--silver)}
+#ftPick{z-index:5;overflow-y:auto}
+#menu button small,#ftPick button small{display:block;font-size:11px;color:#9aa4b8;margin-top:2px}
+#menu button[disabled],#ftPick button[disabled]{opacity:.5;cursor:not-allowed}
+#menu button .lk{flex:none}
+#ftPick button.x{background:none;text-align:center;color:var(--fog)}
+#menu button b{width:8px;height:8px;border-radius:50%;background:var(--fog);flex:none}
+#menu button b.happy{background:var(--happy)}#menu button b.sad{background:var(--sad)}#menu button b.bad{background:var(--bad)}#menu button b.true{background:var(--true)}
+
+/* ---------- sub screens ---------- */
+.page{background:var(--night);overflow:auto;padding-top:calc(env(safe-area-inset-top) + 18px)}
+.page .in{width:min(94vw,860px);margin:0 auto;padding:8px 0 56px}
+.page header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;position:sticky;top:0;background:linear-gradient(var(--night) 70%,transparent);padding:6px 0 14px;z-index:2}
+.page h3{font-family:var(--serif);font-size:24px}
+.page header button,.btn{padding:8px 16px;border:1px solid var(--hair2);border-radius:var(--r);font-size:13px;background:var(--ink)}
+.btn:hover{border-color:var(--silver)}
+.row{display:grid;grid-template-columns:96px repeat(4,1fr);gap:6px;margin-bottom:6px;align-items:stretch}
+.row .nm{align-self:center;font-size:14px}
+.cell{min-height:64px;padding:8px 10px;background:var(--ink);border-left:3px solid #3a4054;font-size:12px;line-height:1.5;text-align:left}
+.cell.seen.happy{border-color:var(--happy)}.cell.seen.sad{border-color:var(--sad)}.cell.seen.bad{border-color:var(--bad)}.cell.seen.true{border-color:var(--true)}
+.cell.seen{cursor:pointer}.cell small{display:block;color:var(--fog)}
+.cell:not(.seen){color:#566}
+.gh{display:grid;grid-template-columns:96px repeat(4,1fr);gap:6px;font-size:12px;color:var(--fog);margin-bottom:6px}
+.list button.item{display:block;width:100%;text-align:left;padding:14px;margin-bottom:6px;background:var(--ink);border-left:3px solid var(--accent)}
+.list button.item:disabled{opacity:.45;cursor:default}
+.list small{display:block;color:var(--fog);margin-top:3px}
+.set{padding:14px 0;border-bottom:1px solid rgba(223,227,234,.1);display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px}
+.set small{display:block;color:var(--fog);margin-top:2px}
+.set input[type=range]{width:140px}
+textarea,select,input[type=text]{width:100%;background:var(--ink);color:var(--silver);border:1px solid rgba(223,227,234,.25);padding:8px;font:12px/1.5 ui-monospace,Menlo,monospace}
+pre.rep{font:12px/1.6 ui-monospace,Menlo,monospace;background:var(--ink);padding:12px;white-space:pre-wrap;margin-top:8px;max-height:260px;overflow:auto}
+.dbg{margin-top:26px;padding-top:6px}
+.dbg h4{font-size:13px;color:var(--fog);margin:16px 0 6px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+#log{position:absolute;inset:0;background:rgba(10,12,18,.94);overflow:auto;padding:calc(env(safe-area-inset-top) + 20px) 20px 40px;z-index:5}
+#log .in{width:min(92vw,720px);margin:0 auto}
+#log p{font-family:var(--serif);line-height:1.8;margin:0 0 14px}
+#log p b{display:block;font-family:var(--sans);font-size:12px;color:var(--fog);font-weight:400}
+#toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 18px);transform:translateX(-50%);background:var(--silver);color:var(--night);padding:8px 16px;font-size:13px;z-index:9;pointer-events:none}
+body:not(.devmode) .dev{display:none!important}
+button.dev{border:1px dashed #c98a4a!important;color:#e0b27a!important}
+.dev small{color:#c98a4a!important}
+#cg{position:absolute;inset:0;background:#0a0c12 center/contain no-repeat;display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--fog);font-size:18px}
+.grp{font-size:12px;color:var(--fog);margin:16px 0 6px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{padding:8px 18px;border:1px solid rgba(223,227,234,.3);font-size:13px}
+.tabs button.on{background:var(--silver);color:var(--night)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.slot{padding:12px 14px;background:var(--ink);border-left:3px solid #3a4054;text-align:left;min-height:72px;font-size:13px;line-height:1.5}
+.slot.full{border-color:var(--silver)}.slot small{display:block;color:var(--fog)}
+.slot:disabled{opacity:.45;cursor:default}
+.cgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.cgc{aspect-ratio:16/9;background:var(--ink) center/cover;border:1px solid rgba(223,227,234,.15);font-size:12px;color:#566;display:flex;align-items:flex-end;padding:6px;text-align:left}
+.cgc.seen{color:var(--silver);cursor:pointer}.cgc span{padding:2px 6px}.cgc.seen span{background:rgba(10,12,18,.72)}
+#cgview{position:absolute;inset:0;z-index:6;background:rgba(6,7,10,.97) center/contain no-repeat;display:flex;align-items:center;justify-content:center;color:var(--fog);font-family:var(--serif);cursor:pointer}
+#jump .in{width:min(94vw,960px)}
+#jumpQ{width:100%;height:44px;padding:0 16px;border-radius:var(--r);background:var(--ink);border:1px solid var(--hair2);color:var(--silver);font-size:14px}
+.jl .grp{font-size:13px;font-weight:500;color:var(--tx2);margin:32px 0 8px}.jl .grp:first-child{margin-top:16px}
+.jrow{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:4px 12px;border-bottom:1px solid var(--hair);text-align:left;font-size:14px;color:var(--silver)}
+.jrow .t{flex:1;min-width:0}
+.jrow .id{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--fog)}
+.jrow .eps{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+button.jrow{transition:background-color .15s}
+button.jrow:hover,.jl button.ep:hover{background:rgba(223,227,234,.07)}
+.jl button.ep{min-width:48px;height:32px;padding:0 8px;border:1px solid var(--hair2);border-radius:var(--r);background:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums;color:var(--silver);transition:background-color .15s}
+#bar button.on{background:var(--silver);color:var(--night)}
+#bar #bAuto.on{background:var(--happy);border-color:var(--happy)}
+#ft{position:absolute;inset:0;z-index:3;display:flex;justify-content:center;background:rgba(10,12,18,.9);backdrop-filter:blur(4px);overflow-y:auto;padding:clamp(56px,9vh,72px) 14px 24px}
+#ft .in{width:min(100%,780px);display:flex;flex-direction:column;gap:16px;margin:auto 0}
+#ft h3{font-family:var(--serif);font-size:clamp(19px,3.4vw,24px);font-weight:500}
+#ft .sub{font-size:12px;color:var(--fog);margin-top:2px}
+#ft .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+#ft .ap{font-size:13px;padding:8px 16px;border:1px solid var(--hair2);border-radius:var(--r2);text-align:right;font-variant-numeric:tabular-nums;line-height:1.5}
+#ft .ap b{font-size:20px;color:var(--happy);margin:0 2px}
+#ft .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#ft .box{background:var(--ink);border:1px solid var(--hair);border-radius:var(--r2);padding:16px}
+#ft .box h4{font-size:13px;letter-spacing:0;color:var(--tx2);margin-bottom:12px;font-weight:500}
+#ft .hint{font-size:12px;color:var(--tx2);line-height:1.6;margin-top:8px}
+.ic{width:12px;height:12px;vertical-align:-1px;margin-right:6px;flex:none}
+.sr{display:grid;grid-template-columns:64px 1fr 32px;align-items:center;gap:12px;font-size:13px;margin:8px 0}
+.sr.aff{grid-template-columns:112px 1fr 32px}
+.sr i{display:block;height:4px;background:rgba(223,227,234,.12);border-radius:2px;overflow:hidden}
+.sr i u{display:block;height:100%;background:var(--silver);transition:width .35s}
+.sr.warm i u{background:var(--bad)}.sr.aff i u{background:var(--happy)}
+.sr em{font-style:normal;text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}
+.sr small{font-size:12px;color:var(--tx2);margin-left:4px}
+.hn{font-size:12px;color:var(--tx2);margin:0 0 12px;line-height:1.5}.hn.ok{color:#9fd3a9}.hn.bad{color:#e0868c}
+.ftb{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.ftb button{padding:12px 8px;background:var(--ink2);border:1px solid var(--hair2);border-radius:var(--r);font-size:14px;text-align:center;line-height:1.4;transition:background-color .15s,border-color .15s}
+.ftb button small{display:block;font-size:12px;color:var(--tx2);margin-top:4px}
+.ftb button:disabled{opacity:.35;cursor:not-allowed}
+.ftb button:not(:disabled):hover{background:#2f3548;border-color:rgba(223,227,234,.32)}
+#ftLog{font-size:12.5px;line-height:1.7;color:#c4cad8;min-height:48px}
+#ftLog .ln{padding:5px 0;border-top:1px solid rgba(223,227,234,.08)}#ftLog .ln:first-child{border-top:0}
+#ftLog b{font-weight:500;color:var(--silver)}
+#ftLog .chip{display:inline-block;padding:0 8px;margin:4px 4px 4px 0;border-radius:8px;background:rgba(223,227,234,.1);font-size:12px;font-variant-numeric:tabular-nums}
+#ftLog .chip.up{color:#9fd3a9}#ftLog .chip.dn{color:#e0868c}
+#ft .ftdone{min-height:48px;padding:12px;background:#eef0f5;color:var(--night);font-size:14px;font-weight:500;border-radius:var(--r)}
+#ft .ftdone.dim{background:none;color:var(--tx2);border:1px solid var(--hair2);font-weight:400}
+#game:has(#ft:not([hidden])) #bar{background:rgba(10,12,18,.95);padding:5px;border:1px solid rgba(223,227,234,.16)}
+#devbadge{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;padding:4px 10px;font-size:11px;background:rgba(201,138,74,.92);color:#1b1208;border-radius:2px}
+.set .val{min-width:44px;text-align:right;color:var(--fog);font-size:13px}
+.set .ctl{display:flex;align-items:center;gap:10px}
+.hint{font-size:12px;color:var(--fog);line-height:1.7;margin-top:10px}
+@media (max-width:640px){
+  .tmenu{grid-template-columns:1fr}
+  #ft .grid{grid-template-columns:1fr}
+  #ft{padding-top:120px}
+  .jrow:has(.eps){flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+  .jrow .eps{justify-content:flex-start}
+  #bar{max-width:calc(100vw - 2*clamp(14px,3vh,28px) - 12px);gap:3px}
+  #bar button{padding:7px 9px;font-size:11px}
+  #hud{font-size:11px;max-width:40vw}
+  #dialog{left:10px;right:10px;padding:20px 14px 16px;min-height:132px}
+  #txt{font-size:15.5px;line-height:1.75}
+  .set{flex-wrap:wrap}.set input[type=range]{width:100%}.set .ctl{width:100%}
+  #charwrap{inset:0 0 24% 0}#chimg{max-width:96%}
+  .row,.gh{grid-template-columns:1fr 1fr}.gh{display:none}.row .nm{grid-column:1/-1;margin-top:10px}
+}
+@media (max-height:480px) and (orientation:landscape){#dialog{min-height:84px;padding:16px 16px 10px}#txt{font-size:14px;line-height:1.6}#charwrap{inset:0 0 30% 0}#chimg{max-height:100%}#bar button{padding:4px 7px}}
+@media (prefers-reduced-motion:reduce){#bg{transition:none}}
+#bGal,#bDlc,#bCg,#bCSkip,#bDevJump,#bDemo{display:none!important}   /* 사전 테스트 버전: 체험 범위 밖 메뉴 숨김 */
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="title" class="screen">
+  <div class="tframe">
+    <h1>우리들의 시간</h1>
+    <div class="en">Project Y · 사전 테스트 버전</div>
+    <div class="tprim">
+      <button id="bNew">처음부터</button>
+      <button id="bCont">이어하기 <small id="contInfo"></small></button>
+    </div>
+    <nav class="tmenu">
+      <button id="bDemo" class="demo">사전 테스트 버전 <small>체험판 · 약 80분</small></button>
+      <button id="bGal">엔딩 도감 <small id="galInfo"></small></button>
+      <button id="bDlc">후일담 DLC <small id="dlcInfo"></small></button>
+      <button id="bSave">저장</button>
+      <button id="bLoad">로드</button>
+      <button id="bCg">이벤트 CG 회상 <small id="cgInfo"></small></button>
+      <button id="bSet">설정 · 검사</button>
+      <button id="bDevJump" class="dev">챕터 바로 이동 <small>테스트용</small></button>
+    </nav>
+    <i></i>
+  </div>
+  <div class="src" id="srcInfo"></div>
+</section>
+
+<section id="game" class="screen" hidden>
+  <div id="bg"></div><div id="bgfx"></div>
+  <div id="charwrap"><img id="chimg" alt="" hidden></div>
+  <div id="cg" hidden></div>
+  <div id="frame"><i></i><i></i><i></i><i></i></div>
+  <div id="hud"></div>
+  <div id="vd" hidden><small>적정 거리</small><span id="vdv"></span></div>
+  <div id="bar">
+    <button id="bCSkip" hidden>공통 루트 건너뛰기</button><button id="bGSave">저장</button><button id="bAuto">오토</button><button id="bSkip">스킵</button><button id="bStat" hidden>스탯</button><button id="bDevVars" class="dev">수치 편집</button><button id="bLog">로그</button><button id="bGSet">설정</button><button id="bJumpG" class="dev">챕터 이동(테스트용)</button><button id="bExit">타이틀</button>
+  </div>
+  <div id="dialog" hidden><div id="spk" hidden></div><p id="txt"></p><span id="nx">▾</span></div>
+  <div id="card" hidden></div>
+  <div id="menu" hidden></div>
+  <div id="ft" hidden><div class="in" id="ftIn"></div></div>
+  <div id="ftPick" hidden></div>
+  <div id="log" hidden><div class="in"></div></div>
+</section>
+
+<section id="gallery" class="screen page" hidden><div class="in">
+  <header><h3>엔딩 도감</h3><button data-back>돌아가기</button></header><div id="galBody"></div></div></section>
+
+<section id="dlc" class="screen page" hidden><div class="in">
+  <header><h3>후일담 DLC</h3><button data-back>돌아가기</button></header>
+  <p style="color:var(--fog);font-size:13px;margin-bottom:14px">해당 히로인의 히든·진 엔딩을 <b>끝까지 플레이</b>하면 열립니다. (엔딩 장면에 들어가기만 한 것으로는 열리지 않습니다)</p>
+  <div class="list" id="dlcBody"></div></div></section>
+
+<section id="saves" class="screen page" hidden><div class="in">
+  <header><h3>저장 · 로드</h3><button data-back>돌아가기</button></header>
+  <div class="tabs"><button id="tSave">저장</button><button id="tLoad">로드</button></div>
+  <div class="slots" id="slots"></div>
+  <div class="btns" style="margin-top:18px"><button class="btn" id="fExport">파일로 저장</button><button class="btn" id="fImportBtn">파일에서 불러오기</button><input type="file" id="fImport" accept=".json" hidden></div>
+  <p style="color:var(--fog);font-size:12px;margin-top:10px;line-height:1.7">슬롯은 이 브라우저에 저장됩니다. 파일로 저장하면 슬롯과 해금 기록(엔딩 · CG · DLC)이 한 파일로 내려받아져, 기기를 옮길 때 쓸 수 있습니다. 슬롯에는 읽던 문장 위치까지 저장되어, 불러오면 그 문장에서 이어집니다.</p>
+</div></section>
+
+<section id="cgs" class="screen page" hidden><div class="in">
+  <header><h3>이벤트 CG 회상</h3><button data-back>돌아가기</button></header><div id="cgBody"></div></div>
+  <div id="cgview" hidden></div></section>
+
+<section id="jump" class="screen page dev" hidden><div class="in">
+  <header><h3>챕터 바로 이동 <small style="font-size:12px;color:#c98a4a">테스트용</small></h3><button data-back>돌아가기</button></header>
+  <input type="text" id="jumpQ" placeholder="제목 또는 ID 검색">
+  <div class="jl" id="jumpBody"></div></div></section>
+
+<section id="settings" class="screen page" hidden><div class="in">
+  <header><h3>설정 · 검사</h3><button data-back>돌아가기</button></header>
+  <div class="set"><div>글자 속도<small>낮을수록 빠릅니다</small></div><input type="range" id="sSpeed" min="0" max="60" step="5"></div>
+  <div class="set"><div>BGM 음량<small>배경음악 크기를 조절합니다</small></div><input type="range" id="sVol" min="0" max="100" step="5"></div>
+  <div class="set"><div>오토 대기 시간<small>글이 모두 표시된 뒤 다음 문장으로 넘어가기까지의 시간 (오토 버튼 또는 A 키)</small></div><div class="ctl"><input type="range" id="sAuto" min="5" max="150" step="5"><span class="val" id="sAutoV"></span></div></div>
+  <div class="set"><div>읽지 않은 문장도 스킵<small>꺼두면 이미 읽은 문장만 스킵하고, 새 문장에서 멈춥니다</small></div><button class="btn" id="sSkipUnread"></button></div>
+  <div class="set"><div>다회차 스탯 이월<small id="sCarryInfo"></small></div><div class="ctl"><button class="btn" id="sCarry"></button><button class="btn" id="sCarryAsk"></button><button class="btn" id="sCarryReset">이월 초기화</button></div></div>
+  <div class="set" id="sDevRow" hidden><div>테스트 모드<small>켜져 있습니다 · 끄려면 오른쪽 버튼</small></div><button class="btn" id="sDev"></button></div>
+  <div class="set"><div>공통 루트 자동 건너뛰기<small>최초 클리어 후 공통 루트를 자동으로 넘기고 선택지 화면으로 이동합니다</small></div><button class="btn" id="sSkip"></button></div>
+  <div class="set"><div>CSV 직접 불러오기<small>flow_nodes / flow_edges / flow_scripts / flow_routes / flow_cg 중 파일 선택</small></div><button class="btn" id="sCsv">파일 선택</button><input type="file" id="fCsv" accept=".csv" multiple hidden></div>
+  <div class="set"><div>순서도 검사<small>끊긴 연결, 도달 불가 노드, 막다른 노드를 찾습니다</small></div><button class="btn" id="sCheck">검사 실행</button></div>
+  <pre class="rep" id="rep" hidden></pre>
+  <div class="dbg dev">
+    <h4>개발용 도구 (테스트용)</h4>
+    <div class="btns"><button class="btn" id="dUnlock">메인 최초 클리어 처리</button><button class="btn" id="dSubClear">서브 최초 클리어 처리</button><button class="btn" id="dAllEnd">엔딩·CG·DLC 전부 해금</button><button class="btn" id="dReset">저장 데이터 삭제</button></div>
+    <h4>노드로 이동</h4>
+    <input type="text" id="dJump" list="dl" placeholder="노드 ID 또는 제목 (예: ARIN_T)"><datalist id="dl"></datalist>
+    <div class="btns"><button class="btn" id="dGo">이동</button></div>
+    <h4>변수 (JSON)</h4>
+    <textarea id="dVars" rows="4"></textarea>
+    <div class="btns"><button class="btn" id="dVarSave">적용</button></div>
+  </div>
+</div></section>
+
+<button id="devbadge" hidden>테스트 모드 · 끄기</button>
+<div id="toast" hidden></div>
+</div>
+
+<script>
+/* ============================================================
+   내장 데이터 (외부 CSV가 없을 경우 fallback으로 사용)
+   ============================================================ */
+const EMBED = {
+ "nodes": "node_id,type,group,route,ending,title,subtitle,age,script_id,note,skip_to,skip_when\nSTART,start,COMMON,,,시작 · 현우 20세,,20,,,,\nPROLOGUE_EP1,scene,COMMON,,,\"프롤로그 · 첫 셔터, 흩날리는 봄의 경계\",벚꽃이 흩날리는 입학 첫날,,PROLOGUE_EP1,,FIRST_ROUTE,sub_unlocked\nPROLOGUE_EP2,scene,COMMON,,,\"프롤로그 · 첫 셔터, 흩날리는 봄의 경계\",구형 DSLR과 캔커피의 온기,,PROLOGUE_EP2,,,\nPROLOGUE_EP3,scene,COMMON,,,\"프롤로그 · 첫 셔터, 흩날리는 봄의 경계\",뷰파인더에 걸린 소꿉친구,,PROLOGUE_EP3,,,\nPROLOGUE_EP4,scene,COMMON,,,\"프롤로그 · 첫 셔터, 흩날리는 봄의 경계\",\"아포카, 낯선 만남의 시작\",,PROLOGUE_EP4,,,\nPROLOGUE_EP5,scene,COMMON,,,\"프롤로그 · 첫 셔터, 흩날리는 봄의 경계\",차가운 눈빛 너머의 재회,,PROLOGUE_EP5,,,\nPROLOGUE_EP6,scene,COMMON,,,\"프롤로그 · 첫 셔터, 흩날리는 봄의 경계\",\"여섯 개의 시선, 멈춰 있던 시간이 흐르다\",,PROLOGUE_EP6,,,\nCH1_EP1,scene,COMMON,,,챕터 1 · 뷰파인더의 이방인들,손끝에 남은 여름의 잔상,,CH1_EP1,,FT_QUICK,sub_unlocked\nCH1_EP2,scene,COMMON,,,챕터 1 · 뷰파인더의 이방인들,흰색 아대에 감춰진 비밀,,CH1_EP2,,,\nCH1_EP3,scene,COMMON,,,챕터 1 · 뷰파인더의 이방인들,강지우의 낯선 경계심,,CH1_EP3,,,\nCH1_EP4,scene,COMMON,,,챕터 1 · 뷰파인더의 이방인들,다시 만난 두 개의 시선,,CH1_EP4,,,\nCH1_EP5,scene,COMMON,,,챕터 1 · 뷰파인더의 이방인들,조용한 동아리실의 균열,,CH1_EP5,,,\nCH1_EP6,scene,COMMON,,,챕터 1 · 뷰파인더의 이방인들,아포카에 들어가기로 한 날,,CH1_EP6,,,\nCH2_EP1,scene,COMMON,,,챕터 2 · 프레임 밖의 잔상들,동아리 가입과 뜻밖의 인연,,CH2_EP1,,,\nCH2_EP2,scene,COMMON,,,챕터 2 · 프레임 밖의 잔상들,나란히 묶인 두 사람의 이름,,CH2_EP2,,,\nCH2_EP3,scene,COMMON,,,챕터 2 · 프레임 밖의 잔상들,\"벚꽃 아래, 임시 모델\",,CH2_EP3,,,\nCH2_EP4,scene,COMMON,,,챕터 2 · 프레임 밖의 잔상들,렌즈에 비친 감춰진 상처,,CH2_EP4,,,\nCH2_EP5,scene,COMMON,,,챕터 2 · 프레임 밖의 잔상들,도망쳤던 여름의 진실,,CH2_EP5,,,\nCH2_EP6,scene,COMMON,,,챕터 2 · 프레임 밖의 잔상들,이번에는 네 모습을 담을게,,CH2_EP6,,,\nTITLE,end,COMMON,,,타이틀로 복귀,,,,,,\nFT_1,freetime,COMMON,,,자유시간 1,챕터 1 → 2 사이,,,자유시간 · 행동력은 flow_freetime.csv,,\nFT_2,freetime,COMMON,,,자유시간 2,챕터 2 → 3 사이,,,자유시간 · 행동력은 flow_freetime.csv,,\nDEMO_END,scene,COMMON,,,사전 테스트 버전은 여기까지,,,DEMO_END,,,\n",
+ "edges": "from_id,to_id,label,condition,kind,note,set,lock,toast\nSTART,PROLOGUE_EP1,,,next,,,,\nPROLOGUE_EP1,PROLOGUE_EP2,,,next,,,,\nPROLOGUE_EP2,PROLOGUE_EP3,,,next,,,,\nPROLOGUE_EP3,PROLOGUE_EP4,,,next,,,,\nPROLOGUE_EP4,PROLOGUE_EP5,,,next,,,,\nPROLOGUE_EP5,PROLOGUE_EP6,,,next,,,,\nCH1_EP1,CH1_EP2,,,next,,,,\nCH1_EP2,CH1_EP3,,,next,,,,\nCH1_EP3,CH1_EP4,,,next,,,,\nCH1_EP4,CH1_EP5,,,next,,,,\nCH1_EP5,CH1_EP6,,,next,,,,\nCH2_EP1,CH2_EP2,,,next,,,,\nCH2_EP2,CH2_EP3,,,next,,,,\nCH2_EP3,CH2_EP4,,,next,,,,\nCH2_EP4,CH2_EP5,,,next,,,,\nCH2_EP5,CH2_EP6,,,next,,,,\nCH1_EP6,FT_1,,,next,,,,\nFT_1,CH2_EP1,,,next,,,,\nCH2_EP6,FT_2,,,next,,,,\nPROLOGUE_EP6,CH1_EP1,,,next,,,,\nFT_2,DEMO_END,,,next,,,,\nDEMO_END,TITLE,,,next,,,,\n",
+ "scripts": "script_id,line_no,speaker,text,bg,char,cg,set\nPROLOGUE,1,,(형식 예시) speaker가 비어 있으면 지문으로 표시됩니다.,,,,\nPROLOGUE,2,이현우,(형식 예시) bg·char·cg는 비워 두면 이전 상태를 유지합니다. char·cg에 - 를 넣으면 숨깁니다.,,,,\nPROLOGUE,3,,(형식 예시) set 칸에는 변수 변경식을 넣습니다. 예: vd=2.5; avoid+=1,,,,\nPROLOGUE,4,,(예시 끝) 이 네 줄을 지우고 실제 대본으로 교체하세요.,,,,\n",
+ "routes": "route_id,name_kr,kind,accent,char_file,vd_init,note\nJIWOO,강지우,main,#c99a5b,,,char_file: chars 폴더 파일명 / vd_init: 비워두면 VD 미표시 / accent: 배경 색조\nARIN,윤아린,main,#e0a9b4,,,char_file: chars 폴더 파일명 / vd_init: 비워두면 VD 미표시 / accent: 배경 색조\nYUNA,최유나,main,#aab4d0,,,char_file: chars 폴더 파일명 / vd_init: 비워두면 VD 미표시 / accent: 배경 색조\nSERA,이세라,main,#8a6fc2,,,char_file: chars 폴더 파일명 / vd_init: 비워두면 VD 미표시 / accent: 배경 색조\nSEOYUN,한서윤,main,#c25b5b,,,char_file: chars 폴더 파일명 / vd_init: 비워두면 VD 미표시 / accent: 배경 색조\nHARIN,서하린,main,#7f93a8,,,char_file: chars 폴더 파일명 / vd_init: 비워두면 VD 미표시 / accent: 배경 색조\nSI,백시은,sub,#8fbf9f,,,char_file: chars 폴더 파일명 / vd_init: 비워두면 VD 미표시 / accent: 배경 색조\nCH,강채아,sub,#e58b6a,,,char_file: chars 폴더 파일명 / vd_init: 비워두면 VD 미표시 / accent: 배경 색조\n",
+ "cg": "cg_id,title,route,file,note\ncg_main_common_01,메인 히로인 공통 CG 1,COMMON_MAIN,,미제작\ncg_main_common_02,메인 히로인 공통 CG 2,COMMON_MAIN,,미제작\ncg_main_common_03,메인 히로인 공통 CG 3,COMMON_MAIN,,미제작\ncg_main_common_04,메인 히로인 공통 CG 4,COMMON_MAIN,,미제작\ncg_main_common_05,메인 히로인 공통 CG 5,COMMON_MAIN,,미제작\ncg_main_common_06,메인 히로인 공통 CG 6,COMMON_MAIN,,미제작\ncg_main_common_07,메인 히로인 공통 CG 7,COMMON_MAIN,,미제작\ncg_main_common_08,메인 히로인 공통 CG 8,COMMON_MAIN,,미제작\ncg_main_common_09,메인 히로인 공통 CG 9,COMMON_MAIN,,미제작\ncg_sub_common_01,서브 히로인 공통 CG 1,COMMON_SUB,,미제작\ncg_sub_common_02,서브 히로인 공통 CG 2,COMMON_SUB,,미제작\ncg_sub_common_03,서브 히로인 공통 CG 3,COMMON_SUB,,미제작\ncg_sub_common_04,서브 히로인 공통 CG 4,COMMON_SUB,,미제작\ncg_sub_common_05,서브 히로인 공통 CG 5,COMMON_SUB,,미제작\ncg_sub_common_06,서브 히로인 공통 CG 6,COMMON_SUB,,미제작\ncg_sub_common_07,서브 히로인 공통 CG 7,COMMON_SUB,,미제작\ncg_sub_common_08,서브 히로인 공통 CG 8,COMMON_SUB,,미제작\ncg_sub_common_09,서브 히로인 공통 CG 9,COMMON_SUB,,미제작\ncg_jiwoo_01,강지우 CG 1,JIWOO,,미제작\ncg_jiwoo_02,강지우 CG 2,JIWOO,,미제작\ncg_jiwoo_03,강지우 CG 3,JIWOO,,미제작\ncg_jiwoo_04,강지우 CG 4,JIWOO,,미제작\ncg_jiwoo_05,강지우 CG 5,JIWOO,,미제작\ncg_jiwoo_06,강지우 CG 6,JIWOO,,미제작\ncg_jiwoo_07,강지우 CG 7,JIWOO,,미제작\ncg_jiwoo_08,강지우 CG 8,JIWOO,,미제작\ncg_jiwoo_09,강지우 CG 9,JIWOO,,미제작\ncg_jiwoo_10,강지우 CG 10,JIWOO,,미제작\ncg_arin_01,윤아린 CG 1,ARIN,,미제작\ncg_arin_02,윤아린 CG 2,ARIN,,미제작\ncg_arin_03,윤아린 CG 3,ARIN,,미제작\ncg_arin_04,윤아린 CG 4,ARIN,,미제작\ncg_arin_05,윤아린 CG 5,ARIN,,미제작\ncg_arin_06,윤아린 CG 6,ARIN,,미제작\ncg_arin_07,윤아린 CG 7,ARIN,,미제작\ncg_arin_08,윤아린 CG 8,ARIN,,미제작\ncg_arin_09,윤아린 CG 9,ARIN,,미제작\ncg_arin_10,윤아린 CG 10,ARIN,,미제작\ncg_yuna_01,최유나 CG 1,YUNA,,미제작\ncg_yuna_02,최유나 CG 2,YUNA,,미제작\ncg_yuna_03,최유나 CG 3,YUNA,,미제작\ncg_yuna_04,최유나 CG 4,YUNA,,미제작\ncg_yuna_05,최유나 CG 5,YUNA,,미제작\ncg_yuna_06,최유나 CG 6,YUNA,,미제작\ncg_yuna_07,최유나 CG 7,YUNA,,미제작\ncg_yuna_08,최유나 CG 8,YUNA,,미제작\ncg_yuna_09,최유나 CG 9,YUNA,,미제작\ncg_yuna_10,최유나 CG 10,YUNA,,미제작\ncg_sera_01,이세라 CG 1,SERA,,미제작\ncg_sera_02,이세라 CG 2,SERA,,미제작\ncg_sera_03,이세라 CG 3,SERA,,미제작\ncg_sera_04,이세라 CG 4,SERA,,미제작\ncg_sera_05,이세라 CG 5,SERA,,미제작\ncg_sera_06,이세라 CG 6,SERA,,미제작\ncg_sera_07,이세라 CG 7,SERA,,미제작\ncg_sera_08,이세라 CG 8,SERA,,미제작\ncg_sera_09,이세라 CG 9,SERA,,미제작\ncg_sera_10,이세라 CG 10,SERA,,미제작\ncg_seoyun_01,한서윤 CG 1,SEOYUN,,미제작\ncg_seoyun_02,한서윤 CG 2,SEOYUN,,미제작\ncg_seoyun_03,한서윤 CG 3,SEOYUN,,미제작\ncg_seoyun_04,한서윤 CG 4,SEOYUN,,미제작\ncg_seoyun_05,한서윤 CG 5,SEOYUN,,미제작\ncg_seoyun_06,한서윤 CG 6,SEOYUN,,미제작\ncg_seoyun_07,한서윤 CG 7,SEOYUN,,미제작\ncg_seoyun_08,한서윤 CG 8,SEOYUN,,미제작\ncg_seoyun_09,한서윤 CG 9,SEOYUN,,미제작\ncg_seoyun_10,한서윤 CG 10,SEOYUN,,미제작\ncg_harin_01,서하린 CG 1,HARIN,,미제작\ncg_harin_02,서하린 CG 2,HARIN,,미제작\ncg_harin_03,서하린 CG 3,HARIN,,미제작\ncg_harin_04,서하린 CG 4,HARIN,,미제작\ncg_harin_05,서하린 CG 5,HARIN,,미제작\ncg_harin_06,서하린 CG 6,HARIN,,미제작\ncg_harin_07,서하린 CG 7,HARIN,,미제작\ncg_harin_08,서하린 CG 8,HARIN,,미제작\ncg_harin_09,서하린 CG 9,HARIN,,미제작\ncg_harin_10,서하린 CG 10,HARIN,,미제작\ncg_si_01,백시은 CG 1,SI,,미제작\ncg_si_02,백시은 CG 2,SI,,미제작\ncg_si_03,백시은 CG 3,SI,,미제작\ncg_si_04,백시은 CG 4,SI,,미제작\ncg_si_05,백시은 CG 5,SI,,미제작\ncg_si_06,백시은 CG 6,SI,,미제작\ncg_si_07,백시은 CG 7,SI,,미제작\ncg_si_08,백시은 CG 8,SI,,미제작\ncg_ch_01,강채아 CG 1,CH,,미제작\ncg_ch_02,강채아 CG 2,CH,,미제작\ncg_ch_03,강채아 CG 3,CH,,미제작\ncg_ch_04,강채아 CG 4,CH,,미제작\ncg_ch_05,강채아 CG 5,CH,,미제작\ncg_ch_06,강채아 CG 6,CH,,미제작\ncg_ch_07,강채아 CG 7,CH,,미제작\ncg_ch_08,강채아 CG 8,CH,,미제작\n",
+ "assets": "node_id,bg,char,bgm,cg,set\nprologue_ep1_0001,bg_cherry_road.webp,,bgm_prologue_daily.mp3,,\nprologue_ep1_0009,bg_lecture_hall.webp,,bgm_prologue_daily.mp3,,\nprologue_ep2_0001,bg_lecture_hall.webp,,bgm_prologue_daily.mp3,,\nprologue_ep3_0001,bg_lecture_hall.webp,,bgm_prologue_daily.mp3,,\nprologue_ep4_0001,bg_club_room.webp,,bgm_club.mp3,,\nprologue_ep4_0023,bg_cafe.webp,,bgm_cafe.mp3,,\nprologue_ep4_0051,bg_club_room.webp,,bgm_club.mp3,,\nprologue_ep5_0001,bg_club_room.webp,,bgm_reunion.mp3,,\nprologue_ep6_0001,bg_club_room.webp,,bgm_club.mp3,,\nprologue_ep6_0012,bg_cafe.webp,,bgm_cafe.mp3,,\nprologue_ep6_0023,bg_club_room.webp,,bgm_club.mp3,,\nprologue_ep6_0046,bg_street_dusk.webp,,bgm_prologue_daily.mp3,,\nprologue_ep6_0062,bg_club_room.webp,,bgm_club.mp3,,\nch1_ep1_0001,bg_club_room.webp,,bgm_club.mp3,,\nch1_ep2_0001,bg_club_room.webp,,bgm_club.mp3,,\nch1_ep2_0022,bg_noticeboard.webp,,bgm_prologue_daily.mp3,,\nch1_ep3_0001,bg_noticeboard.webp,,theme_jiwoo.mp3,,\nch1_ep3_0040,bg_hall_wood.webp,,theme_jiwoo.mp3,,\nch1_ep4_0001,bg_club_room.webp,,bgm_club.mp3,,\nch1_ep4_0033,bg_street_dusk.webp,,bgm_prologue_daily.mp3,,\nch1_ep5_0001,bg_club_room.webp,,bgm_club.mp3,,\nch1_ep6_0001,bg_club_room.webp,,bgm_club.mp3,,\nch1_ep6_0030,bg_campus_path.webp,,bgm_prologue_daily.mp3,,\nch1_ep6_0040,bg_cafe.webp,,bgm_cafe.mp3,,\nch2_ep1_0001,bg_club_room.webp,,bgm_club.mp3,,\nch2_ep1_0051,bg_cafe.webp,,bgm_cafe.mp3,,\nch2_ep1_0077,bg_club_room.webp,,bgm_club.mp3,,\nch2_ep1_0093,bg_cafe.webp,,bgm_cafe.mp3,,\nch2_ep2_0001,bg_lecture_hall.webp,,bgm_prologue_daily.mp3,,\nch2_ep2_0080,bg_hall_wood.webp,,bgm_prologue_daily.mp3,,\nch2_ep3_0001,bg_hall_wood.webp,,bgm_prologue_daily.mp3,,\nch2_ep3_0011,bg_lecture_hall.webp,,bgm_prologue_daily.mp3,,\nch2_ep3_0025,bg_cherry_road.webp,,bgm_prologue_daily.mp3,,\nch2_ep3_0042,bg_campus_path.webp,,bgm_prologue_daily.mp3,,\nch2_ep3_0083,bg_cherry_road.webp,,bgm_prologue_daily.mp3,,\nch2_ep3_0122,bg_campus_path.webp,,bgm_prologue_daily.mp3,,\nch2_ep4_0001,bg_room.webp,,bgm_prologue_daily.mp3,,\nch2_ep4_0044,bg_campus_path.webp,,bgm_prologue_daily.mp3,,\nch2_ep4_0057,bg_cherry_road.webp,,bgm_prologue_daily.mp3,,\nch2_ep5_0001,bg_cherry_road.webp,,bgm_reunion.mp3,,\nch2_ep5_0018,bg_campus_path.webp,,bgm_reunion.mp3,,\nch2_ep6_0001,bg_campus_path.webp,,bgm_reunion.mp3,,\nch2_ep6_0035,bg_lecture_hall.webp,,bgm_reunion.mp3,,\nch2_ep6_0045,bg_campus_path.webp,,bgm_reunion.mp3,,\n",
+ "stats": "id,label,group,start,min,max,hidden\nstamina,체력,player,10,0,100,\nknowledge,지식,player,10,0,100,\ncharm,매력,player,10,0,100,\nstress,스트레스,gauge,20,10,100,\nfatigue,피로도,gauge,0,0,100,\nwon,재화,econ,0,0,9999999,\naff_jiwoo,강지우 호감도,aff,10,0,100,\naff_arin,윤아린 호감도,aff,0,0,100,\naff_yuna,최유나 호감도,aff,0,0,100,\naff_sera,이세라 호감도,aff,0,0,100,\naff_seoyun,한서윤 호감도,aff,0,0,100,\naff_harin,서하린 호감도,aff,0,0,100,\naff_si,백시은 호감도,aff,0,0,100,\naff_ch,강채아 호감도,aff,0,0,100,\n",
+ "actions": "kind,id,label,desc,ap,effects,needs,from_ft\naction,exercise,운동,체력이 오른다,1,stamina+6;stress+4;fatigue+10,,\naction,study,공부,지식이 오른다,1,knowledge+6;stress+3;fatigue+8,,\naction,beauty,외모 관리,매력이 오른다,1,charm+6;stress+4;fatigue+5,,\naction,date,데이트,선택한 히로인의 호감도가 크게 오른다,1,stress+1;fatigue+10,heroine,\naction,rest,휴식,스트레스·피로도를 크게 줄인다,1,stress-35;fatigue-25,,\naction,job_cafe,카페 아르바이트,\"₩10,000 · 스트레스 +5\",1,won+10000;stress+5;fatigue+8,,FT_1\naction,job_conv,편의점 아르바이트,\"₩13,000 · 스트레스 +8\",1,won+13000;stress+8;fatigue+8,,FT_3\naction,job_event,행사 스태프,\"₩18,000 · 스트레스 +10\",1,won+18000;stress+10;fatigue+8,,FT_4\nplace,cafe,카페,조용히 대화하기 좋은 곳,,,,\nplace,library,도서관,함께 공부하는 곳,,,,\nplace,park,공원 산책,천천히 걷는 곳,,,,\nplace,cinema,영화관,같은 영화를 보는 곳,,,,\nplace,gym,운동장,몸을 움직이는 곳,,,,\n",
+ "heroines": "id,name,aff_var,difficulty,mult,variance,decay,crash_stress,fixed_gain,trust_var,trust_gain,alert_var,alert_gain,alert_decay,likes,talk_need,unlock,lock_text,group,trust_decay,alert_places,alert_charm\njiwoo,강지우,aff_jiwoo,이지,1.2,0,0,0,0,,0,,0,0,park:1.3;cafe:1.1;gym:0.9,,aff_jiwoo>=20,호감도 20 이상,main,,,\narin,윤아린,aff_arin,노말,1.0,0,0,0,0,,0,,0,0,library:1.4;cafe:1.1;gym:0.7,,aff_arin>=30 && knowledge>=30,호감도 30 · 지식 30 이상,main,,,\nyuna,최유나,aff_yuna,노말,1.0,0,0,0,0,,0,,0,0,cinema:1.3;park:1.1;library:0.7,,aff_yuna>=30,호감도 30 이상,main,,,\nsera,이세라,aff_sera,하드,0.8,0,4,0,0,,0,,0,0,cafe:1.2;cinema:1.1;gym:0.7,knowledge>=40 || charm>=40,aff_sera>=35 && (knowledge>=40 || charm>=40) && stress<70,호감도 35 · (지식 또는 매력 40) · 스트레스 70 미만,main,,,\nseoyun,한서윤,aff_seoyun,익스트림,0.6,0.8,0,60,0,,0,,0,0,library:1.3;park:1.2;cinema:0.6,,aff_seoyun>=40 && knowledge>=45 && stress<55,호감도 40 · 지식 45 · 스트레스 55 미만,main,,,\nharin,서하린,aff_harin,헬,1.0,0,0,0,7,,0,,0,0,park:1.2;cinema:1.0;gym:1.1,,aff_harin>=50 && stamina>=50 && knowledge>=50 && charm>=50 && harin_clue1 && harin_clue2 && harin_clue3 && stress<50,호감도 50 · 체력·지식·매력 50 · 스트레스 50 미만 · 숨겨진 조건(서하린의 사진 기록 3개),main,0,,0\nsi,백시은,aff_si,서브,1.0,0,0,0,0,,0,,0,0,cafe:1.4;park:1.0;library:0.9,,aff_si>=20,호감도 20 이상,sub,,,\nch,강채아,aff_ch,서브,1.0,0,0,0,0,,0,,0,0,park:1.3;cinema:1.1;cafe:1.0,,aff_ch>=20,호감도 20 이상,sub,,,\n",
+ "freetime": "node_id,ap,title,subtitle,group\nFT_1,6,자유시간 1,챕터 1 → 2 사이,main\nFT_2,6,자유시간 2,챕터 2 → 3 사이,main\nFT_3,6,자유시간 3,챕터 3 → 4 사이,main\nFT_4,6,자유시간 4,챕터 4 → 5 사이,main\nFT_QUICK,24,자유시간 일괄,공통 루트를 건너뛴 경우 · 행동력을 한 번에 배분,main\nFT_SUB,6,자유시간 · 서브,서브 히로인 루트 진입 전,sub\n",
+ "items": "id,label,tier,stat,value,price,from_ft,desc\nsports_drink,스포츠 음료,1,stamina,2,3000,FT_1,\ngloves,운동 장갑,2,stamina,5,8000,FT_3,\nrunning_shoes,러닝화,3,stamina,8,15000,FT_4,\nculture_mag,교양 잡지,1,knowledge,2,3000,FT_1,\nculture_book,교양 서적,2,knowledge,5,8000,FT_3,\npro_book,전문 서적,3,knowledge,8,15000,FT_4,\nfashion_mag,패션 잡지,1,charm,2,3000,FT_1,\nperfume,기초 향수,2,charm,5,8000,FT_3,\nstyling_set,스타일링 세트,3,charm,8,15000,FT_4,\n"
+};
+
+const IMG_DIR = 'img/', CHAR_DIR = 'chars/', CG_DIR = 'cg/', BGM_DIR = 'bgm/';
+// 테스트 모드: 코드 수정 없이 키보드 ` (백틱, 1 왼쪽 키)로 켜고 끕니다. 휴대폰은 주소 끝에 ?dev=1 (끄기: ?dev=0)
+const DEMO = true;   // true 는 tools/build_demo.py 가 만드는 사전 테스트 버전에서만 (테스트 모드 사용 불가)
+let DEV_TOOLS = false;
+try{ const q=location.search.match(/[?&]dev=([01])/); if(q) localStorage.setItem('projectY.demo.dev',q[1]); DEV_TOOLS = localStorage.getItem('projectY.demo.dev')==='1'; }catch(e){} if(DEMO) DEV_TOOLS=false;
+const SAVE_KEY = 'projectY.demo.engine.v1';
+const CSV_FILES = {nodes:'flow_nodes.csv', edges:'flow_edges.csv', scripts:'flow_scripts.csv', routes:'flow_routes.csv', cg:'flow_cg.csv',
+  stats:'flow_stats.csv', actions:'flow_actions.csv', heroines:'flow_heroines.csv', freetime:'flow_freetime.csv', items:'flow_items.csv'};   // 뒤의 5개: 자유시간·스탯·상점 시스템
+const FLOW_DIRS = ['flow/',''];   // flow_*.csv 를 flow/ 폴더 → 루트 순서로 찾습니다
+const DEFAULT_SET = {skipCommon:false, speed:25, vol:50, autoSec:3, skipUnread:false, carryStats:true, carryAsk:true};
+
+// story/ 폴더 내부에서 탐색하여 병합할 스토리 CSV 파일 후보 목록
+const STORY_FOLDER_FILES = [
+  'story/project_y_common_route.csv',
+  'story/project_y_sub_route.csv',
+  'story/project_y_jiwoo_route.csv','story/project_y_jiwoo_flashback.csv','story/project_y_arin_route.csv','story/project_y_yuna_route.csv',
+  'story/project_y_sera_route.csv','story/project_y_seoyun_route.csv','story/project_y_harin_route.csv',
+  'story/project_y_si_route.csv','story/project_y_ch_route.csv',
+  'story/project_y_bad_main.csv','story/project_y_bad_sub.csv',   // 공통 배드엔딩 (초점이 깨진 렌즈 / 프레임 밖의 우리)
+  // 후일담 DLC 대본 (chapter_id 를 <루트>_dlc 로 쓰면 해당 DLC 노드에서 재생됩니다)
+  'story/project_y_jiwoo_dlc.csv','story/project_y_arin_dlc.csv','story/project_y_yuna_dlc.csv',
+  'story/project_y_sera_dlc.csv','story/project_y_seoyun_dlc.csv','story/project_y_harin_dlc.csv',
+  'story/project_y_si_dlc.csv','story/project_y_ch_dlc.csv'
+];
+
+
+/* ---------- 스토리 CSV 연동 설정 ---------- */
+// 스토리 CSV 의 에피소드 하나가 script_id 하나입니다: <chapter_id>_ep<episode_no> 를 대문자로 (예: CH1_EP3),
+// 선택 분기 본문은 뒤에 _A / _B 가 붙습니다 (예: CH8_EP3_A). flow_nodes.csv 의 script_id 와 같아야 합니다.
+// 말하는 캐릭터(speaker_id) -> chars/<speaker_id>.webp 를 자동으로 표시합니다.
+// 이미지가 있는 캐릭터 ID 목록 (새 캐릭터 이미지를 추가하면 여기에 ID를 더하세요)
+const CHAR_IDS = ['kang_jiwoo','yoon_arin','choi_yuna','lee_sera','han_seoyun','seo_harin',
+  'baek_sieun','kang_chaea','kang_chaea_s','cha_seongjae','chae_yuhwa','gwon_sujin','kang_ihyeon'];
+const CHAR_EXT = '.webp';
+const CHAR_DEFAULT = Object.fromEntries(CHAR_IDS.map(id=>[id, id+CHAR_EXT]));
+const TITLE_BG = 'bg_title.webp';  // 타이틀 배경 (img/ 폴더의 파일명, 비우면 기본 배경)
+const TITLE_BGM = 'bgm_title.mp3';   // 타이틀 화면 BGM (bgm/ 폴더)
+const ASSET_FILE = 'flow_assets.csv';   // 배경·캐릭터·BGM·CG 지정표 (node_id 기준)
+
+/* 열 구성이 다른 원고 변환본 (ID, Route, Chapter, Episode, Scene, Type, Speaker, Text, Next) 도 그대로 읽습니다 — 공통 배드엔딩 원고용 */
+function isAltStory(rows){ return rows.length && rows[0].ID!==undefined && rows[0].Text!==undefined && rows[0].node_id===undefined; }
+function altCid(route){ return /메인/.test(route)?'common_bad_main' : /서브/.test(route)?'common_bad_sub' : 'alt_'+String(route||'story').replace(/[^0-9A-Za-z가-힣]+/g,'_'); }
+function altBg(t){
+  if(/휴대전화|클로즈업/.test(t)) return '';
+  if(/반지하|자취방|이현우의 방/.test(t)) return 'bg_room.webp';
+  if(/동아리|암실|사진 실습|복도/.test(t)) return 'bg_club_room.webp';
+  if(/카페/.test(t)) return /밤/.test(t) ? 'bg_cafe_night.webp' : 'bg_cafe.webp';
+  if(/공사 현장/.test(t)) return 'bg_street_dusk.webp';
+  if(/캠퍼스|산책로|벤치/.test(t)) return 'bg_campus_path.webp';
+  return '';
+}
+function altToStory(rows, cues){
+  const out=[]; let e=0, k=0, cid=altCid(rows[0].Route), epTitle='', firstBgm=/메인/.test(rows[0].Route)?'bgm_end_bad.mp3':'bgm_end_sad.mp3', gotBgm=false;
+  rows.forEach(r=>{
+    const T=r.Type, tx=(r.Text||'').trim();
+    if(T==='episode'){ e++; k=0; epTitle=tx.replace(/^에피소드\s*\d+\.\s*/,''); return; }
+    if(T==='chapter'||T==='system'||T==='ending'||!tx) return;
+    if(T==='scene' && /종료\s*$/.test(tx)) return;                      // '에피소드 1 종료' 같은 구분선
+    if(!e){ e=1; k=0; }
+    k++; const id=cid+'_ep'+e+'_'+String(k).padStart(4,'0');
+    let type=T==='dialogue'?'dialogue':T==='scene'?'scene':'narration', text=tx;
+    if(type==='dialogue') text=tx.replace(/^["“]\s*/,'').replace(/\s*["”]$/,'');
+    if(type==='scene'){ const cue=cues[id]=cues[id]||{}; const b=altBg(tx); if(b) cue.bg=b;
+      if(/회상/.test(tx)&&!/종료/.test(tx)&&cid==='common_bad_sub') cue.bgm='bgm_flashback_school.mp3'; else if(/현재|이현우의 방/.test(tx)&&cid==='common_bad_sub'&&gotBgm) cue.bgm=firstBgm; }
+    if(!gotBgm){ const cue=cues[id]=cues[id]||{}; cue.bgm=cue.bgm||firstBgm; gotBgm=true; }
+    out.push({chapter_id:cid, chapter_title:'', episode_no:String(e), episode_title:epTitle, node_id:id, type, speaker:r.Speaker||'', speaker_id:'', text, break_before:(k===1?'TRUE':''), branch:'', route:''});
+  });
+  return out;
+}
+function storyToScripts(rows, counter, cues){
+  const out=[];
+  rows.forEach(r=>{
+    if(!r.node_id || r.type==='choice') return;          // choice 행은 순서도(SUB_PICK)가 담당
+    const sid = (String(r.chapter_id||'')+'_ep'+(r.episode_no||'1')+(r.branch?'_'+r.branch:'')).toUpperCase();
+    counter[sid]=(counter[sid]||0)+1;
+    const cue = cues[r.node_id] || {};
+    out.push({
+      script_id:sid, line_no:counter[sid], node_id:r.node_id, _type:r.type,
+      speaker:r.speaker||'', text:r.text||'',
+      bg:cue.bg||'', char:cue.char || (r.type==='dialogue' && CHAR_DEFAULT[r.speaker_id]) || '',
+      cg:cue.cg||'', bgm:cue.bgm||'', set:cue.set||''
+    });
+  });
+  return out;
+}
+
+/* ---------- sound audio manager ---------- */
+let curAudio = null, curBgmFile = '';
+function vol(){ return (save.set.vol ?? 50) / 100; }
+function fadeOut(a){ let v=a.volume; const t=setInterval(()=>{ v-=0.08; if(v<=0){ clearInterval(t); a.pause(); } else a.volume=v; },50); }
+function playBgm(file){
+  if(!file || file === '-') {
+    if(curAudio){ fadeOut(curAudio); curAudio = null; curBgmFile = ''; }
+    return;
+  }
+  if(curBgmFile === file && curAudio) return;
+  if(curAudio){ fadeOut(curAudio); curAudio = null; }
+  curBgmFile = file;
+  const a = new Audio(BGM_DIR + file); a.loop = true; a.volume = vol(); curAudio = a;
+  a.play().catch(()=>{ /* 브라우저가 자동재생을 막은 경우: 첫 터치/클릭 때 다시 시도 */ });
+}
+function updateBgmVolume(){ if(curAudio) curAudio.volume = vol(); }
+addEventListener('pointerdown',()=>{ if(curAudio && curAudio.paused) curAudio.play().catch(()=>{}); else if(!curAudio && $('title') && !$('title').hidden) playBgm(TITLE_BGM); },{passive:true});
+
+/* ---------- csv ---------- */
+function parseCSV(text){
+  if(text.charCodeAt(0)===0xFEFF) text=text.slice(1);
+  const n=text.length, rows=[], plain=/[^,\r\n"]*/y; let i=0, row=[];
+  while(i<n){
+    let f='';
+    for(;;){                                   // 따옴표 필드와 일반 구간을 이어 붙여 한 칸을 만듭니다
+      if(text.charCodeAt(i)===34){
+        let j=i+1;
+        for(;;){ const k=text.indexOf('"',j); if(k<0){ f+=text.slice(j); i=n; break; } f+=text.slice(j,k); if(text.charCodeAt(k+1)===34){ f+='"'; j=k+2; } else { i=k+1; break; } }
+      } else { plain.lastIndex=i; plain.test(text); f+=text.slice(i,plain.lastIndex); i=plain.lastIndex; }
+      if(text.charCodeAt(i)!==34) break;
+    }
+    row.push(f);
+    if(i>=n){ rows.push(row); break; }
+    const ch=text.charCodeAt(i);
+    if(ch===44){ i++; if(i>=n){ row.push(''); rows.push(row); break; } continue; }
+    i++; if(ch===13&&text.charCodeAt(i)===10) i++;
+    rows.push(row); row=[];
+  }
+  const head=(rows.shift()||[]).map(h=>h.trim()), hl=head.length, out=[];
+  for(const r of rows){
+    let any=false; for(let k=0;k<r.length;k++) if(r[k]!==''){ any=true; break; }
+    if(!any) continue;
+    const o={}; for(let k=0;k<hl;k++) o[head[k]]=(r[k]??'').trim();
+    out.push(o);
+  }
+  return out;
+}
+
+/* ---------- data ---------- */
+const APP_VERSION='v1.23 (2026-12-02) · 사전 테스트';   // index.html 을 바꿀 때마다 올립니다 — CHANGELOG.md 참고
+let N={}, OUT={}, S={}, R={}, C={}, EDGES=[], srcLabel='내장';
+const _ic=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={ lock:_ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'), unlock:_ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.5"/>'), check:_ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>') };   // 선 아이콘 (이모지 대신)
+function build(d){
+  ftLoad(d); $('bStat').hidden=!FT.on;
+  N={}; OUT={}; S={}; R={}; C={}; EDGES=d.edges;
+  d.nodes.forEach(n=>N[n.node_id]=n);
+  d.routes.forEach(r=>R[r.route_id]=r);
+  (d.cg||[]).forEach(c=>C[c.cg_id]=c);
+  d.edges.forEach(e=>(OUT[e.from_id]??=[]).push(e));
+  d.scripts.forEach(s=>(S[s.script_id]??=[]).push(s));
+  Object.values(S).forEach(a=>a.sort((x,y)=>(+x.line_no)-(+y.line_no)));
+  // <ID>_EP1, <ID>_EP2 ... 로 나뉜 대본은 <ID> 하나로도 이어서 재생할 수 있게 별칭을 만듭니다 (예: JIWOO_DLC)
+  const fam={}; Object.keys(S).forEach(k=>{ const m=k.match(/^(.+)_EP(\d+)$/); if(m) (fam[m[1]]??=[]).push([+m[2],k]); });
+  Object.entries(fam).forEach(([base,a])=>{ if(!S[base]) S[base]=a.sort((x,y)=>x[0]-y[0]).flatMap(x=>S[x[1]]); });
+  document.getElementById('dl').innerHTML=Object.values(N).map(n=>`<option value="${n.node_id}">${n.title||''}</option>`).join('');
+}
+
+// story/ 폴더의 *route*.csv 를 자동 탐색 (GitHub Pages 에서는 GitHub API 로 목록을 읽고, 아니면 STORY_FOLDER_FILES 목록 사용)
+async function discoverStoryFiles(){ return ['story/project_y_common_route.csv']; }   // 체험판은 파일 목록을 고정
+async function _discoverStoryFilesUnused(){
+  // GitHub Pages 에서는 story/ 폴더를 API 로 조회(2.5초 제한, 탭 동안 결과 재사용) → 성공하면 실제 있는 파일만 요청합니다
+  try{
+    const m=location.hostname.match(/^(.+)\.github\.io$/), repo=location.pathname.split('/')[1];
+    if(m && repo){
+      const ck='projectY.demo.storyList:'+m[1]+'/'+repo; let list=null;
+      try{ list=JSON.parse(sessionStorage.getItem(ck)||'null'); }catch(e){}
+      if(!list){
+        const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),2500);
+        try{ const r=await fetch(`https://api.github.com/repos/${m[1]}/contents/story`,{signal:ac.signal});
+          if(r.ok){ list=(await r.json()).filter(f=>/\.csv$/i.test(f.name)).map(f=>'story/'+f.name); try{ sessionStorage.setItem(ck,JSON.stringify(list)); }catch(e){} } }
+        finally{ clearTimeout(tm); }
+      }
+      if(list && list.length) return list;
+    }
+  }catch(e){}
+  return STORY_FOLDER_FILES.slice();
+}
+
+async function fetchFirst(names){
+  for(const nm of names){
+    try{ const r=await fetch(nm,{cache:'no-cache'}); if(!r.ok) continue; const t=await r.text(); if(/^\s*</.test(t)) continue; return {text:t,name:nm}; }catch(e){}
+  }
+  return null;
+}
+async function loadData(){
+  const out={}, ext=[], keys=Object.keys(CSV_FILES);
+  // 순서도·지정표·스토리 파일 목록을 동시에 요청 (예전에는 하나씩 순서대로 기다렸습니다)
+  const [flow, assets, files] = await Promise.all([
+    Promise.all(keys.map(k=>fetchFirst(FLOW_DIRS.map(d=>d+CSV_FILES[k])))),
+    fetchFirst(FLOW_DIRS.map(d=>d+ASSET_FILE)),
+    discoverStoryFiles()
+  ]);
+  keys.forEach((k,i)=>{ if(flow[i]){ out[k]=parseCSV(flow[i].text); ext.push(flow[i].name); } else out[k]=parseCSV(EMBED[k]||''); });
+  const cues={}; if(assets) ext.push(assets.name);
+  parseCSV(assets ? assets.text : (EMBED.assets||'')).forEach(c=>{ if(c.node_id) cues[c.node_id]=c; });
+  // 스토리 CSV 도 동시에 받고, 줄 번호가 흐트러지지 않게 파일 순서대로 변환합니다 (type=choice 는 순서도가 담당)
+  const emb=(typeof STORY_EMBED!=='undefined') ? STORY_EMBED : {};
+  const got=await Promise.all(files.map(f=>fetchFirst([f])));
+  const parsed=files.map((f,i)=>{ const t=got[i]?got[i].text:emb[f]; if(t==null) return null; try{ let rw=parseCSV(t), alt=isAltStory(rw); if(alt) rw=altToStory(rw,cues); rw._alt=alt; return rw; }catch(e){ return null; } });
+  const sidOf=r=>(String(r.chapter_id||'')+'_ep'+(r.episode_no||'1')+(r.branch?'_'+r.branch:'')).toUpperCase();
+  const altSids=new Set(); parsed.forEach(rw=>{ if(rw&&rw._alt) rw.forEach(r=>altSids.add(sidOf(r))); });
+  let mergedScripts=out['scripts'].slice(); const counter={}, storyOk=[], storyFail=[], storyBad=[]; let storyLines=0;
+  files.forEach((file,i)=>{
+    try{
+      if(parsed[i]==null) throw new Error('없음');
+      const isAlt=parsed[i]._alt;
+      let rows=parsed[i]; if(!isAlt && altSids.size) rows=rows.filter(r=>!altSids.has(sidOf(r)));   // 같은 장이 두 형식으로 있으면 새 형식 파일을 우선
+      if(!rows.length||!rows[0].node_id){ if(rows.length) storyBad.push(file); throw new Error('형식 불일치'); }
+      const conv=storyToScripts(rows,counter,cues);
+      for(const c of conv) mergedScripts.push(c);
+      storyLines+=conv.length; storyOk.push(file); if(got[i]) ext.push(file);
+    }catch(e){ storyFail.push(file); }
+  });
+  console.log('[스토리 로드] 성공:',storyOk,'없음:',storyFail,'형식 불일치:',storyBad,'줄 수:',storyLines,'/ 배경·BGM 지정:',Object.keys(cues).length);
+  window.__storyInfo = storyOk.length ? `스토리 ${storyOk.length}개 파일 · ${storyLines}줄` : '스토리 파일을 못 불러왔습니다 — 웹 서버(또는 GitHub Pages)로 열거나 index_offline.html 을 쓰세요';
+  if(storyBad.length) window.__storyInfo += ` · ⚠ 형식이 달라 읽지 못한 파일: ${storyBad.join(', ')}`;
+  if(mergedScripts.length===0) mergedScripts=parseCSV(EMBED['scripts']||'');
+  out['scripts']=mergedScripts;
+  srcLabel=(ext.length?'외부 파일 '+ext.length+'개 로드':'CSV 내장본')+' · '+(window.__storyInfo||'');
+  return out;
+}
+
+/* ---------- save ---------- */
+let save={seen:{},flags:{},cg:{},read:{},cur:null,set:{...DEFAULT_SET}};
+try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if(s) save=Object.assign(save,s); }catch(e){}
+save.cg=save.cg||{}; save.read=save.read||{}; save.flags=save.flags||{}; save.seen=save.seen||{};
+save.set=Object.assign({...DEFAULT_SET},save.set||{});
+let _pt=0;
+function persistNow(){ clearTimeout(_pt); _pt=0; try{ localStorage.setItem(SAVE_KEY,JSON.stringify(save)); }catch(e){} }
+function persist(){ if(DEV_TOOLS && run.vars && Object.keys(run.vars).length){ try{ save.devVars=JSON.parse(JSON.stringify(run.vars)); }catch(e){} }   // 테스트 모드: 스탯·플래그를 챕터 이동 후에도 유지
+  if(!_pt) _pt=setTimeout(persistNow,500); }      // 문장마다 동기 저장하던 것을 묶어서 저장
+addEventListener('pagehide',persistNow); document.addEventListener('visibilitychange',()=>{ if(document.hidden) persistNow(); });
+
+/* ---------- run state ---------- */
+let run={vars:{},node:null,lines:[],i:0,mode:'idle',hist:[],log:[],typing:null,skip:false,skipTimer:null,menuEdges:null,auto:false,readyAt:0,bgFile:'',lastChar:'',resumeLine:0};
+const $=id=>document.getElementById(id);
+
+/* ---------- expressions ---------- */
+function g(name){
+  if(name==='best_aff'||name==='pick_count'||name.startsWith('can_')) return ftDerived(name);   // 스탯에서 계산되는 값
+  if(name in run.vars) return run.vars[name]; if(name in save.flags) return save.flags[name]; return 0; }
+function seen(id){ return !!save.seen[id]; }
+const _condCache=new Map();
+function evalCond(expr){
+  if(!expr) return true;
+  let fn=_condCache.get(expr);
+  if(fn===undefined){
+    const code=expr.replace(/'[^']*'|"[^"]*"|\b[A-Za-z_]\w*\b(?!\s*\()/g,m=>{
+      if(m[0]==="'"||m[0]==='"') return m;
+      if(['true','false','null'].includes(m)) return m;
+      return `g('${m}')`;
+    });
+    if(!/^[\w\s'"().<>=!&|+\-*\/%,]*$/.test(code)){ console.warn('조건식 거부:',expr); fn=null; }
+    else { try{ fn=Function('g','seen','"use strict";return ('+code+')'); }catch(e){ console.warn('조건식 오류:',expr,e); fn=null; } }
+    _condCache.set(expr,fn);
+  }
+  if(!fn) return false;
+  try{ return !!fn(g,seen); }catch(e){ console.warn('조건식 오류:',expr,e); return false; }
+}
+function applySet(str){
+  if(!str) return;
+  str.split(';').map(s=>s.trim()).filter(Boolean).forEach(p=>{
+    const m=p.match(/^([A-Za-z_]\w*)\s*(\+=|-=|=)\s*(.+)$/); if(!m) return;
+    let v=m[3].trim(); v = v==='true'?1: v==='false'?0 : (isNaN(+v)? v.replace(/^['"]|['"]$/g,'') : +v);
+    const cur=g(m[1]);
+    run.vars[m[1]] = m[2]==='='? v : m[2]==='+='? (+cur)+(+v) : (+cur)-(+v);
+  });
+}
+
+
+/* FT-LOGIC-BEGIN ===== 자유시간 · 스탯 시스템 (계산 부분) ===== */
+const FT={on:false,stats:[],S:{},actions:{},places:{},heroines:{},order:[],sess:{},items:{},rng:()=>Math.random()};
+const _num=(v,d=0)=>{ const x=parseFloat(v); return isNaN(x)?d:x; };
+function ftParseFx(s){ return String(s||'').split(/[;,]/).map(x=>x.trim()).filter(Boolean).map(x=>{ const m=x.match(/^([A-Za-z_]\w*)\s*([+-])\s*(\d+(?:\.\d+)?)$/); return m?{id:m[1],d:(m[2]==='-'?-1:1)*parseFloat(m[3])}:null; }).filter(Boolean); }
+function ftParseMap(s){ const o={}; String(s||'').split(';').forEach(p=>{ const m=p.trim().match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.]+)$/); if(m) o[m[1]]=parseFloat(m[2]); }); return o; }
+function ftLoad(d){
+  FT.stats=(d.stats||[]).filter(r=>r.id).map(r=>({id:r.id,label:r.label||r.id,group:r.group||'player',start:_num(r.start),min:_num(r.min,0),max:_num(r.max,100),hidden:r.hidden==='1'||r.hidden==='true'}));
+  FT.S={}; FT.stats.forEach(x=>FT.S[x.id]=x);
+  FT.actions={}; FT.places={};
+  (d.actions||[]).filter(r=>r.id).forEach(r=>{ if(r.kind==='place') FT.places[r.id]={id:r.id,label:r.label||r.id}; else FT.actions[r.id]={id:r.id,label:r.label||r.id,desc:r.desc||'',ap:_num(r.ap,1),fx:ftParseFx(r.effects),needs:r.needs||'',from:r.from_ft||''}; });
+  FT.heroines={}; FT.order=[];
+  (d.heroines||[]).filter(r=>r.id).forEach(r=>{ FT.heroines[r.id]={id:r.id,grp:(r.group||'main'),name:r.name||r.id,aff:r.aff_var||('aff_'+r.id),diff:r.difficulty||'',mult:_num(r.mult,1),variance:_num(r.variance),decay:_num(r.decay),crash:_num(r.crash_stress),fixed:_num(r.fixed_gain),trustVar:r.trust_var||'',trust:_num(r.trust_gain),alertVar:r.alert_var||'',alert:_num(r.alert_gain),alertDecay:_num(r.alert_decay),trustDecay:_num(r.trust_decay),alertPlaces:ftParseMap(r.alert_places),alertCharm:_num(r.alert_charm),likes:ftParseMap(r.likes),talk:r.talk_need||'',unlock:r.unlock||'',lock:r.lock_text||''}; FT.order.push(r.id); });
+  FT.sess={}; (d.freetime||[]).filter(r=>r.node_id).forEach(r=>FT.sess[r.node_id]={ap:_num(r.ap,5),title:r.title||'',sub:r.subtitle||'',grp:(r.group||'')});
+  FT.items={}; (d.items||[]).filter(r=>r.id).forEach(r=>FT.items[r.id]={id:r.id,label:r.label||r.id,tier:_num(r.tier,1),stat:r.stat||'',val:_num(r.value),price:_num(r.price),from:r.from_ft||'',desc:r.desc||''});
+  FT.on=FT.stats.length>0 && Object.keys(FT.actions).length>0 && FT.order.length>0;
+}
+const ftGet=(v,id)=>+(v[id]||0);
+const ftGrp=()=>run.vars.grp_sub?'sub':'main';                         // 지금 진행 중인 루트 그룹 (REPLAY_CHOICE 의 set 칸에서 기록)
+const ftOrder=()=>FT.order.filter(id=>FT.heroines[id].grp===ftGrp());
+const FT_BUST=85, BAD_NODE=()=>run.vars.grp_sub?'COMMON_BAD_SUB':'COMMON_BAD';
+function ftApFor(base){ const st=ftGet(run.vars,'stress'), t=st>=70?4:st>=50?5:6; return Math.max(0,Math.round(base-(6-t)*base/6)); }   // 시작 스트레스 0~49: 6 / 50~69: 5 / 70~84: 4 (일괄 자유시간은 비율 적용)
+function ftSet(v,id,val){ const x=FT.S[id]; val=Math.round(val); v[id]= x ? Math.max(x.min,Math.min(x.max,val)) : val; }
+function ftInit(v){
+  const carry = run.carryFrom || null;   // 새 회차 시작 때 고른 계승 기록 (없으면 초기 수치)
+  FT.stats.forEach(x=>{ if(x.id in v) return; v[x.id]=x.start;
+    if(carry && x.group==='player' && carry[x.id]>x.start){ v[x.id]=Math.min(x.max,carry[x.id]); v._carried=1; } });   // 체력·지식·매력만, 최대 100
+}
+function ftRecords(){ if(!save.hist){ save.hist=[]; if(save.carry) save.hist.push(Object.assign({t:0,end:'이전 기록'},save.carry)); } return save.hist; }
+function ftSaveCarry(){   // 한 회차가 끝났을 때(공통 에필로그·공통 배드엔딩 진입) 체력·지식·매력을 기록으로 남김
+  if(!FT.on || !run.vars || run.vars.stamina==null) return;
+  const rec={t:Date.now()}; FT.stats.filter(x=>x.group==='player').forEach(x=>{ rec[x.id]=ftGet(run.vars,x.id)-(((run.vars._it||{}).bonus||{})[x.id]||0); });   // 아이템 보너스는 계승 제외
+  const h=ftRecords(); h.push(rec); if(h.length>20) h.shift(); save.runs=(save.runs||0)+1; persist();
+  if(save.set.carryStats!==false) toast('이번 회차의 스탯이 기록되었습니다 (다음 회차 시작 때 계승 가능)');
+}
+function ftRecTxt(r){ const d=r.t?new Date(r.t):null; return (d?`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · `:'')+`체력 ${r.stamina||0} · 지식 ${r.knowledge||0} · 매력 ${r.charm||0}`; }
+function carryChoose(done){   // 새 회차 시작 시 계승 선택 (엔딩을 한 번이라도 본 뒤)
+  const h=(save.set.carryStats===false||!FT.on)?[]:ftRecords();
+  if(!h.length){ run.carryFrom=null; return done(); }
+  const last=h[h.length-1];
+  if(!save.set.carryAsk){ run.carryFrom=last; return done(); }
+  const ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(8,10,16,.82);display:flex;align-items:center;justify-content:center;padding:16px';
+  const box=document.createElement('div'); box.style.cssText='max-width:440px;width:100%;max-height:85vh;overflow:auto;background:#1a1f2b;border:1px solid #2f3748;border-radius:12px;padding:18px;color:#dfe3ea';
+  ov.appendChild(box); document.body.appendChild(ov);
+  const fin=c=>{ ov.remove(); run.carryFrom=c; done(); };
+  const btn=(t,f)=>{ const b=document.createElement('button'); b.className='btn'; b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0;padding:12px'; b.textContent=t; b.onclick=f; box.appendChild(b); };
+  const main=()=>{ box.innerHTML='<h3 style="margin:0 0 6px">스탯 계승</h3><div style="font-size:14px;opacity:.8">이전 회차의 체력·지식·매력을 새 회차로 가져올까요? 계승하지 않아도 기존 기록은 삭제되지 않습니다.</div>';
+    btn('계승 안 함 (체력·지식·매력 10으로 시작)',()=>fin(null));
+    btn('가장 최근 기록으로 계승\n'+ftRecTxt(last),()=>fin(last));
+    btn('저장된 기록에서 선택…',pick); };
+  const pick=()=>{ box.innerHTML='<h3 style="margin:0 0 6px">계승할 기록 선택</h3>';
+    h.slice().reverse().forEach(r=>btn(ftRecTxt(r),()=>fin(r))); btn('← 뒤로',main); };
+  main();
+}
+/* ---------- 상점 · 아이템 ---------- */
+const FT_RANK={FT_1:1,FT_2:2,FT_3:3,FT_4:4}, FT_WHEN={FT_1:'20세 챕터 1',FT_2:'20세 챕터 2',FT_3:'20세 챕터 3',FT_4:'21세 챕터 1'};
+const ftRankOf=id=>FT_RANK[id]||99;                       // 일괄·서브 자유시간은 전부 해금
+const ftAvail=from=>!from || ((run.vars._ft&&run.vars._ft.rank)||99)>=ftRankOf(from);
+const won=v=>'₩'+ftGet(v,'won').toLocaleString();
+function ftIt(v){ return v._it=v._it||{bought:{},inv:[],buffs:[],perm:[],pend:[],bonus:{}}; }
+function ftItemBuy(id){
+  const it=FT.items[id], v=run.vars, S=ftIt(v); if(!it) return false;
+  if(S.bought[id]) return toast('이번 회차에 이미 구매했습니다'),false;
+  if(!ftAvail(it.from)) return toast('아직 해금되지 않은 상품입니다'),false;
+  if(ftGet(v,'won')<it.price) return toast('재화가 부족합니다'),false;
+  ftSet(v,'won',ftGet(v,'won')-it.price); S.bought[id]=1; (it.tier>=3?S.pend:S.inv).push(id); persist(); return true;
+}
+function ftItemApply(id,kind){   // 소모형: 사용 시 3회분 유지 / 패시브: 구매 완료 창을 누르면 영구 적용
+  const it=FT.items[id], v=run.vars, S=ftIt(v), b=ftGet(v,it.stat); ftSet(v,it.stat,b+it.val); const d=ftGet(v,it.stat)-b;
+  S.bonus[it.stat]=(S.bonus[it.stat]||0)+d;
+  if(kind==='use'){ S.inv.splice(S.inv.indexOf(id),1); S.buffs.push({id,stat:it.stat,delta:d,left:3}); }
+  else { S.pend.splice(S.pend.indexOf(id),1); S.perm.push({id,stat:it.stat,delta:d}); }
+  persist();
+}
+function ftItemsTick(v){   // 자유시간이 끝날 때마다 소모형 효과의 남은 횟수를 하나씩 줄임
+  const S=ftIt(v), gone=[]; S.buffs.forEach(b=>{ b.left--; if(b.left<=0){ ftSet(v,b.stat,ftGet(v,b.stat)-b.delta); S.bonus[b.stat]=(S.bonus[b.stat]||0)-b.delta; gone.push(FT.items[b.id].label); } });
+  S.buffs=S.buffs.filter(b=>b.left>0); return gone;
+}
+function ftJobs(){
+  const ft=run.vars._ft; let ov=$('ftJobs');
+  if(!ov){ ov=document.createElement('div'); ov.id='ftJobs'; ov.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(8,10,16,.92);overflow-y:auto;padding:70px 14px 28px;color:#dfe3ea'; document.body.appendChild(ov); }
+  ov.hidden=false; ov.onclick=e=>e.stopPropagation();
+  let h=`<div style="max-width:520px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">아르바이트</h3><b style="color:#e6c47a">${won(run.vars)}</b></div><div style="font-size:12px;opacity:.65;margin:4px 0 10px">행동력 ${ft.ap} 남음 · 한 번 일하면 행동력 1을 씁니다.</div>`;
+  Object.values(FT.actions).filter(a=>a.id.startsWith('job_')).forEach(a=>{ const lock=a.from&&!ftAvail(a.from), cant=lock||ft.ap<a.ap;
+    h+=`<button class="btn" data-j="${a.id}" ${cant?'disabled':''} style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;${cant?'opacity:.55':''}">${a.label}<br><small style="opacity:.75">${lock?(FT_WHEN[a.from]||'')+' 이후 이용 가능':a.desc+' · 행동력 '+a.ap}</small></button>`; });
+  ov.innerHTML=h+'<button class="btn" id="jbClose" style="margin-top:10px">닫기</button></div>';
+  ov.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{ ov.hidden=true; ftAct(b.dataset.j); });
+  $('jbClose').onclick=()=>{ ov.hidden=true; };
+}
+function ftShop(tab){
+  tab=tab||'buy'; const v=run.vars, S=ftIt(v); let ov=$('ftShop');
+  if(!ov){ ov=document.createElement('div'); ov.id='ftShop'; ov.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(8,10,16,.92);overflow-y:auto;padding:70px 14px 28px;color:#dfe3ea'; document.body.appendChild(ov); }
+  ov.hidden=false; ov.onclick=e=>e.stopPropagation();
+  const stN={stamina:'체력',knowledge:'지식',charm:'매력'}, tn={1:'기본',2:'중급',3:'고급'};
+  let h=`<div style="max-width:520px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">상점</h3><b style="color:#e6c47a">${won(v)}</b></div><div style="font-size:12px;opacity:.65;margin:4px 0 10px">상점 이용은 행동력을 쓰지 않습니다. 같은 상품은 한 회차에 한 번만 살 수 있어요.</div>`+
+    `<div style="display:flex;gap:6px;margin-bottom:10px"><button class="btn" data-t="buy" style="${tab==='buy'?'outline:2px solid #e6c47a':''}">구매</button><button class="btn" data-t="inv" style="${tab==='inv'?'outline:2px solid #e6c47a':''}">인벤토리${(S.inv.length+S.pend.length)?` (${S.inv.length+S.pend.length})`:''}</button><button class="btn" id="shClose" style="margin-left:auto">닫기</button></div>`;
+  if(tab==='buy'){
+    Object.values(FT.items).forEach(it=>{ const ok=ftAvail(it.from), own=S.bought[it.id], cant=!ok||own||ftGet(v,'won')<it.price;
+      h+=`<button class="btn" data-b="${it.id}" ${cant?'disabled':''} style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin:6px 0;padding:10px 12px;${cant?'opacity:.55':''}"><span>${ok?it.label:'???'} <small style="opacity:.7">${tn[it.tier]||''} · ${ok?`${stN[it.stat]} +${it.val} · ${it.tier>=3?'영구':'3회분'}`:(FT_WHEN[it.from]||'')+' 해금'}</small></span><b>${own?'구매 완료':'₩'+it.price.toLocaleString()}</b></button>`; });
+  } else {
+    if(!S.inv.length&&!S.pend.length&&!S.buffs.length&&!S.perm.length) h+='<div style="opacity:.6;padding:14px 2px">보유한 아이템이 없습니다.</div>';
+    S.pend.forEach(id=>{ const it=FT.items[id]; h+=`<button class="btn" data-p="${id}" style="display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;border-color:var(--happy)">${it.label} 구매 완료 <small>(눌러서 ${stN[it.stat]} +${it.val} 영구 적용)</small></button>`; });
+    S.inv.forEach(id=>{ const it=FT.items[id]; h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0;padding:8px 12px;border:1px solid #3a4258;border-radius:8px"><span>${it.label} <small style="opacity:.7">${stN[it.stat]} +${it.val} · 사용하면 3회분</small></span><button class="btn" data-u="${id}">사용</button></div>`; });
+    if(S.buffs.length) h+='<div style="margin:12px 0 2px;font-size:12px;opacity:.6">적용 중</div>'+S.buffs.map(b=>`<div style="padding:4px 2px;font-size:14px">${FT.items[b.id].label} · ${stN[b.stat]} +${b.delta} · 자유시간 ${b.left}회 남음</div>`).join('');
+    if(S.perm.length) h+='<div style="margin:12px 0 2px;font-size:12px;opacity:.6">영구 효과</div>'+S.perm.map(b=>`<div style="padding:4px 2px;font-size:14px">${FT.items[b.id].label} · ${stN[b.stat]} +${b.delta}</div>`).join('');
+  }
+  ov.innerHTML=h+'</div>';
+  ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>ftShop(b.dataset.t));
+  ov.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{ const id=b.dataset.b; if(ftItemBuy(id)){ const it=FT.items[id]; if(it.tier>=3){ ftShop('inv'); toast('구매 완료! 인벤토리에서 눌러 효과를 적용하세요'); } else toast(it.label+' 구매 · 인벤토리에서 사용하세요'); ftShop(it.tier>=3?'inv':'buy'); ftBuild('play',N[run.node]); } });
+  ov.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ ftItemApply(b.dataset.u,'use'); toast('아이템을 사용했습니다'); ftShop('inv'); ftBuild('play',N[run.node]); });
+  ov.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ ftItemApply(b.dataset.p,'perm'); toast('효과가 적용되었습니다'); ftShop('inv'); ftBuild('play',N[run.node]); });
+  $('shClose').onclick=()=>{ ov.hidden=true; };
+}
+function ftChange(v,ch,id,d){ const b=ftGet(v,id); ftSet(v,id,b+d); const a=ftGet(v,id); if(a!==b) ch.push({id,d:a-b}); }
+function ftEff(v){ let e=1; const f=ftGet(v,'fatigue'), st=ftGet(v,'stress'); if(f>=70) e*=.6; else if(f>=40) e*=.85; if(st>=70) e*=.8; return e; }
+const FT_BASE_DATE=14, FT_BLUNDER_AT=60, FT_BLUNDER_P=.35, FT_REST_BETWEEN=15;
+function ftApply(v,aid,ctx){
+  const a=FT.actions[aid], out={ch:[],msg:[],bad:false}; ctx=ctx||{};
+  const eff=ftEff(v), s0=ftGet(v,'stress');
+  a.fx.forEach(e=>{ let d=e.d; if(d>0 && e.id!=='stress' && e.id!=='fatigue' && e.id!=='won') d=Math.max(1,Math.round(d*eff)); ftChange(v,out.ch,e.id,d); });
+  if(a.needs==='heroine'){
+    const h=FT.heroines[ctx.heroine]; if(!h) return out;
+    const pm=h.likes[ctx.place]??1;
+    v._ft=v._ft||{}; v._ft.dated=v._ft.dated||{}; v._ft.dated[h.id]=1;
+    v._known=v._known||{}; (v._known[h.id]=v._known[h.id]||{})[ctx.place]=pm;
+    if(h.crash && s0>=h.crash){                       // 익스트림: 스트레스 관리 실패 = 결정적 실수
+      ftChange(v,out.ch,h.aff,-25); v['fail_'+h.id]=1; out.bad=true;
+      out.msg.push(`스트레스가 한계였다. 결정적인 순간에 말이 헛나왔다… ${h.name}과(와)의 관계가 틀어졌다.`);
+    } else if(s0>=FT_BLUNDER_AT && FT.rng()<FT_BLUNDER_P){
+      ftChange(v,out.ch,h.aff,-8); if(h.trustVar) ftChange(v,out.ch,h.trustVar,-10); out.bad=true;
+      out.msg.push('지친 탓에 말실수를 했다… 분위기가 어색해졌다.');
+    } else if(h.talk && !evalCond(h.talk)){
+      out.msg.push(`${h.name}은(는) 대화에 흥미를 보이지 않았다… (지식이나 매력이 더 필요하다)`);
+    } else if(h.fixed>0){                              // 헬: 일반 호감도는 고정 폭, 숨겨진 신용/경계를 같이 관리
+      ftChange(v,out.ch,h.aff,h.fixed);
+      if(h.trustVar) ftChange(v,out.ch,h.trustVar, s0<50 ? Math.round(h.trust*pm) : Math.round(h.trust*.4));   // 마음의 여유가 없으면 믿음이 쌓이지 않는다
+      if(h.alertVar) ftChange(v,out.ch,h.alertVar, Math.max(0, h.alert + (h.alertPlaces[ctx.place]||0) + (h.alertCharm>0?Math.floor(ftGet(v,'charm')/h.alertCharm):0)));   // 붐비는 곳·눈에 띄는 모습일수록 주변을 살핀다
+      const al=h.alertVar?ftGet(v,h.alertVar):0, tr=h.trustVar?ftGet(v,h.trustVar):0;
+      out.msg.push(al>=55?`${h.name}은(는) 내내 주변을 둘러보았다… 마음 편히 이야기할 분위기가 아니었다.`: s0>=50?`${h.name}은(는) 어딘가 불안해 보이는 당신을 믿지 못하는 눈치였다.`: tr>=40?`${h.name}의 표정이 한결 풀려 있었다.`:`${h.name}은(는) 여전히 거리를 두고 있다… 하지만 조금은 마음을 연 것 같다.`);
+    } else {
+      let gain=FT_BASE_DATE*pm*h.mult*eff*(1+ftGet(v,'charm')/200);
+      if(h.variance>0) gain*=(1-h.variance)+FT.rng()*2*h.variance;   // 익스트림: 변동 폭 극대화
+      gain=Math.round(gain); ftChange(v,out.ch,h.aff,gain);
+      out.msg.push(pm>=1.2?'취향에 딱 맞는 장소였다.':pm<=.8?'별로 좋아하는 장소가 아니었던 것 같다.':'무난한 시간이었다.');
+    }
+  }
+  return out;
+}
+function ftEndSession(v){
+  const out={ch:[],msg:[]}, dated=(v._ft&&v._ft.dated)||{};
+  ftOrder().forEach(id=>{ const h=FT.heroines[id]; if(dated[id]) return;
+    if(h.decay>0 && ftGet(v,h.aff)>0){ ftChange(v,out.ch,h.aff,-h.decay); out.msg.push(`${h.name}: 연락이 뜸해져 호감도가 줄었다.`); }
+    if(h.alertVar && h.alertDecay>0) ftChange(v,out.ch,h.alertVar,-h.alertDecay);
+    if(h.trustVar && h.trustDecay>0 && ftGet(v,h.trustVar)>0){ ftChange(v,out.ch,h.trustVar,-h.trustDecay); out.msg.push(`${h.name}: 연락이 없어 조금 멀어진 것 같다.`); }
+  });
+  ftChange(v,out.ch,'fatigue',-FT_REST_BETWEEN);
+  return out;
+}
+function ftDerived(name){
+  if(!FT.on) return name==='best_aff'?100:name==='pick_count'?99:1;     // 데이터 없으면 예전 동작 유지
+  if(name==='best_aff') return Math.max(0,...ftOrder().map(id=>ftGet(run.vars,FT.heroines[id].aff)));
+  const can=id=>{ const h=FT.heroines[id]; return !!h && evalCond(h.unlock); };
+  if(name==='pick_count') return ftOrder().filter(can).length;
+  return can(name.slice(4))?1:0;
+}
+/* FT-LOGIC-END */
+
+/* ===== 자유시간 · 스탯 시스템 (화면) ===== */
+const _lbl=id=>(FT.S[id]?.label||id).replace(' 호감도','');
+function ftRow(id,cls){ const x=FT.S[id], v=ftGet(run.vars,id); return `<div class="sr ${cls||''}"><span>${_lbl(id)}</span><i><u style="width:${(v-x.min)/(x.max-x.min)*100}%"></u></i><em>${v}</em></div>`; }
+function ftHeroHtml(){
+  return `<div class="box"><h4>히로인 호감도</h4>`+ftOrder().map(id=>{
+    const h=FT.heroines[id], v=ftGet(run.vars,h.aff), can=evalCond(h.unlock), fail=run.vars['fail_'+id];
+    const dev=DEV_TOOLS&&h.trustVar?` · 신용 ${ftGet(run.vars,h.trustVar)} / 경계 ${ftGet(run.vars,h.alertVar)}`:'';
+    return `<div class="sr aff"><span>${h.name}<small>${h.diff}</small></span><i><u style="width:${v}%"></u></i><em>${v}</em></div>`+
+      `<div class="hn ${fail?'bad':can?'ok':''}">${fail?'관계 경색 · ':''}${can?IC.check+'루트 선택 가능':IC.lock+h.lock}${dev}</div>`;
+  }).join('')+`</div>`;
+}
+function ftBuild(mode,n){
+  const ft=run.vars._ft, cfg=FT.sess[n&&n.node_id]||{}, eff=ftEff(run.vars);
+  const effTxt=eff>=1?'':` · 현재 효율 ×${eff.toFixed(2)} (피로·스트레스 때문)`;
+  const play=mode==='play';
+  let h=`<div class="hd"><div><h3>${play?(cfg.title||n.title):'현재 스탯'}</h3><div class="sub">${play?(cfg.sub||''):'자유시간에서 쌓은 수치가 루트와 엔딩 선택지를 결정합니다'}</div></div>`+
+    (play?`<div class="ap">행동력 <b>${ft.ap}</b> / ${ft.max}<br><span style="color:#e6c47a">${won(run.vars)}</span></div>`:'')+`</div>`;
+  if(play){   // 행동 → 결과 로그를 맨 위에 (휴대폰에서 스크롤 없이 바로 결과가 보이도록)
+    h+=`<div class="box"><h4>무엇을 할까</h4><div class="ftb">`+Object.values(FT.actions).filter(a=>!a.id.startsWith('job_')).map(a=>{ const lock=a.from&&!ftAvail(a.from); return `<button data-a="${a.id}" ${ft.ap<a.ap||lock?'disabled':''}>${a.label}<small>${lock?(FT_WHEN[a.from]||'')+' 이후 이용 가능':a.desc+' · 행동력 '+a.ap}</small></button>`; }).join('')+(Object.keys(FT.actions).some(k=>k.startsWith('job_'))?`<button data-jobs="1">아르바이트<small>재화(₩)를 벌어요 · 종류를 골라 일합니다</small></button>`:'')+(Object.keys(FT.items).length?`<button data-shop="1">상점<small>능력치 아이템 구매·사용 · 행동력 소모 없음</small></button>`:'')+`</div></div>`;
+    h+=`<div class="box"><div id="ftLog">${(run._ftLog||[]).join('')||'<div class="hint">행동을 골라 보세요. 데이트는 누구와 어디로 갈지 고릅니다.</div>'}</div></div>`;
+    if(DEV_TOOLS) h+=`<div class="box"><h4>테스트 모드</h4><div class="ftb"><button data-c="stats">스탯 +20</button><button data-c="aff">호감도 +30</button><button data-c="calm">스트레스·피로 0</button><button data-c="ap">행동력 +6</button><button data-c="won">₩ +50,000</button></div></div>`;
+  }
+  if(play && run.vars._carried && !ft.n && (n.node_id==='FT_1'||n.node_id==='FT_QUICK')) h+=`<div class="hint">이전 회차에서 쌓은 스탯을 이어받았습니다. (설정 → 다회차 스탯 이월에서 끌 수 있어요)</div>`;
+  h+=`<div class="grid"><div class="box"><h4>주인공 스탯</h4>${['stamina','knowledge','charm'].map(i=>ftRow(i)).join('')}</div>`+
+     `<div class="box"><h4>컨디션</h4>${ftRow('stress','warm')}${ftRow('fatigue','warm')}<div class="hint">스트레스가 높으면 말실수와 선택지 봉쇄 위험이 커지고, 피로가 쌓이면 성과가 줄어듭니다${effTxt}</div></div></div>`;
+  h+=ftHeroHtml();
+  h+= play ? `<button class="ftdone ${ft.ap>0?'dim':''}" id="ftDone">${ft.ap>0?'남은 행동력을 두고 자유시간 마치기':'자유시간 마치기'}</button>` : `<button class="ftdone" id="ftClose">닫기</button>`;
+  const sc=$('ft').scrollTop;
+  $('ftIn').innerHTML=h; $('ft').scrollTop=sc;
+  $('ftIn').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>ftAct(b.dataset.a));
+  $('ftIn').querySelectorAll('[data-jobs]').forEach(b=>b.onclick=()=>ftJobs());
+  $('ftIn').querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>ftShop('buy'));
+  $('ftIn').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>ftCheat(b.dataset.c));
+  if($('ftDone')) $('ftDone').onclick=()=>ftFinish();
+  if($('ftClose')) $('ftClose').onclick=()=>{ $('ft').hidden=true; };
+}
+function ftCheat(c){
+  const v=run.vars; const st=['stamina','knowledge','charm'];
+  if(c==='stats') st.forEach(i=>ftChange(v,[],i,20));
+  if(c==='aff') ftOrder().forEach(id=>{ const h=FT.heroines[id]; ftChange(v,[],h.aff,30); if(h.trustVar){ ftChange(v,[],h.trustVar,30); ftChange(v,[],h.alertVar,-20); } });
+  if(c==='calm'){ ftSet(v,'stress',0); ftSet(v,'fatigue',0); }
+  if(c==='ap') run.vars._ft.ap+=6;
+  if(c==='won') ftChange(v,[],'won',50000);
+  persist(); ftBuild('play',N[run.node]);
+}
+function ftBust(){   // 스트레스 85 이상: 자유시간·이벤트 도중이라도 즉시 현재 그룹의 공통 배드엔딩
+  toast('스트레스가 한계에 달했다…'); delete run.vars._ft; run._ftLog=[]; $('ft').hidden=true; $('ftPick').hidden=true; persist(); enter(BAD_NODE());
+}
+function ftEnter(n){
+  if(!FT.on) return advance();                       // 데이터 파일이 없으면 자유시간을 건너뜁니다
+  ftInit(run.vars);
+  if(ftGet(run.vars,'stress')>=FT_BUST && !(run.vars._ft&&run.vars._ft.node===n.node_id)) return ftBust();   // AP 를 지급하지 않고 바로 배드엔딩
+  const cfg=FT.sess[n.node_id]||{ap:5}, ap0=ftApFor(cfg.ap);
+  if(!run.vars._ft || run.vars._ft.node!==n.node_id){ run.vars._ft={node:n.node_id,ap:ap0,max:ap0,dated:{},n:0,rank:ftRankOf(n.node_id)}; run._ftLog=[]; }
+  run.mode='ft'; run.readyAt=0; setSkip(false); $('ft').hidden=false; ftBuild('play',n);
+}
+function ftAct(aid){
+  const a=FT.actions[aid], ft=run.vars._ft; if(!a||!ft) return;
+  if(ft.ap<a.ap){ toast('행동력이 부족합니다'); return; }
+  if(a.from && !ftAvail(a.from)){ toast('아직 이용할 수 없습니다 ('+(FT_WHEN[a.from]||'')+' 이후)'); return; }
+  if(a.needs==='heroine') return ftPickDate(aid);
+  ftRun(aid,{});
+}
+function ftPickDate(aid){
+  const p=$('ftPick'); p.hidden=false;
+  const close=()=>{ p.hidden=true; };
+  const step1=()=>{
+    p.innerHTML=`<div class="q">누구와 만날까?</div>`+ftOrder().map(id=>{ const h=FT.heroines[id]; return `<button data-h="${id}">${h.name}<small>${h.diff} · 호감도 ${ftGet(run.vars,h.aff)}</small></button>`; }).join('')+`<button class="x">취소</button>`;
+    p.querySelectorAll('[data-h]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); step2(b.dataset.h); });
+    p.querySelector('.x').onclick=ev=>{ ev.stopPropagation(); close(); };
+  };
+  const step2=hid=>{
+    const h=FT.heroines[hid], known=(run.vars._known&&run.vars._known[hid])||{};
+    p.innerHTML=`<div class="q">${h.name}와(과) 어디로 갈까?</div>`+Object.values(FT.places).map(pl=>{ const r=known[pl.id]; const hint=r==null?'':r>=1.2?'좋아했던 곳':r<=.8?'별로였던 곳':'무난했던 곳'; return `<button data-p="${pl.id}">${pl.label}<small>${hint||'아직 반응을 모른다'}</small></button>`; }).join('')+`<button class="x">뒤로</button>`;
+    p.querySelectorAll('[data-p]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); close(); ftRun(aid,{heroine:hid,place:b.dataset.p}); });
+    p.querySelector('.x').onclick=ev=>{ ev.stopPropagation(); step1(); };
+  };
+  step1();
+}
+function ftRun(aid,ctx){
+  const a=FT.actions[aid], ft=run.vars._ft;
+  const r=ftApply(run.vars,aid,ctx); ft.ap-=a.ap; ft.n=(ft.n||0)+1; persist();
+  const chip=c=>{ if(FT.S[c.id]?.hidden && !DEV_TOOLS) return ''; if(c.id==='won') return `<span class="chip up">₩ +${c.d.toLocaleString()}</span>`; const inv=(c.id==='stress'||c.id==='fatigue'); const good=inv?c.d<0:c.d>0; return `<span class="chip ${good?'up':'dn'}">${_lbl(c.id)} ${c.d>0?'+':''}${c.d}</span>`; };
+  const who=ctx.heroine?` · ${FT.heroines[ctx.heroine].name} (${FT.places[ctx.place]?.label||''})`:'';
+  run._ftLog=[`<div class="ln"><b>${a.label}${who}</b><br>${r.ch.map(chip).join('')}${r.msg.map(m=>`<div>${m}</div>`).join('')}</div>`].concat(run._ftLog||[]).slice(0,6);
+  ftBuild('play',N[run.node]);
+}
+function ftFinish(){
+  const r=ftEndSession(run.vars), gone=ftItemsTick(run.vars);
+  if(r.msg.length) toast(r.msg[0]); else if(gone.length) toast('효과가 끝났습니다: '+gone.join(', '));
+  delete run.vars._ft; run._ftLog=[]; persist();
+  $('ft').hidden=true; $('ftPick').hidden=true; advance();
+}
+function ftOpenView(){ if(!FT.on) return; ftInit(run.vars); $('ft').hidden=false; ftBuild('view'); }
+
+/* ---------- ui helpers ---------- */
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!==id); }
+function toast(t){ const el=$('toast'); el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,2200); }
+const rName=r=>R[r]?.name_kr||'';
+const TONE={happy:'#d9a566',sad:'#6f8fb8',bad:'#b4565c',true:'#9a82c9'};
+const isEndLike=t=>['ending','episode','epilogue','dlc','dlc_hub'].includes(t);
+
+function setScene(n){
+  const r=R[n.route]; const accent=r?.accent||'#8d97ab';
+  document.documentElement.style.setProperty('--accent',accent);
+  const tone=TONE[n.ending]||accent;
+  document.documentElement.style.setProperty('--tone',tone+'55');
+  const base = n.ending==='bad' ? '#1a1214' : n.ending==='sad' ? '#12182a' : n.ending==='true' ? '#1a1630' : n.ending==='happy' ? '#241d18' : '#171b2a';
+  if(!run.bgFile) $('bg').style.backgroundImage=`linear-gradient(160deg,${accent}33 0%,${base} 55%,#0d0f16 100%)`;   // 배경 이미지가 있으면 장면이 바뀌어도 유지
+  $('hud').textContent=[rName(n.route),n.age?`현우 ${n.age}세`:'',DEV_TOOLS?n.node_id:''].filter(Boolean).join('  ·  ');
+  renderVD();
+}
+function renderVD(){
+  const v=run.vars.vd ?? R[N[run.node]?.route]?.vd_init;
+  const ok = v!==undefined && v!=='' ;
+  $('vd').hidden=!ok; if(ok) $('vdv').textContent=(+v).toFixed(1)+' m';
+}
+function setAssets(line){
+  if(line?.bg && line.bg!==run.bgFile){
+    if(run.bgFile) run.lastChar='';                      // 장면(배경)이 바뀌면 이전 캐릭터는 내립니다
+    run.bgFile=line.bg; const u=IMG_DIR+line.bg, im=new Image();
+    im.onload=()=>{ if(run.bgFile===line.bg) $('bg').style.backgroundImage=`url("${u}")`; };
+    im.onerror=()=>{ console.warn('배경 파일 없음:',u); }; im.src=u;
+  }
+  if(line?.char==='-') run.lastChar='-'; else if(line?.char) run.lastChar=line.char;
+  const el=$('chimg');
+  let file='';
+  if(line){ file = run.lastChar==='-' ? '' : (run.lastChar || R[N[run.node]?.route]?.char_file || ''); }
+  if(file){ el.onerror=()=>el.hidden=true; el.onload=()=>el.hidden=false; el.src=CHAR_DIR+file; } else el.hidden=true;
+  if(line?.bgm) playBgm(line.bgm);
+}
+
+/* ---------- flow ---------- */
+function startAt(id, fresh, line){
+  if(fresh){ run.vars={}; run.hist=[]; if(!run.carryFrom) run.carryFrom=null; run.log=[]; run.lastChar=''; run.bgFile=''; }
+  run.resumeLine=line||0;
+  show('game'); enter(id);
+}
+function enter(id){
+  if(id==='REPLAY_CHOICE' && !save.flags.sub_unlocked && N['CH1_EP1']) id='CH1_EP1';
+  const n=N[id];
+  if(!n){ toast('노드를 찾을 수 없습니다: '+id); return toTitle(); }
+  if(run.only && run.only.node!==id) run.only=null;
+  if(id==='CH1_EP1' && run.node==='REPLAY_CHOICE'){ run.vars={}; run.log=[]; run.bgFile=''; }   // 타이틀로 나가지 않고 2회차를 시작해도 새 회차로 초기화
+  if(id==='COMMON_EPILOGUE' || id==='COMMON_BAD' || id==='COMMON_BAD_SUB') ftSaveCarry();
+  stopTyping(); $('menu').hidden=true; $('card').hidden=true; $('dialog').hidden=true; $('cg').hidden=true; $('ft').hidden=true; $('ftPick').hidden=true;
+  if(FT.on) ftInit(run.vars);
+  if(FT.on && ftGet(run.vars,'stress')>=FT_BUST && N[id] && N[id].group!=='COMMON_BAD' && !['start','end','unlock','choice','freetime'].includes(N[id].type) && id!=='FIRST_ROUTE' && !run.vars._bust){ run.vars._bust=1; return ftBust(); }   // 스토리 이벤트로 85 가 된 경우
+  run.node=id; run.hist.push(id); if(run.hist.length>60) run.hist.shift();
+  save.seen[id]=1; save.cur = n.type==='end' ? null : {node:id,vars:run.vars,line:0};
+  persist();
+  setScene(n);
+  updateSkipBtn();
+  if(save.set.skipCommon && n.skip_to && evalCond(n.skip_when)){ toast('공통 루트를 건너뜁니다'); return enter(n.skip_to); }
+  switch(n.type){
+    case 'unlock': if(id==='SUB_UNLOCK'){ save.flags.sub_unlocked=1; persist(); toast('서브 히로인 루트가 해금되었습니다'); } return advance();
+    case 'route_done': save.flags[n.route+'_cleared']=1; persist(); return advance();
+    case 'choice': case 'check': return advance(true);
+    case 'freetime': return ftEnter(n);
+    case 'end': return showCard(n,true);
+    default: showCard(n,false); if(run.resumeLine>0 && getLines(n).length) startLines(); else run.resumeLine=0; return;
+  }
+}
+function getLines(n){ const sid=n.script_id||n.node_id; if(run.only&&run.only.node===n.node_id&&S[run.only.sid]) return S[run.only.sid]; return S[sid]||S[sid+'_EP1']||[]; }   // run.only: 테스트 모드 챕터 이동표에서 DLC 에피소드 하나만 재생
+function updateSkipBtn(){ const n=N[run.node]; $('bCSkip').hidden=!(n&&n.skip_to&&evalCond(n.skip_when)); }
+function showCard(n,isEnd){
+  const el=$('card'); el.className=n.ending||''; el.hidden=false; run.mode='card';
+  const endLike=isEndLike(n.type);
+  const k=endLike ? [rName(n.route),n.subtitle].filter(Boolean).join(' · ') : (n.subtitle? n.title : '');
+  const big=endLike ? n.title : (n.subtitle||n.title);
+  const has=getLines(n).length>0;
+  el.innerHTML=`<div class="k">${k}</div><h2>${big}</h2>${n.age&&endLike?`<div class="a">현우 ${n.age}세</div>`:''}<div class="rule"></div>`+
+    (isEnd?`<button class="go" id="goTitle">타이틀로</button>`:`<div class="w">${has?'탭하여 계속':'대본 연결 전 · 탭하여 계속'}</div>`);
+  run.readyAt = (isEnd||endLike) ? 0 : Date.now();   // 오토: 엔딩 카드에서는 멈춥니다
+  if(isEnd) $('goTitle').onclick=e=>{e.stopPropagation();toTitle();};
+  setAssets(null);
+}
+function startLines(){
+  const n=N[run.node]; run.lines=getLines(n);
+  $('card').hidden=true; run.readyAt=0;
+  if(!run.lines.length){ run.resumeLine=0; return advance(); }
+  preloadEpisode();
+  run.i=Math.min(run.resumeLine||0,run.lines.length-1); run.resumeLine=0;
+  if(run.i>0) restoreAssets(run.i); else run.lastChar='';
+  run.mode='line'; $('dialog').hidden=false; playLine();
+}
+const _pre=new Set();
+function preload(url){ if(_pre.has(url)) return; _pre.add(url); const im=new Image(); im.decoding='async'; im.src=url; }
+function preloadEpisode(){   // 에피소드 시작 때 이 대본에서 쓸 배경·캐릭터를 미리 받아 둡니다 (장면 전환 시 깜빡임 방지)
+  const bgs=new Set(), chs=new Set();
+  for(const l of run.lines){ if(l.bg) bgs.add(l.bg); if(l.char&&l.char!=='-') chs.add(l.char); }
+  bgs.forEach(f=>preload(IMG_DIR+f)); chs.forEach(f=>preload(CHAR_DIR+f));
+}
+function restoreAssets(upto){   // 중간 지점에서 이어할 때 그 시점의 배경·캐릭터·BGM 복원
+  let bg='',ch='',bgm='';
+  for(let k=0;k<upto;k++){ const l=run.lines[k]; if(l.bg) bg=l.bg; if(l.char==='-') ch='-'; else if(l.char) ch=l.char; if(l.bgm) bgm=l.bgm; }
+  run.lastChar=''; setAssets({bg,char:ch,bgm});
+}
+function playLine(){
+  const l=run.lines[run.i]; if(!l) return advance();
+  if(save.cur) save.cur.line=run.i;
+  if(l.script_id && (save.read[l.script_id]||0)<run.i+1){ save.read[l.script_id]=run.i+1; }
+  persist();
+  applySet(l.set); renderVD(); setAssets(l); if(l.cg) showCg(l.cg);
+  const spk=$('spk'); const lab=l._type==='system'?'시스템':l._type==='scene'?'장면':(l._type==='message'&&l.speaker?l.speaker+' · 메시지':l.speaker); spk.hidden=!lab; spk.textContent=lab||'';
+  run.log.push({s:l.speaker,t:l.text}); if(run.log.length>300) run.log.splice(0,100);
+  typeText(l.text||'');
+}
+function showCg(id){
+  const el=$('cg');
+  if(id==='-'){ el.hidden=true; return; }
+  const c=C[id]; if(c){ save.cg[id]=1; persist(); }
+  el.hidden=false; el.style.backgroundImage=''; el.textContent=c?(c.title||id):'(CG 미등록: '+id+')';
+  if(c?.file){ const u=CG_DIR+c.file, im=new Image(); im.onload=()=>{ el.style.backgroundImage=`url("${u}")`; el.textContent=''; }; im.src=u; }
+}
+function typeText(t){
+  const el=$('txt'); stopTyping();
+  const sp=+save.set.speed;
+  if(sp===0||run.skip||matchMedia('(prefers-reduced-motion:reduce)').matches){ el.textContent=t; $('nx').hidden=false; run.readyAt=Date.now(); return; }
+  el.textContent=''; $('nx').hidden=true; run.readyAt=0; let k=0;
+  run.typing=setInterval(()=>{ k++; el.textContent=t.slice(0,k); if(k>=t.length){ stopTyping(); $('nx').hidden=false; run.readyAt=Date.now(); } },sp);
+}
+function stopTyping(){ if(run.typing){ clearInterval(run.typing); run.typing=null; return true; } return false; }
+function tap(){
+  if(!$('log').hidden||!$('menu').hidden||!$('ft').hidden) return;
+  if(run.mode==='card'){ if(N[run.node].type==='end') return; return startLines(); }
+  if(run.mode==='line'){
+    if(run.typing){ stopTyping(); $('txt').textContent=run.lines[run.i].text||''; $('nx').hidden=false; run.readyAt=Date.now(); return; }
+    run.i++; if(run.i>=run.lines.length){ $('dialog').hidden=true; return advance(); } playLine();
+  }
+}
+function advance(fromChoice){
+  // 첫 플레이(서브 미해금)에는 경로 선택 없이 메인 공통 루트로 고정
+  if(!save.flags.sub_unlocked && run.node==='FIRST_ROUTE' && N['CH1_EP1']) return enter('CH1_EP1');
+  const n=N[run.node];
+  // 히든·진 엔딩을 끝까지 플레이(장면을 빠져나감)해야 후일담 DLC 가 열립니다
+  // (엔딩 → 에필로그처럼 같은 루트의 히든 엔딩 장면이 이어지면, 그 마지막 장면을 빠져나갈 때 해금)
+  if(n && (n.type==='ending'||n.type==='epilogue') && n.ending==='true' && n.route && !save.flags[n.route+'_T_done']){
+    const more=(OUT[run.node]||[]).some(e=>{ const m=N[e.to_id]; return m && m.route===n.route && m.ending==='true' && (m.type==='ending'||m.type==='epilogue'); });
+    if(!more){ save.flags[n.route+'_T_done']=1; persist(); toast('후일담 DLC 해금: '+rName(n.route)); }
+  }
+  const outs=(OUT[run.node]||[]).filter(e=>e.kind==='next'||e.kind==='unlock_choice');
+  const ok=outs.filter(e=>evalCond(e.condition));
+  const locked=outs.filter(e=>!ok.includes(e) && e.lock);          // 조건 미달이지만 잠금 사유(lock)가 적힌 선택지는 흐리게 보여줍니다
+  if(!ok.length && DEV_TOOLS && n && n.type==='check' && outs.length){ return showMenu(n,outs.map(e=>({e:{...e,lock:e.lock||'분기 조건 미충족 (챕터 이동으로 변수가 비어 있음)'},locked:true}))); }   // 테스트 모드: 챕터 이동으로 분기 변수가 비어도 타이틀로 튕기지 않고 직접 고르게 함
+  if(!ok.length && !(DEV_TOOLS&&locked.length)){ if(!outs.length){ toast('이어지는 연결이 없어 타이틀로 돌아갑니다'); } else toast('조건을 만족하는 연결이 없습니다'); return toTitle(); }
+  if(ok.length===1 && !locked.length){ const e=ok[0]; applySet(e.set); if(e.toast) toast(e.toast); return enter(e.to_id); }   // 연결(edge)의 set 칸: 변수 기록 · toast 칸: 안내 문구
+  showMenu(n,outs.filter(e=>ok.includes(e)||locked.includes(e)).map(e=>({e,locked:!ok.includes(e)})));
+}
+function showMenu(n,items){
+  run.mode='menu'; setSkip(false); run.readyAt=0; const m=$('menu'); m.hidden=false; $('dialog').hidden=true; $('card').hidden=true;
+  const manualHint = items.every(x=>!x.e.condition) && ['check','route'].includes(n.type);
+  const q = n.type==='route' ? `${n.title} · 엔딩 선택` : n.title;
+  m.innerHTML=`<div class="q">${q}</div>`+(manualHint?`<div class="h">분기 조건이 아직 정해지지 않아 직접 고릅니다.</div>`:'')+
+    items.map((x,i)=>{ const e=x.e, t=N[e.to_id], lab=e.label||t?.title||e.to_id;
+      const lk = x.locked ? `<small>${DEV_TOOLS?IC.unlock+'테스트 모드로 선택 가능 · ':IC.lock}${e.lock}</small>` : '';
+      return `<button data-i="${i}" ${x.locked&&!DEV_TOOLS?'disabled':''}><b class="${t?.ending||''}"></b><span>${lab}${lk}</span></button>`; }).join('');
+  m.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); m.hidden=true; const ed=items[+b.dataset.i].e; applySet(ed.set); if(ed.toast) toast(ed.toast); enter(ed.to_id); });
+}
+function toTitle(){
+  $('ft').hidden=true; $('ftPick').hidden=true;
+  stopTyping(); setSkip(false); setAuto(false); playBgm(TITLE_BGM); run.mode='idle'; show('title'); refreshTitle();
+}
+function stopSkip(msg){ setSkip(false); if(msg) toast(msg); }
+function setSkip(on){
+  run.skip=on; $('bSkip').classList.toggle('on',on); clearInterval(run.skipTimer);
+  if(on && run.auto) setAuto(false);
+  if(on) run.skipTimer=setInterval(()=>{
+    if(!$('menu').hidden||!$('log').hidden||!$('ft').hidden||$('game').hidden) return;
+    const free = DEV_TOOLS || save.set.skipUnread;           // 테스트 모드에서는 안 읽은 문장도 스킵
+    const readAt=(l,i)=>!l||!l.script_id||(save.read[l.script_id]||0)>i;
+    if(run.mode==='card'){
+      const n=N[run.node]; if(n.type==='end'||isEndLike(n.type)) return stopSkip('엔딩에서 스킵을 멈춥니다');
+      const ls=getLines(n); if(!free && ls.length && !readAt(ls[0],0)) return stopSkip('읽지 않은 문장에서 스킵을 멈춥니다');
+      return tap();
+    }
+    if(run.mode==='line'){
+      if(run.typing) return tap();
+      const nx=run.i+1;
+      if(!free && nx<run.lines.length && !readAt(run.lines[nx],nx)) return stopSkip('읽지 않은 문장에서 스킵을 멈춥니다');
+      tap();
+    }
+  },70);
+}
+function setAuto(on){
+  run.auto=on; run.readyAt = on ? (run.typing?0:Date.now()) : 0; $('bAuto').classList.toggle('on',on);
+  clearInterval(_autoT); _autoT = on ? setInterval(autoTick,150) : 0;   // 켜져 있을 때만 타이머 가동
+  if(on && run.skip) setSkip(false);
+  if(on) toast('오토 켜짐 · '+(+save.set.autoSec).toFixed(1)+'초 간격');
+}
+let _autoT=0;
+function autoTick(){   // 오토: 글이 다 표시된 뒤 설정한 시간이 지나면 다음으로
+  if(!run.auto||$('game').hidden||!$('log').hidden||!$('menu').hidden||!$('ft').hidden||run.typing||!run.readyAt) return;
+  const wait=(run.mode==='card'?Math.max(1.5,save.set.autoSec*0.7):save.set.autoSec)*1000;
+  if(Date.now()-run.readyAt>=wait){ run.readyAt=0; tap(); }
+}
+
+/* ---------- title / sub screens ---------- */
+const MAINS=['JIWOO','ARIN','YUNA','SERA','SEOYUN','HARIN'], SUBS=['SI','CH'];
+const dlcOpen=r=>!!save.flags[r+'_T_done'];
+function refreshTitle(){
+  const c=save.cur&&N[save.cur.node]; $('bCont').disabled=!c;
+  $('contInfo').textContent=c? (N[save.cur.node].title||'') : '';
+  const ends=Object.values(N).filter(n=>n.type==='ending'); const got=ends.filter(n=>seen(n.node_id)).length;
+  $('galInfo').textContent=`${got} / ${ends.length}`;
+  const unlocked=[...MAINS,...SUBS].filter(dlcOpen).length;
+  $('dlcInfo').textContent=`${unlocked} / ${MAINS.length+SUBS.length}`;
+  const cgs=Object.keys(C); $('cgInfo').textContent=`${cgs.filter(k=>save.cg[k]).length} / ${cgs.length}`;
+  $('srcInfo').innerHTML=APP_VERSION+'<span class="dev"> · '+esc(srcLabel)+'</span>';   // 불러온 파일 정보는 테스트 모드에서만 보임
+}
+function buildGallery(){
+  const body=$('galBody'); let h='<div class="gh"><span></span><span>해피</span><span>새드</span><span>배드</span><span>히든·진</span></div>';
+  [...MAINS,...SUBS].forEach(r=>{
+    h+=`<div class="row"><div class="nm">${rName(r)}</div>`;
+    ['H','S','B','T'].forEach(s=>{ const n=N[`${r}_${s}`]; if(!n){h+='<div class="cell"></div>';return;}
+      const ok=seen(n.node_id);
+      h+=`<button class="cell ${ok?'seen':''} ${n.ending}" data-id="${n.node_id}" ${ok?'':'disabled'}>${ok?`${n.title}<small>${n.subtitle}</small>`:'???'}</button>`; });
+    h+='</div>';
+  });
+  h+='<div class="gh" style="margin-top:14px"><span>공통 배드 엔딩</span></div>';
+  ['COMMON_BAD','COMMON_BAD_SUB'].forEach(id=>{ const n=N[id]; if(!n) return; const ok=seen(id);
+    h+=`<div class="row"><div class="nm">${id==='COMMON_BAD'?'메인 히로인':'서브 히로인'}</div><button class="cell ${ok?'seen':''} bad" style="grid-column:2/-1" data-id="${id}" ${ok?'':'disabled'}>${ok?`${esc(n.title)}<small>${esc(n.subtitle)}</small>`:'???'}</button></div>`; });
+  body.innerHTML=h;
+  body.querySelectorAll('button.seen').forEach(b=>b.onclick=()=>startAt(b.dataset.id,true));
+}
+function buildDlc(){
+  $('dlcBody').innerHTML=[...MAINS,...SUBS].map(r=>{
+    const hub=N[r+'_DLC']; if(!hub) return ''; const ok=dlcOpen(r);
+    const why = seen(r+'_T') ? '히든·진 엔딩을 끝까지 플레이하면 해금' : '히든·진 엔딩 달성 시 해금';
+    return `<button class="item" data-id="${r}_DLC" ${ok?'':'disabled'} style="border-color:${R[r]?.accent||'#888'}">${ok?esc(hub.title):'???'}<small>${esc(rName(r))} · ${esc(hub.subtitle)}${hub.age?` · ${hub.age}세`:''}${ok?'':' · '+why}</small></button>`;
+  }).join('');
+  $('dlcBody').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>startAt(b.dataset.id,true));
+}
+function buildSettings(){
+  $('sSpeed').value=60-save.set.speed;
+  $('sVol').value=save.set.vol??50;
+  $('sSkip').textContent=save.set.skipCommon?'켜짐':'꺼짐';
+  $('sAuto').value=Math.round(save.set.autoSec*10); $('sAutoV').textContent=(+save.set.autoSec).toFixed(1)+'초';
+  $('sSkipUnread').textContent=save.set.skipUnread?'켜짐':'꺼짐';
+  $('sCarry').textContent=save.set.carryStats?'켜짐':'꺼짐';
+  $('sCarryAsk').textContent=save.set.carryAsk?'시작 때 직접 선택':'가장 최근 기록 자동 계승';
+  const hh=ftRecords();
+  $('sCarryInfo').textContent='엔딩을 한 번이라도 본 뒤 새 회차를 시작하면 이전 기록의 체력·지식·매력(최대 100)을 이어받을 수 있습니다. 계승하지 않으면 10으로 시작하며 기존 기록은 지워지지 않습니다. 호감도·스트레스·피로도는 이월되지 않습니다. '
+    +(hh.length?'· 저장된 기록 '+hh.length+'개 (가장 최근: '+ftRecTxt(hh[hh.length-1])+')':'· 아직 저장된 기록이 없습니다');
+  $('sDev').textContent=DEV_TOOLS?'켜짐':'꺼짐'; $('sDevRow').hidden=!DEV_TOOLS;   // 테스트 모드가 꺼져 있으면 설정창에 항목 자체를 숨김
+  $('dVars').value=JSON.stringify(run.vars,null,1);
+}
+function check(){
+  const rep=[]; const ids=new Set(Object.keys(N));
+  EDGES.forEach(e=>{ if(!ids.has(e.from_id)) rep.push('끊긴 연결(출발 노드 없음): '+e.from_id+' → '+e.to_id); if(!ids.has(e.to_id)) rep.push('끊긴 연결(도착 노드 없음): '+e.from_id+' → '+e.to_id); });
+  const seenN=new Set(['START']); const q=['START'];
+  while(q.length){ const x=q.shift(); (OUT[x]||[]).forEach(e=>{ if(!seenN.has(e.to_id)&&ids.has(e.to_id)){seenN.add(e.to_id);q.push(e.to_id);} }); }
+  const unreach=[...ids].filter(i=>!seenN.has(i)&&N[i].type!=='dlc'&&!Object.values(N).some(x=>x.skip_to===i));   // DLC·건너뛰기 도착점은 별도 경로 if(unreach.length) rep.push('START에서 도달할 수 없는 노드 '+unreach.length+'개: '+unreach.slice(0,12).join(', ')+(unreach.length>12?' …':''));
+  const dead=[...ids].filter(i=>N[i].type!=='end'&&!(OUT[i]||[]).some(e=>e.kind!=='unlock')); if(dead.length) rep.push('나가는 연결이 없는 노드: '+dead.join(', '));
+  const el=$('rep'); el.hidden=false; el.textContent=(rep.length>1?'확인할 항목\n':'문제 없음\n')+rep.join('\n');
+}
+
+/* ---------- wiring ---------- */
+let fromScreen='title';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function openPage(id,builder){ fromScreen=document.querySelector('.screen:not([hidden])')?.id||'title'; if(fromScreen==='game') setSkip(false); builder&&builder(); show(id); }
+function back(){ if(fromScreen==='game'&&run.node) show('game'); else toTitle(); }
+
+/* ----- 저장 / 로드 ----- */
+const SLOT_KEY='projectY.demo.slots.v1', SLOT_N=12;
+let slots=[]; try{ slots=JSON.parse(localStorage.getItem(SLOT_KEY)||'[]'); }catch(e){}
+function persistSlots(){ try{ localStorage.setItem(SLOT_KEY,JSON.stringify(slots)); }catch(e){ toast('저장 공간이 부족합니다'); } }
+let saveMode='load';
+function here(){ return (fromScreen==='game'&&run.node&&N[run.node]&&N[run.node].type!=='end') ? {node:run.node,vars:run.vars,line:run.mode==='line'?run.i:0} : save.cur; }
+function buildSlots(){
+  $('tSave').classList.toggle('on',saveMode==='save'); $('tLoad').classList.toggle('on',saveMode==='load');
+  $('slots').innerHTML=Array.from({length:SLOT_N},(_,i)=>{ const s=slots[i];
+    return `<button class="slot ${s?'full':''}" data-i="${i}" ${saveMode==='load'&&!s?'disabled':''}>${s?`${esc(s.title)}<small>${esc(s.route)}${s.route?' · ':''}${s.line?(s.line+1)+'번째 문장 · ':''}${esc(s.time)}</small>`:`슬롯 ${i+1} · 비어 있음`}</button>`; }).join('');
+  $('slots').querySelectorAll('button').forEach(b=>b.onclick=()=>slotClick(+b.dataset.i));
+}
+function slotClick(i){
+  if(saveMode==='save'){
+    const h=here(); if(!h||!N[h.node]) return toast('저장할 진행이 없습니다');
+    if(slots[i]&&!confirm('슬롯 '+(i+1)+'에 덮어쓸까요?')) return;
+    const n=N[h.node]; slots[i]={node:h.node,line:h.line||0,vars:JSON.parse(JSON.stringify(h.vars||{})),title:n.title||n.node_id,route:rName(n.route),time:new Date().toLocaleString('ko-KR')};
+    persistSlots(); buildSlots(); toast('슬롯 '+(i+1)+'에 저장했습니다');
+  } else {
+    const s=slots[i]; if(!s||!N[s.node]) return toast('불러올 수 없는 슬롯입니다');
+    run.vars=JSON.parse(JSON.stringify(s.vars||{})); run.hist=[]; run.log=[]; startAt(s.node,false,s.line||0);
+  }
+}
+
+function buildCg(){
+  const list=Object.values(C), body=$('cgBody');
+  if(!list.length){ body.innerHTML='<p style="color:var(--fog);font-size:13px;line-height:1.8">등록된 CG가 없습니다.<br>① CG 이미지를 <b>cg/</b> 폴더에 넣고 ② <b>flow/flow_cg.csv</b> 에 한 줄 추가(cg_id, title, route, file) ③ <b>flow/flow_assets.csv</b> 의 cg 칸에 cg_id 를 적으면, 그 문장에서 CG가 나오고 여기에 기록됩니다.</p>'; return; }
+  const ORDER=['COMMON_MAIN','COMMON_SUB'], LAB={COMMON_MAIN:'메인 히로인 공통',COMMON_SUB:'서브 히로인 공통'};
+  const groups={}; list.forEach(c=>(groups[c.route||''] ??=[]).push(c));
+  const keys=Object.keys(groups).sort((x,y)=>{ const w=k=>{ const i=ORDER.indexOf(k); if(i>=0) return i; const kind=R[k]?.kind; return kind==='main'?10:kind==='sub'?20:30; }; return w(x)-w(y); });
+  const tot=list.length, got=list.filter(c=>save.cg[c.cg_id]).length;
+  body.innerHTML=`<p style="color:var(--fog);font-size:13px;margin:0 0 4px">전체 ${got} / ${tot}</p>`+keys.map(r=>{ const a=groups[r], n=a.filter(c=>save.cg[c.cg_id]).length;
+    return `<div class="grp">${LAB[r]||(r?rName(r):'공통')} · ${n} / ${a.length}</div><div class="cgs">`+a.map(c=>{ const ok=save.cg[c.cg_id];
+      return `<button class="cgc ${ok?'seen':''}" data-id="${esc(c.cg_id)}" ${ok?'':'disabled'} ${ok&&c.file?`style="background-image:url('${CG_DIR}${esc(c.file)}')"`:''}><span>${ok?esc(c.title||c.cg_id):'???'}</span></button>`; }).join('')+'</div>'; }).join('');
+  body.querySelectorAll('button.seen').forEach(b=>b.onclick=()=>{ const c=C[b.dataset.id],v=$('cgview'); v.hidden=false; v.style.backgroundImage=c.file?`url("${CG_DIR}${c.file}")`:''; v.textContent=c.file?'':(c.title||c.cg_id); v.onclick=()=>v.hidden=true; });
+}
+
+function groupLabel(n){
+  if(n.group==='COMMON') return '공통 (프롤로그 · 메인/서브 공통 루트)';
+  return rName(n.route)+' · '+n.group;
+}
+function devStart(id){   // 챕터·에피소드 이동: 테스트 모드에서는 현재 스탯·호감도·플래그를 그대로 가져감
+  if(!DEV_TOOLS) return startAt(id,true);
+  if(!run.vars || !Object.keys(run.vars).length) run.vars = save.devVars ? JSON.parse(JSON.stringify(save.devVars)) : {};
+  run.hist=[]; run.log=[]; run.lastChar=''; run.bgFile='';
+  if(FT.on) ftInit(run.vars);
+  startAt(id,false);
+}
+function openDevVars(){   // 테스트 모드: 스탯·호감도·게이지·변수 직접 수정
+  if(!run.vars) run.vars={}; if(FT.on) ftInit(run.vars);
+  let ov=$('devvars'); if(!ov){ ov=document.createElement('div'); ov.id='devvars'; ov.style.cssText='position:absolute;inset:0;z-index:9;background:rgba(10,12,18,.94);overflow-y:auto;padding:64px 14px 24px;color:#dfe3ea'; $('game').appendChild(ov); }
+  ov.hidden=false; ov.onclick=e=>e.stopPropagation();
+  const v=run.vars, rows=[], grp={player:'주인공 스탯',gauge:'게이지',aff:'호감도',hidden:'숨김 수치',econ:'재화'};
+  const inp=(id,val,mn,mx)=>`<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:14px"><span>${id.label}</span><span><input type="number" data-k="${id.id}" value="${val}" min="${mn}" max="${mx}" style="width:70px;padding:5px;background:#1b1f2c;color:#dfe3ea;border:1px solid #3a4258"></span></label>`;
+  const stats=FT.on?FT.stats:[]; let h='<h3 style="margin:0 0 4px">수치 편집 <small style="font-size:12px;opacity:.6">테스트 모드</small></h3><div style="font-size:12px;opacity:.7;margin-bottom:10px">값을 바꾸면 바로 적용·저장되고, 챕터·에피소드를 이동해도 유지됩니다.</div>';
+  Object.keys(grp).forEach(gk=>{ const a=stats.filter(x=>(x.group||'')===gk); if(!a.length) return; h+=`<div style="margin:10px 0 2px;font-size:12px;letter-spacing:.08em;opacity:.6">${grp[gk]}</div>`+a.map(x=>inp({id:x.id,label:x.label},ftGet(v,x.id),x.min,x.max)).join(''); });
+  const known=new Set(stats.map(x=>x.id)), extra=Object.keys(v).filter(k=>!known.has(k)&&!k.startsWith('_')&&['number','string','boolean'].includes(typeof v[k]));
+  h+='<div style="margin:12px 0 2px;font-size:12px;letter-spacing:.08em;opacity:.6">기타 변수 (플래그·선택 기록)</div>'+(extra.map(k=>`<label style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:13px"><span>${esc(k)}</span><input data-x="${esc(k)}" value="${esc(String(v[k]))}" style="width:110px;padding:5px;background:#1b1f2c;color:#dfe3ea;border:1px solid #3a4258"></label>`).join('')||'<div style="font-size:12px;opacity:.5;padding:4px 0">없음</div>');
+  h+='<div style="display:flex;gap:6px;margin-top:8px"><input id="dvK" placeholder="변수 이름" style="flex:1;padding:6px;background:#1b1f2c;color:#dfe3ea;border:1px solid #3a4258"><input id="dvV" placeholder="값" style="width:80px;padding:6px;background:#1b1f2c;color:#dfe3ea;border:1px solid #3a4258"><button class="btn" id="dvAdd">추가</button></div>';
+  h+='<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="dvAff">호감도 전부 +30</button><button class="btn" id="dvCalm">스트레스·피로 0</button><button class="btn" id="dvMax">스탯 100</button><button class="btn" id="dvClose" style="margin-left:auto">닫기</button></div>';
+  ov.innerHTML=h;
+  ov.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{ ftSet(v,i.dataset.k,+i.value||0); i.value=ftGet(v,i.dataset.k); persist(); });
+  ov.querySelectorAll('[data-x]').forEach(i=>i.onchange=()=>{ const t=i.value.trim(); v[i.dataset.x]= t!==''&&!isNaN(+t) ? +t : t==='true'?true:t==='false'?false:t; persist(); });
+  $('dvAdd').onclick=()=>{ const k=$('dvK').value.trim(); if(!k) return; const t=$('dvV').value.trim(); v[k]= t!==''&&!isNaN(+t) ? +t : t==='true'?true:t==='false'?false:t; persist(); openDevVars(); };
+  $('dvAff').onclick=()=>{ stats.filter(x=>x.group==='aff').forEach(x=>ftSet(v,x.id,ftGet(v,x.id)+30)); persist(); openDevVars(); };
+  $('dvCalm').onclick=()=>{ ftSet(v,'stress',0); ftSet(v,'fatigue',0); persist(); openDevVars(); };
+  $('dvMax').onclick=()=>{ ['stamina','knowledge','charm'].forEach(k=>ftSet(v,k,100)); persist(); openDevVars(); };
+  $('dvClose').onclick=()=>{ ov.hidden=true; if(!$('ft').hidden) ftBuild('play',N[run.node]); };
+}
+function buildJump(q=''){
+  const f=q.toLowerCase(), groups={};
+  Object.values(N).forEach(n=>{ if(['route_done','unlock'].includes(n.type)) return;
+    if(f&&!(n.node_id+' '+n.title+' '+n.subtitle).toLowerCase().includes(f)) return; (groups[groupLabel(n)]??=[]).push(n);
+    if(n.type==='dlc'){ const sid=n.script_id||n.node_id; for(let k=1;S[sid+'_EP'+k];k++){ const t=n.title+' EP'+k; if(f&&!(n.node_id+' '+t).toLowerCase().includes(f)&&!(n.node_id+' '+n.title+' '+n.subtitle).toLowerCase().includes(f)) continue; groups[groupLabel(n)].push({node_id:n.node_id,title:t,ep:sid+'_EP'+k}); } } });
+  const rk=Object.keys(R), gr=['ROUTE','ENDING','DLC'];   // 이동표 정렬: 공통 → 루트별(루트 → 엔딩·에필로그 → DLC) 로 같은 루트끼리 묶어 표시
+  const ord=g=>{ const n=groups[g][0]; if(n.group==='COMMON') return -1; const i=gr.indexOf(n.group); return (rk.indexOf(n.route)+1)*10+(i<0?9:i); };
+  const sorted=Object.keys(groups).sort((x,y)=>ord(x)-ord(y)).map(g=>[g,groups[g]]);
+  const attr=n=>`data-id="${n.node_id}"${n.ep?` data-ep="${n.ep}"`:''}`;
+  const rowsOf=a=>{ let o='',i=0; while(i<a.length){ let j=i; while(j+1<a.length&&!a[i].ep&&!a[j+1].ep&&a[j+1].title===a[i].title) j++;   // 같은 제목이 이어지면 한 줄에 EP 버튼으로 묶음
+      if(j>i){ o+=`<div class="jrow"><div class="t">${esc(a[i].title||a[i].node_id)}</div><div class="eps">`+a.slice(i,j+1).map(n=>{ const m=n.node_id.match(/_EP(\d+)$/i); return `<button class="ep" ${attr(n)} title="${n.node_id}">${m?'EP'+m[1]:esc(n.node_id)}</button>`; }).join('')+`</div></div>`; }
+      else { const n=a[i]; o+=`<button class="jrow" ${attr(n)}><span class="t">${esc(n.title||n.node_id)}</span><span class="id">${n.node_id}${n.ep?' · '+n.ep.replace(/^.*_(EP\d+)$/,'$1'):''}</span></button>`; }
+      i=j+1; } return o; };
+  const el=$('jumpBody'); el.innerHTML=sorted.map(([g,a])=>`<div class="grp">${esc(g)}</div>`+rowsOf(a)).join('')||'<p style="color:var(--fog)">결과 없음</p>';
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ run.only=b.dataset.ep?{node:b.dataset.id,sid:b.dataset.ep}:null; devStart(b.dataset.id); });
+}
+
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=back);
+function confirmBox(title,msg,okText,onOk){   // 확인 · 취소 창
+  const ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(8,10,16,.82);display:flex;align-items:center;justify-content:center;padding:16px';
+  const box=document.createElement('div'); box.setAttribute('role','alertdialog'); box.style.cssText='max-width:420px;width:100%;background:var(--ink);border:1px solid var(--hair2);border-radius:var(--r2);padding:24px;color:var(--silver)';
+  box.innerHTML=`<h3 style="margin:0 0 8px;font-family:var(--serif);font-weight:500;font-size:20px">${esc(title)}</h3><p style="margin:0 0 24px;font-size:14px;line-height:1.7;color:var(--tx2)">${esc(msg)}</p><div style="display:flex;gap:8px"><button class="btn" data-x style="flex:1;min-height:44px">취소</button><button class="btn" data-ok style="flex:1;min-height:44px;background:#eef0f5;color:var(--night);border-color:#eef0f5;font-weight:500">${esc(okText)}</button></div>`;
+  ov.appendChild(box); document.body.appendChild(ov);
+  const close=()=>{ ov.remove(); document.removeEventListener('keydown',key); };
+  const key=e=>{ if(e.key==='Escape') close(); }; document.addEventListener('keydown',key);
+  box.querySelector('[data-x]').onclick=close; box.querySelector('[data-ok]').onclick=()=>{ close(); onOk(); }; box.querySelector('[data-ok]').focus();
+  ov.onclick=e=>{ if(e.target===ov) close(); };
+}
+$('bNew').onclick=()=>{ const go=()=>carryChoose(()=>startAt('START',true)); if(DEMO) go(); else confirmBox('개발 중인 게임입니다','아직 개발 중인 게임인데 실행하시겠습니까?','확인',go); };
+$('bDemo').onclick=async()=>{ try{ const r=await fetch('demo/index.html',{method:'HEAD'}); if(!r.ok) throw 0; location.href='demo/index.html'; }catch(e){ toast('사전 테스트 버전을 찾을 수 없습니다 (demo 폴더 확인)'); } };
+$('bCont').onclick=()=>{ run.vars=save.cur.vars||{}; run.hist=[]; run.log=[]; startAt(save.cur.node,false,save.cur.line||0); };
+$('bGal').onclick=()=>openPage('gallery',buildGallery);
+$('bDlc').onclick=()=>openPage('dlc',buildDlc);
+$('bSet').onclick=()=>openPage('settings',()=>{ buildSettings(); $('rep').hidden=true; });
+$('bSave').onclick=()=>{ saveMode='save'; openPage('saves',buildSlots); };
+$('bLoad').onclick=()=>{ saveMode='load'; openPage('saves',buildSlots); };
+$('bGSave').onclick=e=>{ e.stopPropagation(); saveMode='save'; openPage('saves',buildSlots); };
+$('tSave').onclick=()=>{ saveMode='save'; buildSlots(); };
+$('tLoad').onclick=()=>{ saveMode='load'; buildSlots(); };
+$('bCg').onclick=()=>openPage('cgs',buildCg);
+$('bCSkip').onclick=e=>{ e.stopPropagation(); const n=N[run.node]; if(n?.skip_to){ toast('공통 루트를 건너뛰었습니다'); enter(n.skip_to); } };
+$('fExport').onclick=()=>{ const blob=new Blob([JSON.stringify({v:1,save,slots},null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='project_y_save.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500); };
+$('fImportBtn').onclick=()=>$('fImport').click();
+$('fImport').onchange=async e=>{ try{ const j=JSON.parse(await e.target.files[0].text()); if(!j.save||!Array.isArray(j.slots)) throw 0;
+  save=Object.assign({seen:{},flags:{},cg:{},read:{},cur:null,set:{}},j.save); save.set=Object.assign({...DEFAULT_SET},save.set||{}); save.read=save.read||{}; slots=j.slots; persist(); persistSlots(); buildSlots(); refreshTitle(); toast('불러왔습니다'); }
+  catch(err){ toast('저장 파일 형식이 올바르지 않습니다'); } e.target.value=''; };
+
+$('bDevJump')&&($('bDevJump').onclick=()=>openPage('jump',()=>{ $('jumpQ').value=''; buildJump(); }));
+$('bJumpG')&&($('bJumpG').onclick=e=>{ e.stopPropagation(); openPage('jump',()=>{ $('jumpQ').value=''; buildJump(); }); });
+$('jumpQ')&&($('jumpQ').oninput=e=>buildJump(e.target.value));
+$('dSubClear')&&($('dSubClear').onclick=()=>{ save.flags.SI_cleared=1; persist(); toast('서브 최초 클리어 처리'); });
+function applyDev(){
+  if(typeof FT!=='undefined' && !$('ft').hidden && run.vars._ft && run.mode==='ft') ftBuild('play',N[run.node]);
+  document.body.classList.toggle('devmode',DEV_TOOLS); $('devbadge').hidden=!DEV_TOOLS;
+  if(run.node&&N[run.node]) setScene(N[run.node]);
+  if($('sDev')) $('sDev').textContent=DEV_TOOLS?'켜짐':'꺼짐'; if($('sDevRow')) $('sDevRow').hidden=!DEV_TOOLS;
+}
+function setDev(on){ if(DEMO) on=false; DEV_TOOLS=on; try{ localStorage.setItem('projectY.demo.dev',on?'1':'0'); }catch(err){} applyDev(); toast(on?'테스트 모드 켜짐 (` 또는 F2 로 끄기)':'테스트 모드 꺼짐'); }
+applyDev();
+addEventListener('keydown',e=>{
+  if(e.key!=='`' && e.code!=='Backquote' && e.key!=='F2') return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')) return;
+  e.preventDefault(); setDev(!DEV_TOOLS);
+});
+$('devbadge').onclick=()=>setDev(false);
+$('sDev').onclick=()=>setDev(!DEV_TOOLS);
+{ let c=0,t=0; document.querySelector('.tframe h1').addEventListener('click',()=>{ const now=Date.now(); c = now-t<600 ? c+1 : 1; t=now; if(c>=3){ c=0; setDev(!DEV_TOOLS); } }); }  // 휴대폰: 제목 3연타
+$('game').onclick=tap;
+$('bExit').onclick=e=>{e.stopPropagation();toTitle();};
+$('bSkip').onclick=e=>{e.stopPropagation();setSkip(!run.skip);};
+$('bAuto').onclick=e=>{e.stopPropagation();setAuto(!run.auto);};
+$('bDevVars').onclick=e=>{e.stopPropagation();openDevVars();};
+$('bStat').onclick=e=>{e.stopPropagation();ftOpenView();};
+$('ft').onclick=e=>e.stopPropagation(); $('ftPick').onclick=e=>e.stopPropagation();
+$('bGSet').onclick=e=>{e.stopPropagation();openPage('settings',()=>{ buildSettings(); $('rep').hidden=true; });};
+$('bLog').onclick=e=>{e.stopPropagation();const L=$('log');
+  L.querySelector('.in').innerHTML='<button class="btn" id="logClose" style="margin-bottom:18px">닫기</button>'+(run.log.slice(-80).map(l=>`<p>${l.s?`<b>${l.s}</b>`:''}${(l.t||'').replace(/</g,'&lt;')}</p>`).join('')||'<p style="color:var(--fog)">아직 기록이 없습니다.</p>');
+  L.hidden=false; $('logClose').onclick=ev=>{ev.stopPropagation();L.hidden=true;}; L.onclick=ev=>ev.stopPropagation(); };
+addEventListener('keydown',e=>{
+  if($('game').hidden) return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')) return;
+  if(['Enter',' ','ArrowRight'].includes(e.key)){ e.preventDefault(); tap(); }
+  if(e.key==='Escape'){ $('log').hidden=true; }
+  if(e.key==='a'||e.key==='A'){ setAuto(!run.auto); }
+  if(e.key==='s'||e.key==='S'){ setSkip(!run.skip); }
+});
+$('sSpeed').oninput=e=>{ save.set.speed=60-(+e.target.value); persist(); };
+$('sVol').oninput=e=>{ save.set.vol=+e.target.value; updateBgmVolume(); persist(); };
+$('sSkip').onclick=()=>{ save.set.skipCommon=!save.set.skipCommon; persist(); buildSettings(); };
+$('sAuto').oninput=e=>{ save.set.autoSec=(+e.target.value)/10; $('sAutoV').textContent=save.set.autoSec.toFixed(1)+'초'; persist(); };
+$('sCarry').onclick=()=>{ save.set.carryStats=!save.set.carryStats; persist(); buildSettings(); toast(save.set.carryStats?'다음 회차부터 스탯을 이월합니다':'다음 회차부터 스탯을 이월하지 않습니다'); };
+$('sCarryAsk').onclick=()=>{ save.set.carryAsk=!save.set.carryAsk; persist(); buildSettings(); toast(save.set.carryAsk?'새 회차 시작 때 계승 여부를 직접 고릅니다':'새 회차는 가장 최근 기록을 자동 계승합니다'); };
+$('sCarryReset').onclick=()=>{ if(confirm('저장된 스탯 기록을 모두 지울까요?')){ save.carry=null; save.hist=[]; persist(); buildSettings(); toast('이월 스탯을 초기화했습니다'); } };
+$('sSkipUnread').onclick=()=>{ save.set.skipUnread=!save.set.skipUnread; persist(); buildSettings(); };
+$('sCheck').onclick=check;
+$('sCsv').onclick=()=>$('fCsv').click();
+$('fCsv').onchange=async e=>{
+  const cur={nodes:Object.values(N),edges:EDGES,scripts:Object.values(S).flat(),routes:Object.values(R),cg:Object.values(C)}; const got=[];
+  for(const f of e.target.files){ const key=Object.keys(CSV_FILES).find(k=>f.name.includes(k)); if(!key) continue; cur[key]=parseCSV(await f.text()); got.push(key); }
+  build(cur); srcLabel='CSV 직접 불러옴: '+got.join(', '); refreshTitle(); toast(got.length?'불러왔습니다: '+got.join(', '):'파일명 점검 필요');
+};
+$('dUnlock')&&($('dUnlock').onclick=()=>{ save.flags.sub_unlocked=1; persist(); toast('메인 최초 클리어 처리'); });
+$('dAllEnd')&&($('dAllEnd').onclick=()=>{ Object.values(N).filter(n=>n.type==='ending').forEach(n=>{ save.seen[n.node_id]=1; if(n.ending==='true'&&n.route) save.flags[n.route+'_T_done']=1; }); Object.keys(C).forEach(k=>save.cg[k]=1); persist(); refreshTitle(); toast('엔딩·CG·DLC 해금'); });
+$('dReset')&&($('dReset').onclick=()=>{ if(confirm('저장 데이터를 초기화할까요?')){ localStorage.removeItem(SAVE_KEY); localStorage.removeItem(SLOT_KEY); location.reload(); } });
+$('dGo')&&($('dGo').onclick=()=>{ const v=$('dJump').value.trim(); const id=N[v]?v:Object.keys(N).find(k=>N[k].title===v); if(id) devStart(id); else toast('없는 노드입니다'); });
+$('dVarSave')&&($('dVarSave').onclick=()=>{ try{ run.vars=JSON.parse($('dVars').value||'{}'); toast('변수 적용'); }catch(e){ toast('JSON 형식이 올바르지 않습니다'); } });
+
+if(TITLE_BG){ const t=$('title'); const tryBg=(list)=>{ if(!list.length) return; const u=list[0], im=new Image(); im.onload=()=>{ t.style.backgroundImage=`linear-gradient(rgba(18,20,28,.6),rgba(18,20,28,.82)),url("${u}")`; t.style.backgroundSize='cover'; t.style.backgroundPosition='center'; }; im.onerror=()=>tryBg(list.slice(1)); im.src=u; }; tryBg([IMG_DIR+TITLE_BG, TITLE_BG]); }
+(async()=>{ build(await loadData()); refreshTitle(); show('title'); playBgm(TITLE_BGM); })();
+</script>
+</body>
+</html>

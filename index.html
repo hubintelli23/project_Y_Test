@@ -51,6 +51,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .tmenu button small{color:var(--tx2);font-size:13px;font-variant-numeric:tabular-nums}
 .tmenu button:hover:not(:disabled),.tmenu button:focus-visible{background:rgba(223,227,234,.05);box-shadow:inset 2px 0 0 #d9a566}
 .tmenu button:disabled{color:#7a8296;cursor:default}
+.tmenu button.demo{grid-column:1/-1}
 .tmenu button.dev{grid-column:1/-1;margin-top:16px;border-radius:var(--r);min-height:40px;font-size:13px}
 .src{position:absolute;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:12px;color:#7a8296;font-variant-numeric:tabular-nums}
 
@@ -230,6 +231,7 @@ button.jrow:hover,.jl button.ep:hover{background:rgba(223,227,234,.07)}
       <button id="bCont">이어하기 <small id="contInfo"></small></button>
     </div>
     <nav class="tmenu">
+      <button id="bDemo" class="demo">사전 테스트 버전 <small>체험판 · 약 80분</small></button>
       <button id="bGal">엔딩 도감 <small id="galInfo"></small></button>
       <button id="bDlc">후일담 DLC <small id="dlcInfo"></small></button>
       <button id="bSave">저장</button>
@@ -334,8 +336,9 @@ const EMBED = {
 
 const IMG_DIR = 'img/', CHAR_DIR = 'chars/', CG_DIR = 'cg/', BGM_DIR = 'bgm/';
 // 테스트 모드: 코드 수정 없이 키보드 ` (백틱, 1 왼쪽 키)로 켜고 끕니다. 휴대폰은 주소 끝에 ?dev=1 (끄기: ?dev=0)
+const DEMO = false;   // true 는 tools/build_demo.py 가 만드는 사전 테스트 버전에서만 (테스트 모드 사용 불가)
 let DEV_TOOLS = false;
-try{ const q=location.search.match(/[?&]dev=([01])/); if(q) localStorage.setItem('projectY.dev',q[1]); DEV_TOOLS = localStorage.getItem('projectY.dev')==='1'; }catch(e){}
+try{ const q=location.search.match(/[?&]dev=([01])/); if(q) localStorage.setItem('projectY.dev',q[1]); DEV_TOOLS = localStorage.getItem('projectY.dev')==='1'; }catch(e){} if(DEMO) DEV_TOOLS=false;
 const SAVE_KEY = 'projectY.engine.v1';
 const CSV_FILES = {nodes:'flow_nodes.csv', edges:'flow_edges.csv', scripts:'flow_scripts.csv', routes:'flow_routes.csv', cg:'flow_cg.csv',
   stats:'flow_stats.csv', actions:'flow_actions.csv', heroines:'flow_heroines.csv', freetime:'flow_freetime.csv', items:'flow_items.csv'};   // 뒤의 5개: 자유시간·스탯·상점 시스템
@@ -466,7 +469,7 @@ function parseCSV(text){
 }
 
 /* ---------- data ---------- */
-const APP_VERSION='v1.22 (2026-12-01)';   // index.html 을 바꿀 때마다 올립니다 — CHANGELOG.md 참고
+const APP_VERSION='v1.23 (2026-12-02)';   // index.html 을 바꿀 때마다 올립니다 — CHANGELOG.md 참고
 let N={}, OUT={}, S={}, R={}, C={}, EDGES=[], srcLabel='내장';
 const _ic=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={ lock:_ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'), unlock:_ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.5"/>'), check:_ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>') };   // 선 아이콘 (이모지 대신)
@@ -1213,7 +1216,18 @@ function buildJump(q=''){
 }
 
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=back);
-$('bNew').onclick=()=>carryChoose(()=>startAt('START',true));
+function confirmBox(title,msg,okText,onOk){   // 확인 · 취소 창
+  const ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(8,10,16,.82);display:flex;align-items:center;justify-content:center;padding:16px';
+  const box=document.createElement('div'); box.setAttribute('role','alertdialog'); box.style.cssText='max-width:420px;width:100%;background:var(--ink);border:1px solid var(--hair2);border-radius:var(--r2);padding:24px;color:var(--silver)';
+  box.innerHTML=`<h3 style="margin:0 0 8px;font-family:var(--serif);font-weight:500;font-size:20px">${esc(title)}</h3><p style="margin:0 0 24px;font-size:14px;line-height:1.7;color:var(--tx2)">${esc(msg)}</p><div style="display:flex;gap:8px"><button class="btn" data-x style="flex:1;min-height:44px">취소</button><button class="btn" data-ok style="flex:1;min-height:44px;background:#eef0f5;color:var(--night);border-color:#eef0f5;font-weight:500">${esc(okText)}</button></div>`;
+  ov.appendChild(box); document.body.appendChild(ov);
+  const close=()=>{ ov.remove(); document.removeEventListener('keydown',key); };
+  const key=e=>{ if(e.key==='Escape') close(); }; document.addEventListener('keydown',key);
+  box.querySelector('[data-x]').onclick=close; box.querySelector('[data-ok]').onclick=()=>{ close(); onOk(); }; box.querySelector('[data-ok]').focus();
+  ov.onclick=e=>{ if(e.target===ov) close(); };
+}
+$('bNew').onclick=()=>{ const go=()=>carryChoose(()=>startAt('START',true)); if(DEMO) go(); else confirmBox('개발 중인 게임입니다','아직 개발 중인 게임인데 실행하시겠습니까?','확인',go); };
+$('bDemo').onclick=async()=>{ try{ const r=await fetch('demo/index.html',{method:'HEAD'}); if(!r.ok) throw 0; location.href='demo/index.html'; }catch(e){ toast('사전 테스트 버전을 찾을 수 없습니다 (demo 폴더 확인)'); } };
 $('bCont').onclick=()=>{ run.vars=save.cur.vars||{}; run.hist=[]; run.log=[]; startAt(save.cur.node,false,save.cur.line||0); };
 $('bGal').onclick=()=>openPage('gallery',buildGallery);
 $('bDlc').onclick=()=>openPage('dlc',buildDlc);
@@ -1241,7 +1255,7 @@ function applyDev(){
   if(run.node&&N[run.node]) setScene(N[run.node]);
   if($('sDev')) $('sDev').textContent=DEV_TOOLS?'켜짐':'꺼짐'; if($('sDevRow')) $('sDevRow').hidden=!DEV_TOOLS;
 }
-function setDev(on){ DEV_TOOLS=on; try{ localStorage.setItem('projectY.dev',on?'1':'0'); }catch(err){} applyDev(); toast(on?'테스트 모드 켜짐 (` 또는 F2 로 끄기)':'테스트 모드 꺼짐'); }
+function setDev(on){ if(DEMO) on=false; DEV_TOOLS=on; try{ localStorage.setItem('projectY.dev',on?'1':'0'); }catch(err){} applyDev(); toast(on?'테스트 모드 켜짐 (` 또는 F2 로 끄기)':'테스트 모드 꺼짐'); }
 applyDev();
 addEventListener('keydown',e=>{
   if(e.key!=='`' && e.code!=='Backquote' && e.key!=='F2') return;
