@@ -11,6 +11,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- v1.30: Tailwind v4 (브라우저 빌드). 기존 CSS는 그대로 두고(프리플라이트 제외) 토큰만 연결 — 새 화면부터 유틸리티 클래스로 작성 -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@theme inline{
+  --color-night:var(--night); --color-ink:var(--ink); --color-ink2:var(--ink2); --color-silver:var(--silver);
+  --color-fog:var(--fog); --color-navy:var(--navy); --color-tx2:var(--tx2);
+  --color-happy:var(--happy); --color-sad:var(--sad); --color-bad:var(--bad); --color-true:var(--true);
+  --font-serif:var(--serif); --font-sans:var(--sans);
+  --radius-r:var(--r); --radius-r2:var(--r2);
+}
+</style>
 <style>
 :root{
   --night:#12141c; --ink:#1b1f2c; --ink2:#262b3b; --silver:#dfe3ea; --fog:#8d97ab; --navy:#2b3d6b;
@@ -483,7 +497,7 @@ function parseCSV(text){
 }
 
 /* ---------- data ---------- */
-const APP_VERSION='v1.29 (2026-12-17)';   // index.html 을 바꿀 때마다 올립니다 — CHANGELOG.md 참고
+const APP_VERSION='v1.30 (2026-12-17)';   // index.html 을 바꿀 때마다 올립니다 — CHANGELOG.md 참고
 let N={}, OUT={}, S={}, R={}, C={}, EDGES=[], srcLabel='내장';
 const _ic=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={ lock:_ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'), unlock:_ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.5"/>'), check:_ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>') };   // 선 아이콘 (이모지 대신)
