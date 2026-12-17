@@ -1,0 +1,162 @@
+﻿chapter_id,chapter_title,episode_no,episode_title,node_id,type,speaker,speaker_id,text,break_before,branch,route
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0001,scene,,,이현우와 강채아의 스튜디오 『0.2』 / 4월 첫째 주 토요일 오전 아홉 시,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0002,narration,,,서른두 살의 사월 아침 스튜디오 문을 열자 이상한 소리가 들렸다.,TRUE,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0003,narration,,,드르르륵 하는 낮은 진동 소리였다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0004,narration,,,소리를 따라 작업대 앞으로 가 보니 채아가 바닥에 엎드려 있었다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0005,dialogue,강채아,kang_chaea,"오빠, 나 지금 조용히 해야 돼.",,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0006,dialogue,이현우,lee_hyeonu,뭐 하는 거야.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0007,dialogue,강채아,kang_chaea,쉿.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0008,narration,,,채아가 손가락으로 입술을 눌렀다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0009,narration,,,작업대 밑에서 낡은 로봇 청소기가 벽에 부딪혀 방향을 바꾸고 있었다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0010,dialogue,이현우,lee_hyeonu,……청소기가 고장 났어?,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0011,dialogue,강채아,kang_chaea,"아니, 얘가 방금 오빠 FM2 스트랩을 먹었어.",,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0012,dialogue,이현우,lee_hyeonu,뭐?,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0013,dialogue,강채아,kang_chaea,낡은 손뜨개 스트랩 있잖아. 방금 바닥에 떨어져 있었는데.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0014,narration,,,숨이 멈췄다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0015,narration,,,나는 바닥에 엎드려 청소기 아래로 손을 뻗었다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0016,narration,,,청소기 몸체를 뒤집자 먼지통 속에 풀어진 실 한 가닥이 걸려 있었다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0017,narration,,,나는 실을 조심스럽게 당겨 꺼냈다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0018,narration,,,스트랩은 이미 올이 거의 풀린 채였지만 끊어지지는 않았다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0019,dialogue,이현우,lee_hyeonu,……다행이다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0020,dialogue,강채아,kang_chaea,다행이야?,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0021,dialogue,이현우,lee_hyeonu,응.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0022,dialogue,강채아,kang_chaea,"오빠, 그거 이제 새로 하나 사자. 내가 새로 뜰까?",,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0023,dialogue,이현우,lee_hyeonu,아니. 이게 좋아.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0024,dialogue,강채아,kang_chaea,그럼 내가 다시 꿰매 줄게.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0025,narration,,,채아가 가방에서 바늘과 실을 꺼냈다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0026,narration,,,이 사람은 서른 살이 되었는데도 아직 바늘귀에 실을 꿰는 데 한참 걸렸다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0027,narration,,,바늘귀 앞에서 눈을 모으고 혀를 조금 내민 채 몇 번을 실패한 끝에 겨우 실이 들어갔다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0028,dialogue,강채아,kang_chaea,됐다!,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0029,dialogue,이현우,lee_hyeonu,축하해.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0030,dialogue,강채아,kang_chaea,비웃지 마. 나 열여덟에 이거 뜰 때보다 훨씬 늘었어.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0031,dialogue,이현우,lee_hyeonu,열여덟이 아니라 열여섯이었지.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0032,dialogue,강채아,kang_chaea,어?,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0033,dialogue,이현우,lee_hyeonu,네가 이 스트랩 준 건 네 열여섯이었어.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0034,narration,,,채아가 눈을 깜박였다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0035,dialogue,강채아,kang_chaea,"아, 맞다. 그러네.",,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0036,dialogue,이현우,lee_hyeonu,너는 아직도 네 나이 헷갈려.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0037,dialogue,강채아,kang_chaea,오빠 나이는 안 헷갈려. 서른둘.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0038,dialogue,이현우,lee_hyeonu,…….,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0039,dialogue,강채아,kang_chaea,서른둘이면 슬슬 밥값을 해야지.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0040,dialogue,이현우,lee_hyeonu,밥값은 하고 있어.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0041,dialogue,강채아,kang_chaea,"아니, 오늘 점심 오빠가 사.",,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0042,dialogue,이현우,lee_hyeonu,또 떡볶이야?,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0043,dialogue,강채아,kang_chaea,"응, 떡볶이.",,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0044,narration,,,이 대화는 우리가 삼십 대가 되어서도 열여덟 살처럼 이어졌다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0045,narration,,,채아가 바늘을 놀리는 손끝은 여전히 서툴렀고 나는 그 서투름을 이십 센티미터 앞에서 바라보는 것이 여전히 좋았다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0046,narration,,,이 사람은 여전히 이 사람다웠다.,,,ch
+ch_dlc,후일담,1,여전히 너다운 하루,ch_dlc_ep1_0047,narration,,,오늘도 내 하루는 이 사람의 장난에서 시작되었다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0001,scene,,,서운 해바라기밭 시민 정원 / 같은 날 오후 세 시,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0002,narration,,,오후에는 해바라기밭의 시민 정원 개장 행사에 갔다.,TRUE,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0003,narration,,,입구에 걸린 현수막이 봄바람에 천천히 흔들렸다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0004,narration,,,『서운 해바라기 정원 — 누구나 쉬어 가는 곳』,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0005,narration,,,밭은 반쯤 정비되어 있었다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0006,narration,,,한쪽에는 새순이 올라오는 해바라기 구역이 있었고 다른 쪽에는 낮은 나무 데크와 벤치 몇 개가 놓여 있었다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0007,narration,,,벤치 하나에는 이름이 새겨져 있지 않았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0008,narration,,,채아가 한 번 웃으며 그 벤치를 가리켰다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0009,dialogue,강채아,kang_chaea,저거야.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0010,dialogue,이현우,lee_hyeonu,이름 없는 벤치.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0011,dialogue,강채아,kang_chaea,응. 내가 부탁한 거.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0012,narration,,,우리는 나란히 벤치에 앉았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0013,narration,,,이 벤치에서는 밭 전체가 한눈에 보였다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0014,narration,,,열네 살의 채아가 쪼그려 앉아 있던 자리가 정확히 이 벤치의 정면에 있었다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0015,narration,,,나는 말없이 그 자리를 바라보았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0016,narration,,,채아도 같은 곳을 바라보고 있었다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0017,dialogue,강채아,kang_chaea,오빠.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0018,dialogue,이현우,lee_hyeonu,응.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0019,dialogue,강채아,kang_chaea,나 아직도 가끔 그날이 생각나.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0020,dialogue,이현우,lee_hyeonu,…….,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0021,dialogue,강채아,kang_chaea,콩이가 아프던 날. 근데 이상해. 이제 그날이 슬프지 않아.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0022,dialogue,강채아,kang_chaea,그날이 내 인생에서 제일 따뜻한 날 같아.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0023,narration,,,나는 아무 말도 하지 않았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0024,narration,,,이 아이는 이 순간에도 내가 아무 말도 하지 않을 것을 알고 있었다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0025,dialogue,강채아,kang_chaea,오빠가 그때 아무 말도 안 해 줘서 다행이었어.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0026,dialogue,이현우,lee_hyeonu,…….,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0027,dialogue,강채아,kang_chaea,무슨 말을 했어도 거짓말이 됐을 텐데 오빠는 거짓말을 안 하는 사람이었잖아.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0028,dialogue,이현우,lee_hyeonu,그날 우유 말이야. 거짓말이야 하고 웃긴 했는데.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0029,dialogue,이현우,lee_hyeonu,사실 처음부터 너 주려고 산 거였어.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0030,narration,,,채아가 눈을 크게 떴다가 웃음을 터뜨렸다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0031,dialogue,강채아,kang_chaea,알아! 거짓말이라고 한 것도 거짓말인 거 알았어!,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0032,dialogue,이현우,lee_hyeonu,알고 있었어?,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0033,dialogue,강채아,kang_chaea,당연하지. 오빠 가방에서 나온 우유가 따뜻했잖아. 자기 거면 그렇게 안 데워 놔.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0034,dialogue,이현우,lee_hyeonu,…….,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0035,dialogue,강채아,kang_chaea,그날 바로 알았어. 오빠가 나한테 오려고 산 우유라는 걸.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0036,narration,,,채아가 내 어깨에 머리를 기댔다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0037,dialogue,강채아,kang_chaea,그래서 그날부터 좋아했나 봐.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0038,narration,,,이 한마디가 정원 전체에 아주 오래 맴돌았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0039,narration,,,그때 벤치 반대편 데크에서 작은 소리가 들렸다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0040,narration,,,교복을 입은 중학생 여자아이가 벤치 구석에 혼자 앉아 있었다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0041,narration,,,아이는 가방 끈을 두 손으로 꼭 쥔 채 어깨를 떨고 있었다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0042,narration,,,채아가 가만히 나를 쳐다보았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0043,narration,,,나도 채아를 쳐다보았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0044,narration,,,우리는 말없이 일어나 아이가 앉은 벤치에서 한 뼘 떨어진 자리에 앉았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0045,narration,,,이 거리는 사십 센티미터쯤이었다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0046,narration,,,채아가 가방에서 편의점 우유를 꺼내 아이 옆에 가만히 놓았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0047,narration,,,아이가 놀라 고개를 들었다가 이내 다시 숙였다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0048,narration,,,채아는 아무 말도 하지 않았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0049,narration,,,나도 아무 말도 하지 않았다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0050,narration,,,해바라기 새순 위로 오후의 햇살이 천천히 기울어 갔다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0051,narration,,,한참 뒤 아이가 우유를 집어 들고 아주 작게 말했다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0052,dialogue,아이,,……감사합니다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0053,narration,,,채아가 입가를 올려 웃었다.,,,ch
+ch_dlc,후일담,2,장난 끝에 남는 진심,ch_dlc_ep2_0054,narration,,,이 웃음은 열네 살의 아이에게서 서른 살이 되어서야 돌아온 웃음이었다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0001,scene,,,이현우와 강채아의 스튜디오 『0.2』 / 같은 날 밤 열 시,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0002,narration,,,밤의 스튜디오에는 작업대 위 스탠드 하나만 켜져 있었다.,TRUE,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0003,narration,,,나는 낡은 종이 상자를 다시 꺼내 새 칸을 하나 만들고 있었다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0004,narration,,,뚜껑에 적힌 『열여섯~스물여덟』 옆에 마커로 한 줄을 덧붙였다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0005,narration,,,『~서른둘』,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0006,narration,,,채아가 소파에 앉아 영상 편집 화면을 바라보다가 말했다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0007,dialogue,강채아,kang_chaea,"오빠, 이 상자 이름 바꿔야 해.",,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0008,dialogue,이현우,lee_hyeonu,왜.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0009,dialogue,강채아,kang_chaea,숫자가 계속 늘어나잖아.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0010,dialogue,이현우,lee_hyeonu,그럼 뭘로 바꿀까.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0011,dialogue,강채아,kang_chaea,『허락받은 날들』.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0012,dialogue,이현우,lee_hyeonu,…….,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0013,dialogue,강채아,kang_chaea,오빠 사진 뒷면에 늘 적는 거잖아.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0014,dialogue,이현우,lee_hyeonu,……좋아.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0015,narration,,,나는 뚜껑을 닦고 새 글씨를 적었다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0016,narration,,,『허락받은 날들』,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0017,narration,,,채아가 의자에서 일어나 내 곁으로 왔다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0018,narration,,,영 센티미터였다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0019,dialogue,강채아,kang_chaea,"오빠, 오늘 찍은 사진 있어?",,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0020,dialogue,이현우,lee_hyeonu,응. 정원에서 한 장.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0021,dialogue,강채아,kang_chaea,누구 찍었어?,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0022,dialogue,이현우,lee_hyeonu,아무도 안 찍었어. 벤치만.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0023,dialogue,강채아,kang_chaea,벤치?,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0024,dialogue,이현우,lee_hyeonu,아무도 앉아 있지 않은 이름 없는 벤치.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0025,narration,,,채아가 내 손에서 인화지를 받아 들고 스탠드 불빛에 비춰 보았다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0026,narration,,,빈 벤치가 흔들린 윤곽으로 찍혀 있었다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0027,narration,,,벤치 뒤로 해바라기 새순이 아주 희미하게 번져 있었다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0028,narration,,,채아가 한참 사진을 들여다보다 말했다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0029,dialogue,강채아,kang_chaea,이거 사람 없는데 사람이 있는 것 같다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0030,dialogue,이현우,lee_hyeonu,…….,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0031,dialogue,강채아,kang_chaea,오빠 찍은 거 중에 제일 좋아.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0032,dialogue,이현우,lee_hyeonu,정확하진 않지만.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0033,dialogue,강채아,kang_chaea,그래서 좋아.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0034,narration,,,채아가 사진을 상자 맨 위에 올려놓았다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0035,dialogue,강채아,kang_chaea,"오빠, 우리 다음 필름은 언제 끼워?",,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0036,dialogue,이현우,lee_hyeonu,지금.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0037,dialogue,강채아,kang_chaea,지금?,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0038,dialogue,이현우,lee_hyeonu,너도 앉아. 같이 끼우자.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0039,narration,,,나는 FM2의 뒷덮개를 열고 새 필름 한 롤을 꺼냈다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0040,narration,,,채아가 필름 끝을 잡고 나는 스풀에 걸었다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0041,narration,,,둘의 손가락이 필름 위에서 겹쳤다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0042,narration,,,이 거리는 영 센티미터였다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0043,narration,,,필름이 한 칸씩 감겨 들어가는 소리가 스튜디오 안을 낮게 채웠다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0044,narration,,,채아가 아주 작게 말했다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0045,dialogue,강채아,kang_chaea,오빠.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0046,dialogue,이현우,lee_hyeonu,응.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0047,dialogue,강채아,kang_chaea,이 필름 다 찍으면 뭐 할 거야?,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0048,dialogue,이현우,lee_hyeonu,다음 필름 끼워야지.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0049,dialogue,강채아,kang_chaea,그다음은?,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0050,dialogue,이현우,lee_hyeonu,그다음 필름.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0051,dialogue,강채아,kang_chaea,그다음은?,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0052,dialogue,이현우,lee_hyeonu,허락해 주면.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0053,narration,,,채아가 소리 내어 웃었다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0054,dialogue,강채아,kang_chaea,허락해!,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0055,narration,,,셔터를 한 번 눌렀다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0056,narration,,,찰칵.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0057,narration,,,이 소리가 스튜디오 안의 마지막 소리였다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0058,narration,,,필름의 첫 컷은 흔들렸고 두 사람의 웃음이 번진 윤곽이 거기 남아 있었다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0059,narration,,,우리의 이야기는 계속되고 있었다.,,,ch
+ch_dlc,후일담,3,우리의 이야기는 계속된다,ch_dlc_ep3_0060,narration,,,이 소리가 이어지는 한 우리의 필름은 한 번도 끝난 적이 없었다.,,,ch

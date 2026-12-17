@@ -1,0 +1,298 @@
+﻿chapter_id,chapter_title,episode_no,episode_title,node_id,type,speaker,speaker_id,text,break_before,branch,route
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0001,scene,,,카페 뷰파인더 / 5월 첫째 주 일요일 오후,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0002,narration,,,"서른 살의 오월, 점장님이 약속한 날짜를 직접 정해서 연락했다.",TRUE,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0003,narration,,,"『이번 일요일, 가게 문 닫고 암실에서.』",,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0004,narration,,,카페 뷰파인더의 문에는 ‘오늘 휴무’ 푯말이 걸려 있었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0005,narration,,,안쪽에서는 점장님이 혼자 의자를 정리하고 있었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0006,dialogue,점장,,왔냐. 둘이 같이.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0007,dialogue,서하린,seo_harin,"안녕하세요, 점장님.",,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0008,dialogue,점장,,네가 하린이구나. 현우가 하도 말해서 처음 보는 느낌이 안 나네.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0009,narration,,,하린이가 웃으며 고개를 숙였다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0010,narration,,,점장님은 카운터 아래 서랍을 열고 작은 상자를 꺼냈다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0011,narration,,,십 년 동안 인화하지 않고 간직해 온 필름 한 롤이었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0012,narration,,,점장님은 상자를 한참 쥐고 있다가 내 손에 건넸다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0013,dialogue,점장,,현우야. 열어 줘.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0014,dialogue,이현우,lee_hyeonu,제가요?,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0015,dialogue,점장,,내 손은 아직 떨려서.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0016,narration,,,나는 점장님의 얼굴을 바라보았다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0017,narration,,,점장님은 아주 조금 웃고 있었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0018,dialogue,이현우,lee_hyeonu,……떨려도 괜찮대요.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0019,dialogue,점장,,누가.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0020,dialogue,이현우,lee_hyeonu,여기 있는 사람이요.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0021,narration,,,하린이가 어깨를 으쓱였다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0022,dialogue,서하린,seo_harin,"제 말은 아니고, 이 사람이 스스로 배운 거예요.",,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0023,narration,,,점장님이 소리 없이 웃었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0024,scene,,,카페 지하 암실 / 같은 날 오후 세 시,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0025,narration,,,카페 지하에 작은 암실이 있다는 것은 오늘 처음 알았다.,TRUE,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0026,narration,,,점장님이 십 년 전에 직접 만든 공간이라고 했다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0027,narration,,,붉은 세이프라이트를 켜자 오래된 현상액 냄새가 났다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0028,narration,,,나는 릴에 필름을 감고 탱크에 넣었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0029,narration,,,하린이가 타이머를 맡았다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0030,dialogue,서하린,seo_harin,팔 분 삼십 초.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0031,dialogue,이현우,lee_hyeonu,응.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0032,narration,,,점장님은 문가에 서서 아무 말도 하지 않았다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0033,narration,,,탱크 속에서 현상액이 천천히 돌아갔다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0034,narration,,,이 팔 분이 이상하게 길었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0035,narration,,,정착을 마치고 필름을 건조대에 걸었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0036,narration,,,붉은 불빛 아래 서른여섯 컷이 차례로 떠올랐다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0037,narration,,,젊은 점장님이 카페 앞에서 웃고 있었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0038,narration,,,그 곁에서 한 여자가 카메라를 들고 서 있었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0039,narration,,,두 사람은 서로를 찍고 있었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0040,narration,,,"한 컷은 점장님이 여자를 찍은 것이었고, 다음 컷은 여자가 점장님을 찍은 것이었다.",,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0041,narration,,,이 두 컷이 번갈아 이어지고 있었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0042,dialogue,서하린,seo_harin,이 분…….,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0043,dialogue,점장,,내 아내였다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0044,narration,,,암실 안이 조용해졌다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0045,dialogue,점장,,십 년 전에 아팠다. 이 필름은 그 사람이 마지막으로 같이 찍은 거다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0046,dialogue,이현우,lee_hyeonu,…….,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0047,dialogue,점장,,인화하면 이 사람이 진짜 없다는 걸 인정하는 게 될까 봐.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0048,narration,,,점장님이 천천히 필름을 올려다보았다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0049,dialogue,점장,,근데 오늘 보니까 이 사람은 사진 속에서 계속 웃고 있네.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0050,dialogue,점장,,십 년 동안 나는 이 웃음을 안 열어 봤구나.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0051,narration,,,하린이가 조용히 점장님 곁으로 걸어가 섰다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0052,dialogue,서하린,seo_harin,"이 컷, 가장 좋아 보여요.",,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0053,narration,,,하린이가 가리킨 컷에서 점장님의 아내는 카메라를 든 점장님을 향해 활짝 웃고 있었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0054,narration,,,렌즈가 아니라 점장님을 보는 눈이었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0055,dialogue,서하린,seo_harin,사진은 찍는 사람을 사랑하는 눈빛이 남으면 좋은 사진이라고 생각해요.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0056,narration,,,점장님이 한참 말이 없다가 아주 낮게 대답했다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0057,dialogue,점장,,고맙다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0058,narration,,,점장님의 눈가가 붉었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0059,dialogue,점장,,"이 컷, 카페 벽에 걸어도 되겠지.",,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0060,dialogue,이현우,lee_hyeonu,제가 제일 크게 뽑아 드릴게요.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0061,dialogue,점장,,너무 크게는 말고.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0062,narration,,,점장님이 웃었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_h_0063,narration,,,십 년 만에 처음으로 눈이 웃음에 닿은 얼굴이었다.,,h,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0001,scene,,,카페 뷰파인더 / 5월 첫째 주 일요일 오후,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0002,narration,,,"서른 살의 오월, 나는 하린이와 함께 파리에서 짧게 귀국했다.",TRUE,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0003,narration,,,점장님이 약속한 날짜를 직접 정해서 연락한 덕분이었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0004,narration,,,"『이번 일요일, 가게 문 닫고 암실에서.』",,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0005,narration,,,카페 뷰파인더의 문에는 ‘오늘 휴무’ 푯말이 걸려 있었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0006,narration,,,안쪽에서는 점장님이 혼자 의자를 정리하고 있었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0007,dialogue,점장,,왔냐. 둘이 같이.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0008,dialogue,서하린,seo_harin,"안녕하세요, 점장님.",,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0009,dialogue,점장,,네가 하린이구나. 현우가 하도 말해서 처음 보는 느낌이 안 나네.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0010,narration,,,하린이가 웃으며 고개를 숙였다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0011,narration,,,점장님은 카운터 아래 서랍을 열고 작은 상자를 꺼냈다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0012,narration,,,십 년 동안 인화하지 않고 간직해 온 필름 한 롤이었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0013,narration,,,점장님은 상자를 한참 쥐고 있다가 내 손에 건넸다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0014,dialogue,점장,,현우야. 열어 줘.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0015,dialogue,이현우,lee_hyeonu,제가요?,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0016,dialogue,점장,,내 손은 아직 떨려서.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0017,narration,,,나는 점장님의 얼굴을 바라보았다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0018,narration,,,점장님은 아주 조금 웃고 있었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0019,dialogue,이현우,lee_hyeonu,……떨려도 괜찮대요.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0020,dialogue,점장,,누가.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0021,dialogue,이현우,lee_hyeonu,여기 있는 사람이요.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0022,narration,,,하린이가 어깨를 으쓱였다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0023,dialogue,서하린,seo_harin,"제 말은 아니고, 이 사람이 스스로 배운 거예요.",,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0024,narration,,,점장님이 소리 없이 웃었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0025,scene,,,카페 지하 암실 / 같은 날 오후 세 시,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0026,narration,,,카페 지하에 작은 암실이 있다는 것은 오늘 처음 알았다.,TRUE,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0027,narration,,,점장님이 십 년 전에 직접 만든 공간이라고 했다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0028,narration,,,붉은 세이프라이트를 켜자 오래된 현상액 냄새가 났다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0029,narration,,,나는 릴에 필름을 감고 탱크에 넣었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0030,narration,,,하린이가 타이머를 맡았다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0031,dialogue,서하린,seo_harin,팔 분 삼십 초.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0032,dialogue,이현우,lee_hyeonu,응.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0033,narration,,,점장님은 문가에 서서 아무 말도 하지 않았다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0034,narration,,,탱크 속에서 현상액이 천천히 돌아갔다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0035,narration,,,이 팔 분이 이상하게 길었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0036,narration,,,정착을 마치고 필름을 건조대에 걸었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0037,narration,,,붉은 불빛 아래 서른여섯 컷이 차례로 떠올랐다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0038,narration,,,젊은 점장님이 카페 앞에서 웃고 있었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0039,narration,,,그 곁에서 한 여자가 카메라를 들고 서 있었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0040,narration,,,두 사람은 서로를 찍고 있었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0041,narration,,,"한 컷은 점장님이 여자를 찍은 것이었고, 다음 컷은 여자가 점장님을 찍은 것이었다.",,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0042,narration,,,이 두 컷이 번갈아 이어지고 있었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0043,dialogue,서하린,seo_harin,이 분…….,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0044,dialogue,점장,,내 아내였다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0045,narration,,,암실 안이 조용해졌다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0046,dialogue,점장,,십 년 전에 아팠다. 이 필름은 그 사람이 마지막으로 같이 찍은 거다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0047,dialogue,이현우,lee_hyeonu,…….,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0048,dialogue,점장,,인화하면 이 사람이 진짜 없다는 걸 인정하는 게 될까 봐.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0049,narration,,,점장님이 천천히 필름을 올려다보았다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0050,dialogue,점장,,근데 오늘 보니까 이 사람은 사진 속에서 계속 웃고 있네.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0051,dialogue,점장,,십 년 동안 나는 이 웃음을 안 열어 봤구나.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0052,narration,,,하린이가 조용히 점장님 곁으로 걸어가 섰다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0053,dialogue,서하린,seo_harin,"이 컷, 가장 좋아 보여요.",,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0054,narration,,,하린이가 가리킨 컷에서 점장님의 아내는 카메라를 든 점장님을 향해 활짝 웃고 있었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0055,narration,,,렌즈가 아니라 점장님을 보는 눈이었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0056,dialogue,서하린,seo_harin,사진은 찍는 사람을 사랑하는 눈빛이 남으면 좋은 사진이라고 생각해요.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0057,narration,,,점장님이 한참 말이 없다가 아주 낮게 대답했다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0058,dialogue,점장,,고맙다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0059,narration,,,점장님의 눈가가 붉었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0060,dialogue,점장,,"이 컷, 카페 벽에 걸어도 되겠지.",,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0061,dialogue,이현우,lee_hyeonu,제가 제일 크게 뽑아 드릴게요.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0062,dialogue,점장,,너무 크게는 말고.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0063,narration,,,점장님이 웃었다.,,t,harin
+harin_dlc,후일담,1,오래된 필름을 꺼내며,harin_dlc_ep1_t_0064,narration,,,십 년 만에 처음으로 눈이 웃음에 닿은 얼굴이었다.,,t,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0001,scene,,,현우와 하린의 집 / 6월 어느 일요일 오전,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0002,narration,,,카메라를 한 번도 들지 않은 일요일이었다.,TRUE,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0003,narration,,,이런 날을 우리는 ‘렌즈 쉬는 날’이라고 불렀다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0004,narration,,,"하린이는 소파에 누워 책을 읽고, 나는 부엌에서 팬케이크를 뒤집고 있었다.",,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0005,dialogue,서하린,seo_harin,탄다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0006,dialogue,이현우,lee_hyeonu,안 타.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0007,dialogue,서하린,seo_harin,탄다니까.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0008,narration,,,하린이가 책을 덮고 부엌으로 걸어왔다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0009,narration,,,뒤에서 나를 지나 팬을 들여다보았다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0010,dialogue,서하린,seo_harin,보라색 연기 나는 거 같은데.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0011,dialogue,이현우,lee_hyeonu,그런 색 연기는 없어.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0012,dialogue,서하린,seo_harin,있어. 내가 병동에서 봤어.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0013,dialogue,이현우,lee_hyeonu,병동에서 뭘 태워.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0014,dialogue,서하린,seo_harin,비밀.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0015,narration,,,하린이가 팬케이크를 한 장 집어 한 입 베어 물었다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0016,dialogue,서하린,seo_harin,맛있다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0017,dialogue,이현우,lee_hyeonu,탔다며.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0018,dialogue,서하린,seo_harin,탄 부분이 제일 맛있어.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0019,narration,,,하린이가 웃으며 나에게도 한 조각을 내밀었다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0020,narration,,,입에 넣자 정말 약간 탄 맛이 났다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0021,narration,,,이 맛이 이상하게 좋았다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0022,narration,,,식탁에 앉아 팬케이크를 먹는 동안 하린이가 말했다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0023,dialogue,서하린,seo_harin,우리 저번 달에 몇 번 찍었더라.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0024,dialogue,이현우,lee_hyeonu,몇 번이 아니라 몇 장이겠지.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0025,dialogue,서하린,seo_harin,몇 장.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0026,dialogue,이현우,lee_hyeonu,오십삼 장.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0027,dialogue,서하린,seo_harin,세고 있었어?,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0028,dialogue,이현우,lee_hyeonu,응. 허락받은 거로만.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0029,dialogue,서하린,seo_harin,허락 안 받은 건?,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0030,dialogue,이현우,lee_hyeonu,일곱 장.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0031,narration,,,하린이가 눈을 동그랗게 떴다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0032,dialogue,서하린,seo_harin,너 나 몰래 찍었어?,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0033,dialogue,이현우,lee_hyeonu,아니. 네가 잠든 척하고 있을 때.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0034,dialogue,서하린,seo_harin,…….,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0035,dialogue,이현우,lee_hyeonu,허락한 것 같아서.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0036,dialogue,서하린,seo_harin,그건 허락이 아니라 몰래야.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0037,dialogue,이현우,lee_hyeonu,그래서 칠 장은 보관만 하고 안 인화했어.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0038,narration,,,하린이가 팬케이크 포크를 입에 문 채 한참 생각했다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0039,dialogue,서하린,seo_harin,……인화해.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0040,dialogue,이현우,lee_hyeonu,진짜?,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0041,dialogue,서하린,seo_harin,응. 내가 허락할게. 소급 적용.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0042,dialogue,이현우,lee_hyeonu,소급이 돼?,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0043,dialogue,서하린,seo_harin,내가 정하는 거니까.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0044,narration,,,하린이가 웃었다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0045,narration,,,우리는 둘 다 웃음을 터뜨렸다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0046,narration,,,이 대화가 칠 년 전의 우리가 들었으면 믿지 못했을 대화라는 것을 알면서.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0047,scene,,,동네 공원 / 같은 날 오후,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0048,narration,,,오후에는 둘이 동네 공원으로 산책을 나갔다.,TRUE,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0049,narration,,,카메라는 집에 두고 왔다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0050,narration,,,공원 벤치에서 하린이가 말했다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0051,dialogue,서하린,seo_harin,현우야.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0052,dialogue,이현우,lee_hyeonu,응.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0053,dialogue,서하린,seo_harin,가끔 이런 생각 해.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0054,dialogue,이현우,lee_hyeonu,뭔데.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0055,dialogue,서하린,seo_harin,만약 열여섯 살 여름에 그 사진이 안 퍼졌다면 우리는 어땠을까.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0056,narration,,,나는 한참 대답하지 못했다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0057,dialogue,이현우,lee_hyeonu,……나도 해 봤어.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0058,dialogue,서하린,seo_harin,결론은?,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0059,dialogue,이현우,lee_hyeonu,내 결론은 못 냈어. 그냥 너무 평범한 이야기가 됐을 것 같아서.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0060,dialogue,서하린,seo_harin,평범한 이야기?,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0061,dialogue,이현우,lee_hyeonu,"같은 동아리 선배 후배로 졸업하고, 서로 이름만 아는 사이로 끝났을 수도 있고.",,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0062,narration,,,하린이가 고개를 끄덕였다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0063,dialogue,서하린,seo_harin,나도 그렇게 생각해.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0064,dialogue,서하린,seo_harin,근데 이상하게 그게 더 슬프지 않아.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0065,dialogue,이현우,lee_hyeonu,…….,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0066,dialogue,서하린,seo_harin,그때 안 일어난 일이 지금 일어난 일보다 덜 아플 것 같지는 않아서.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0067,dialogue,서하린,seo_harin,아팠던 것도 전부 우리가 된 거잖아.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0068,narration,,,하린이가 하늘을 바라보았다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0069,narration,,,오월의 하늘은 눈이 시릴 만큼 맑았다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0070,dialogue,서하린,seo_harin,나는 이제 열여섯 살의 나를 안아 줄 수 있을 것 같아.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0071,dialogue,이현우,lee_hyeonu,…….,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0072,dialogue,서하린,seo_harin,‘그때 무서웠지. 지금은 괜찮아’라고.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0073,narration,,,나는 하린이의 손을 잡았다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0074,dialogue,이현우,lee_hyeonu,나도 안아 줄 수 있을까.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0075,dialogue,서하린,seo_harin,누구를.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0076,dialogue,이현우,lee_hyeonu,시험지 앞에서 셔터를 누르던 열여섯 살의 나.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0077,narration,,,하린이가 내 얼굴을 바라보았다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0078,dialogue,서하린,seo_harin,그건 내가 대신 안아 줄게.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0079,dialogue,이현우,lee_hyeonu,…….,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0080,dialogue,서하린,seo_harin,네가 그 애를 못 안아 주면 내가 안아 줄게.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0081,narration,,,눈이 뜨거워졌다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0082,narration,,,벤치 앞을 지나가던 아이가 웃으며 공을 차고 있었다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0083,narration,,,공이 굴러와 하린이의 발치에 멈추었다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0084,narration,,,하린이가 공을 주워 아이에게 돌려주었다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0085,dialogue,서하린,seo_harin,조심해서 놀아.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0086,narration,,,아이가 손을 흔들며 달려갔다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0087,narration,,,하린이가 돌아보며 웃었다.,,,harin
+harin_dlc,후일담,2,렌즈 밖의 일상,harin_dlc_ep2_0088,narration,,,이 장면은 카메라 없이 가장 선명하게 남았다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0001,scene,,,대학병원 소아병동 옥상 정원 / 7월 첫째 주 수요일,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0002,narration,,,소아병동 옥상에는 작은 정원이 있었다.,TRUE,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0003,narration,,,하린이가 환아들과 함께 가꾸던 곳이었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0004,narration,,,오늘은 내가 처음으로 이 정원에 초대받은 날이었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0005,narration,,,병원 홍보팀이 아니라 하린이의 개인 초대였다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0006,dialogue,서하린,seo_harin,여기 이 구역이 우리 반이야.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0007,narration,,,하린이가 화단 한쪽을 가리켰다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0008,narration,,,작은 팻말이 꽂혀 있었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0009,narration,,,『안개꽃반』.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0010,dialogue,이현우,lee_hyeonu,이게 뭐야.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0011,dialogue,서하린,seo_harin,아이들이 이름 붙였어. 내가 매번 받아 오는 꽃이라서.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0012,narration,,,화단에는 어린 안개꽃 모종이 줄지어 심겨 있었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0013,narration,,,오전 회진을 마친 아이들이 정원에 모여 있었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0014,narration,,,"링거 폴대를 끌고 온 아이도 있고, 휠체어에 앉은 아이도 있었다.",,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0015,narration,,,하린이가 아이들을 불렀다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0016,dialogue,서하린,seo_harin,"얘들아, 이분이 내가 말한 사진 찍는 아저씨야.",,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0017,dialogue,아이,,아저씨요?,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0018,dialogue,서하린,seo_harin,"아니, 오빠.",,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0019,narration,,,아이들이 웃음을 터뜨렸다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0020,narration,,,다섯 살쯤 된 여자아이가 나에게 다가왔다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0021,dialogue,아이,,"오빠, 사진 찍어 줘요.",,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0022,narration,,,숨이 한 번 멎었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0023,dialogue,이현우,lee_hyeonu,……정말?,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0024,dialogue,아이,,네. 근데 허락해 줄게요.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0025,narration,,,이 말에 하린이가 입을 가렸다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0026,dialogue,서하린,seo_harin,내가 가르친 거 아니야.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0027,dialogue,이현우,lee_hyeonu,…….,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0028,dialogue,서하린,seo_harin,이 애가 스스로 말한 거야.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0029,narration,,,나는 천천히 카메라를 꺼냈다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0030,narration,,,손이 떨렸다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0031,narration,,,하지만 이 떨림은 이제 두려움이 아니었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0032,dialogue,이현우,lee_hyeonu,어떻게 찍어 줄까.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0033,dialogue,아이,,꽃이랑 같이요.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0034,narration,,,아이가 안개꽃 모종 앞에 서서 두 팔을 활짝 벌렸다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0035,narration,,,뷰파인더 속에서 아이의 얼굴이 햇빛을 받고 있었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0036,narration,,,렌즈를 똑바로 쳐다보며 웃고 있었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0037,narration,,,셔터를 눌렀다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0038,narration,,,찰칵.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0039,narration,,,이 소리는 이상하게 아주 오래 귓가에 남았다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0040,narration,,,아이가 달려와 카메라 화면을 들여다보았다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0041,dialogue,아이,,"우와, 나 예쁘다.",,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0042,dialogue,이현우,lee_hyeonu,응. 예뻐.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0043,dialogue,아이,,다음에 또 찍어 줄 거예요?,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0044,dialogue,이현우,lee_hyeonu,허락해 주면.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0045,dialogue,아이,,허락해 줄게요. 계속.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0046,narration,,,하린이가 눈가를 훔쳤다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0047,scene,,,옥상 정원 / 같은 날 저녁 여섯 시,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0048,narration,,,아이들이 병실로 돌아간 뒤 정원에는 우리 둘만 남았다.,TRUE,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0049,narration,,,저녁 해가 안개꽃 모종 위로 길게 누웠다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0050,narration,,,하린이가 물뿌리개로 모종에 물을 주었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0051,narration,,,나는 옆에서 말없이 지켜보았다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0052,dialogue,서하린,seo_harin,현우야.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0053,dialogue,이현우,lee_hyeonu,응.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0054,dialogue,서하린,seo_harin,여기에 안개꽃이 다 자라면 어떻게 될 것 같아?,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0055,dialogue,이현우,lee_hyeonu,하얀 구름처럼 되겠지.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0056,dialogue,서하린,seo_harin,"맞아. 근데 그 구름, 처음에는 한 송이였어.",,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0057,narration,,,하린이가 모종 한 포기를 손끝으로 가볍게 만졌다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0058,dialogue,서하린,seo_harin,내가 처음 받은 한 송이.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0059,dialogue,서하린,seo_harin,그걸 환자분이 건네줬을 때 나는 이 꽃이 시드는 꽃이라고만 생각했어.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0060,dialogue,서하린,seo_harin,근데 지금은 이게 머무는 꽃이라는 걸 알아.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0061,dialogue,이현우,lee_hyeonu,머무는 꽃?,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0062,dialogue,서하린,seo_harin,응. 누군가 곁에 오래 머물러야 피는 꽃.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0063,narration,,,하린이가 나를 바라보았다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0064,dialogue,서하린,seo_harin,그래서 네가 이 정원에 와 준 게 좋아.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0065,dialogue,이현우,lee_hyeonu,…….,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0066,dialogue,서하린,seo_harin,여기 오래 머물러 줘.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0067,narration,,,이 말은 아주 조용하게 말해졌다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0068,narration,,,나는 하린이 곁에 서서 천천히 대답했다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0069,dialogue,이현우,lee_hyeonu,응. 머물게.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0070,dialogue,이현우,lee_hyeonu,"네 옆에, 이 정원에, 아니면 네가 가는 어디든.",,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0071,narration,,,하린이가 웃었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0072,dialogue,서하린,seo_harin,그건 약속이야.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0073,dialogue,이현우,lee_hyeonu,약속이야.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0074,narration,,,하린이가 새끼손가락을 내밀었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0075,narration,,,나는 떨리는 새끼손가락을 걸었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0076,narration,,,이 약속은 서류에도 사진에도 남지 않았다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0077,narration,,,다만 정원의 안개꽃 모종들이 저녁 바람에 아주 조금 흔들렸다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0078,dialogue,이현우,lee_hyeonu,사진은 한순간을 붙잡는 일이라고 생각했다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0079,dialogue,이현우,lee_hyeonu,하지만 이 정원에서는 한순간이 자라서 계절이 되고 있었다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0080,dialogue,이현우,lee_hyeonu,렌즈 밖의 시간도 결국 우리들의 시간이다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0081,narration,,,옥상 문 너머로 병동의 불이 하나둘 켜졌다.,,,harin
+harin_dlc,후일담,3,안개꽃이 머무는 곳,harin_dlc_ep3_0082,narration,,,하린이와 나는 나란히 서서 안개꽃 모종 위로 번지는 노을을 오래 바라보았다.,,,harin

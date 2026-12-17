@@ -1,0 +1,316 @@
+﻿chapter_id,chapter_title,episode_no,episode_title,node_id,type,speaker,speaker_id,text,break_before,branch,route
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0001,scene,,,서운대학교 벚꽃길 · 임시 서가 / 4월 둘째 주 토요일 오후,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0002,narration,,,"서른 살의 봄, 아포카 이십 주년 전시 도록이 출간되었다.",TRUE,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0003,narration,,,제목은 《눈이 없던 여섯 장》.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0004,narration,,,내가 쓴 서문이 맨 앞에 실려 있었다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0005,narration,,,오늘은 벚꽃길 한가운데에 임시 서가를 차려 놓고 도록을 나눠 주는 날이었다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0006,narration,,,성재가 긴 테이블 앞에서 도록을 쌓았다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0007,dialogue,차성재,cha_seongjae,"자, 한 부씩이다! 욕심내지 마세요!",,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0008,dialogue,이현우,lee_hyeonu,"형, 한 사람이 열 권씩 가져가는 거 말려야죠.",,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0009,dialogue,차성재,cha_seongjae,그건 그 사람이 열 사람한테 선물한다는 뜻이야.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0010,narration,,,시은 선배가 사인용 펜을 건넸다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0011,dialogue,백시은,baek_sieun,"현우 씨, 사인 부탁드려요. 줄이 길어요.",,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0012,narration,,,나는 서가 앞 의자에 앉았다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0013,narration,,,첫 번째 독자는 이십 대 초반의 여학생이었다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0014,dialogue,독자,,서문 읽었어요. ‘눈이 없다는 건 아무도 보지 않는다는 뜻이다’라는 문장요.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0015,dialogue,이현우,lee_hyeonu,"아, 네.",,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0016,dialogue,독자,,"저는 사진학과 일 학년인데, 그 문장 보고 처음으로 사람 얼굴 앞에서 카메라를 들었어요.",,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0017,narration,,,나는 펜을 쥔 손이 아주 조금 멈췄다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0018,dialogue,이현우,lee_hyeonu,……정말요?,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0019,dialogue,독자,,"네. 처음엔 눈을 못 찍겠더라고요. 근데 서문에 나온 방법대로 해 봤어요. ‘눈을 찍는 대신, 눈을 바라보는 거리부터 정하기’.",,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0020,dialogue,이현우,lee_hyeonu,그 방법을 썼어요?,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0021,dialogue,독자,,"네. 삼 미터에서 시작해서 이 미터, 일 미터.",,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0022,narration,,,눈가가 뜨거워졌다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0023,narration,,,이 방법은 내가 쓴 것이 아니었다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0024,narration,,,누군가 나에게 가르쳐 준 것을 서문에 옮겨 적었을 뿐이었다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0025,dialogue,이현우,lee_hyeonu,사진 한 장 보여 줄 수 있어요?,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0026,narration,,,독자가 휴대폰 화면을 열어 내게 보여 주었다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0027,narration,,,화면 속에는 한 친구의 얼굴이 있었다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0028,narration,,,눈을 똑바로 바라보는 사진이었다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0029,dialogue,이현우,lee_hyeonu,좋은 사진이네요.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0030,dialogue,독자,,정말요?,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0031,dialogue,이현우,lee_hyeonu,네. 눈 속에 찍는 사람이 보여요.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0032,narration,,,독자가 환하게 웃었다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0033,narration,,,나는 도록 속지에 사인을 하고 한 줄을 덧붙였다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0034,narration,,,『당신의 거리를 찾으세요.』,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0035,narration,,,독자가 도록을 가슴에 안고 인사한 뒤 돌아섰다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0036,narration,,,나는 그 뒷모습을 오래 바라보았다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0037,narration,,,성재가 어깨를 툭 쳤다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0038,dialogue,차성재,cha_seongjae,"야, 방금 거 좋았다.",,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0039,dialogue,이현우,lee_hyeonu,누구한테 배운 말이에요.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0040,dialogue,차성재,cha_seongjae,알아. 근데 네가 쓰니까 네 말이 되더라.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0041,narration,,,벚꽃잎이 한 장 도록 위에 내려앉았다.,,,sera
+sera_dlc,후일담,1,우리가 처음 만난 봄의 기록,sera_dlc_ep1_0042,narration,,,나는 그것을 털지 않고 책장을 덮었다.,,,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0001,scene,,,현우의 작업실 · 또는 현우의 집 / 4월 둘째 주 일요일 밤,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0002,narration,,,"일요일 밤, 집 안은 조용했다.",TRUE,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0003,narration,,,"누나는 거실 책상에서 마지막 원고를 퇴고하고 있었고, 나는 맞은편 책상에서 사진을 고르고 있었다.",,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0004,narration,,,이 미터 거리.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0005,narration,,,책상 사이로 라벤더 향이 흘렀다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0006,dialogue,이세라,lee_sera,현우야.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0007,dialogue,이현우,lee_hyeonu,네.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0008,dialogue,이세라,lee_sera,나 마지막 문장 썼어.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0009,dialogue,이현우,lee_hyeonu,무슨 책의 마지막 문장이요.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0010,dialogue,이세라,lee_sera,이번 에세이. 《익숙한 아침》.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0011,dialogue,이현우,lee_hyeonu,읽어도 돼요?,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0012,dialogue,이세라,lee_sera,읽어 주고 싶은데 낭독해도 돼?,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0013,dialogue,이현우,lee_hyeonu,좋아요.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0014,narration,,,누나가 원고를 들고 천천히 일어섰다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0015,narration,,,이세라: “『이 책을 쓰는 동안 나는 한 사람의 사진 속에서 가장 오래 머물렀다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0016,narration,,,"그는 나를 찍는 게 아니라, 내가 나를 보게 하는 사람이었다.",,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0017,narration,,,나는 그 눈 속에서 내가 쓰고 싶은 문장의 방향을 찾았다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0018,narration,,,그래서 이 책의 마지막 문장은 그에게 보내는 답장이다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0019,narration,,,"『너의 문장에 나의 빛을 담아, 우리는 서로의 거리를 밝혔다.』』”",,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0020,narration,,,낭독이 끝나고 누나가 원고를 내려놓았다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0021,dialogue,이세라,lee_sera,어때?,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0022,narration,,,나는 말을 잃은 채 한참 서 있다가 입을 열었다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0023,dialogue,이현우,lee_hyeonu,……제목을 바꿔야겠어요.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0024,dialogue,이세라,lee_sera,제목을?,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0025,dialogue,이현우,lee_hyeonu,《익숙한 아침》이 아니라 《너의 문장에 나의 빛을 담아》.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0026,dialogue,이세라,lee_sera,너무 길지 않아?,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0027,dialogue,이현우,lee_hyeonu,길어도 돼요. 우리 이야기잖아요.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0028,narration,,,누나가 웃음을 터뜨렸다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0029,dialogue,이세라,lee_sera,좋아. 그럼 부제로 쓰자. 《익숙한 아침 ― 너의 문장에 나의 빛을 담아》.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0030,dialogue,이현우,lee_hyeonu,완벽해요.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0031,dialogue,이세라,lee_sera,그리고 이번 책 표지 사진은 네가 찍어 줘.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0032,dialogue,이현우,lee_hyeonu,제가요?,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0033,dialogue,이세라,lee_sera,"응. 네 사진 중에서 한 장 골라도 되고, 새로 찍어도 되고.",,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0034,narration,,,나는 책상 위의 사진 더미를 뒤적였다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0035,narration,,,그러다 한 장에서 손을 멈췄다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0036,narration,,,라벤더 화분 열 개가 달빛 아래 늘어선 옥상 정원의 사진.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0037,dialogue,이현우,lee_hyeonu,이거요.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0038,dialogue,이세라,lee_sera,"아, 그거.",,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0039,dialogue,이현우,lee_hyeonu,누나가 올해 열 번째 화분을 심던 날 찍은 거예요.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0040,narration,,,누나가 사진을 받아 들고 한참 들여다보았다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0041,dialogue,이세라,lee_sera,"이 사진, 사람이 하나도 없네.",,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0042,dialogue,이현우,lee_hyeonu,없는데 가득하죠.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0043,dialogue,이세라,lee_sera,……맞아.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0044,narration,,,누나가 사진을 가슴에 안았다.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0045,dialogue,이세라,lee_sera,"이 사진을 표지로 하면, 독자들은 여기 우리가 있다는 걸 알까.",,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0046,dialogue,이현우,lee_hyeonu,몰라도 돼요. 우리만 알면 돼요.,,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_h_0047,dialogue,이세라,lee_sera,"그래, 그럼 됐다.",,h,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0001,scene,,,현우의 작업실 · 또는 현우의 집 / 4월 둘째 주 일요일 밤,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0002,narration,,,"일요일 밤, 집 안은 조용했다.",TRUE,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0003,narration,,,"누나는 거실 책상에서 마지막 원고를 퇴고하고 있었고, 나는 맞은편 책상에서 사진을 고르고 있었다.",,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0004,narration,,,이 미터 거리.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0005,narration,,,책상 사이로 라벤더 향이 흘렀다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0006,dialogue,이세라,lee_sera,현우야.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0007,dialogue,이현우,lee_hyeonu,네.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0008,dialogue,이세라,lee_sera,나 마지막 문장 썼어.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0009,dialogue,이현우,lee_hyeonu,무슨 책의 마지막 문장이요.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0010,dialogue,이세라,lee_sera,이번 에세이. 《익숙한 아침》.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0011,dialogue,이현우,lee_hyeonu,읽어도 돼요?,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0012,dialogue,이세라,lee_sera,읽어 주고 싶은데 낭독해도 돼?,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0013,dialogue,이현우,lee_hyeonu,좋아요.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0014,narration,,,누나가 원고를 들고 천천히 일어섰다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0015,narration,,,이세라: “『이 책을 쓰는 동안 나는 한 사람의 사진 속에서 가장 오래 머물렀다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0016,narration,,,"그는 나를 찍는 게 아니라, 내가 나를 보게 하는 사람이었다.",,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0017,narration,,,나는 그 눈 속에서 내가 쓰고 싶은 문장의 방향을 찾았다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0018,narration,,,그래서 이 책의 마지막 문장은 그에게 보내는 답장이다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0019,narration,,,"『너의 문장에 나의 빛을 담아, 우리는 서로의 거리를 밝혔다.』』”",,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0020,narration,,,낭독이 끝나고 누나가 원고를 내려놓았다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0021,dialogue,이세라,lee_sera,어때?,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0022,narration,,,나는 말을 잃은 채 한참 서 있다가 입을 열었다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0023,dialogue,이현우,lee_hyeonu,……제목을 바꿔야겠어요.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0024,dialogue,이세라,lee_sera,제목을?,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0025,dialogue,이현우,lee_hyeonu,《익숙한 아침》이 아니라 《너의 문장에 나의 빛을 담아》.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0026,dialogue,이세라,lee_sera,너무 길지 않아?,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0027,dialogue,이현우,lee_hyeonu,길어도 돼요. 우리 이야기잖아요.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0028,narration,,,누나가 웃음을 터뜨렸다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0029,dialogue,이세라,lee_sera,좋아. 그럼 부제로 쓰자. 《익숙한 아침 ― 너의 문장에 나의 빛을 담아》.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0030,dialogue,이현우,lee_hyeonu,완벽해요.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0031,dialogue,이세라,lee_sera,그리고 이번 책 표지 사진은 네가 찍어 줘.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0032,dialogue,이현우,lee_hyeonu,제가요?,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0033,dialogue,이세라,lee_sera,"응. 네 사진 중에서 한 장 골라도 되고, 새로 찍어도 되고.",,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0034,narration,,,나는 책상 위의 사진 더미를 뒤적였다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0035,narration,,,그러다 한 장에서 손을 멈췄다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0036,narration,,,라벤더 화분 열 개가 달빛 아래 늘어선 옥상 정원의 사진.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0037,dialogue,이현우,lee_hyeonu,이거요.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0038,dialogue,이세라,lee_sera,"아, 그거.",,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0039,dialogue,이현우,lee_hyeonu,누나가 올해 열 번째 화분을 심던 날 찍은 거예요.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0040,narration,,,누나가 사진을 받아 들고 한참 들여다보았다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0041,dialogue,이세라,lee_sera,"이 사진, 사람이 하나도 없네.",,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0042,dialogue,이현우,lee_hyeonu,없는데 가득하죠.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0043,dialogue,이세라,lee_sera,……맞아.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0044,narration,,,누나가 사진을 가슴에 안았다.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0045,dialogue,이세라,lee_sera,"이 사진을 표지로 하면, 독자들은 여기 우리가 있다는 걸 알까.",,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0046,dialogue,이현우,lee_hyeonu,몰라도 돼요. 우리만 알면 돼요.,,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_t_0047,dialogue,이세라,lee_sera,"그래, 그럼 됐다.",,t,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0001,scene,,,현우의 작업실 · 또는 현우의 집 / 4월 둘째 주 일요일 밤,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0002,narration,,,"일요일 밤, 작업실은 조용했다.",TRUE,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0003,narration,,,나는 책상 앞에서 우편 한 통을 열었다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0004,narration,,,발신지는 파리.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0005,narration,,,발신인은 이세라.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0006,narration,,,손이 떨렸다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0007,narration,,,봉투 안에는 얇은 엽서 한 장이 들어 있었다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0008,narration,,,"앞면은 센강의 밤 풍경, 뒷면에는 짧은 글이 적혀 있었다.",,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0009,narration,,,『이번 전시에 사진 한 장 보냈어. 이름만 올려도 돼. 보내지 못한 말이 있으면 이 엽서에 써서 부쳐 줘. 받을 수 있는 주소는 아래야.』,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0010,narration,,,아래에는 파리 주소가 적혀 있었다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0011,narration,,,나는 엽서를 한참 바라보다가 책상 서랍을 열었다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0012,narration,,,보내지 못한 편지 한 통이 그곳에 있었다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0013,narration,,,나는 편지를 꺼내 봉투 앞에 주소를 적었다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0014,narration,,,손이 떨려 글씨가 삐뚤어졌다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0015,narration,,,그래도 끝까지 적었다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0016,dialogue,이현우,lee_hyeonu,이번엔 부치자.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0017,dialogue,이현우,lee_hyeonu,반송되어도 괜찮다. 보내려고 했다는 사실이 중요하니까.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0018,narration,,,다음 날 아침 우체국 창구에서 직원이 물었다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0019,dialogue,직원,,파리까지요. 이 주 정도 걸려요.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0020,dialogue,이현우,lee_hyeonu,괜찮습니다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0021,narration,,,직원이 도장을 찍었다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0022,narration,,,나는 영수증을 접어 주머니에 넣고 우체국을 나섰다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_s_0023,narration,,,하늘이 맑았다.,,s,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0001,scene,,,현우의 작업실 · 또는 현우의 집 / 4월 둘째 주 일요일 밤,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0002,narration,,,"일요일 밤, 작업실은 조용했다.",TRUE,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0003,narration,,,책상 위에는 이 년 전 서점에서 산 《먼 곳의 등대》가 놓여 있었다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0004,narration,,,나는 책을 처음으로 처음부터 끝까지 다시 읽었다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0005,narration,,,마지막 장은 여전히 백지였다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0006,dialogue,이현우,lee_hyeonu,이 마지막 장에 누가 쓸 수 있을까.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0007,dialogue,이현우,lee_hyeonu,쓸 사람이 이 세상에 없다고 했는데.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0008,narration,,,나는 백지 위에 가만히 손을 얹었다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0009,narration,,,종이는 차갑고 매끈했다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0010,narration,,,펜을 꺼내 한 줄을 적어 볼까 망설였다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0011,narration,,,하지만 펜을 들자 손이 떨렸다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0012,narration,,,이 책의 마지막 장은 내가 쓸 자리가 아니었다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0013,narration,,,나는 펜을 내려놓았다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0014,narration,,,그 대신 책 속지에 연필로 아주 작은 글씨를 적었다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0015,narration,,,『이 책을 읽은 사람. 이현우.』,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0016,narration,,,이 한 줄은 누구에게도 보이지 않을 글씨였다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0017,narration,,,하지만 책 속에 영원히 남을 것이었다.,,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0018,dialogue,이현우,lee_hyeonu,"읽었다는 것, 그것이 내가 쓸 수 있는 유일한 문장이다.",,b,sera
+sera_dlc,후일담,2,너의 문장에 나의 빛을 담아,sera_dlc_ep2_b_0019,narration,,,창밖에서 가로등이 하나씩 켜지기 시작했다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0001,scene,,,서운대학교 벚꽃길 / 4월 마지막 주 일요일 해 질 녘,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0002,narration,,,"전시가 끝나고 도록 서가도 접힌 저녁, 나는 혼자 벚꽃길 끝에 서 있었다.",TRUE,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0003,narration,,,꽃잎이 길 위에 두껍게 쌓여 분홍빛 카펫처럼 보였다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0004,narration,,,바람이 불 때마다 꽃잎이 낮게 날았다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0005,narration,,,나는 가방에서 카메라를 꺼냈다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0006,narration,,,오늘은 마지막으로 한 장을 찍고 싶었다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0007,narration,,,뷰파인더 안으로 길 끝에서 걸어오는 한 사람이 들어왔다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0008,narration,,,"검은 머리, 은테 안경 없는 회색 눈, 흑청색 코트.",,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0009,narration,,,누나였다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0010,dialogue,이세라,lee_sera,또 말없이 찍으려고.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0011,dialogue,이현우,lee_hyeonu,아니요. 이번엔 허락받고 하는 공개 촬영이에요.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0012,dialogue,이세라,lee_sera,그럼 포즈 잡아야겠네.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0013,dialogue,이현우,lee_hyeonu,포즈 잡지 마요. 그냥 걸어오세요.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0014,narration,,,누나가 천천히 걸어왔다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0015,narration,,,"삼 미터, 이 미터, 일 미터.",,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0016,narration,,,나는 한 걸음도 움직이지 않은 채 숫자가 줄어드는 소리를 들었다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0017,dialogue,이세라,lee_sera,일 미터야.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0018,dialogue,이현우,lee_hyeonu,네.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0019,dialogue,이세라,lee_sera,여기서 찍을래?,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0020,dialogue,이현우,lee_hyeonu,아니요. 더 가까이에서요.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0021,narration,,,누나가 마지막 한 걸음을 더 다가왔다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0022,narration,,,거리는 영 미터가 되었다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0023,narration,,,나는 카메라를 목에 걸고 누나의 얼굴을 두 손으로 감쌌다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0024,dialogue,이현우,lee_hyeonu,이 거리에서는 카메라가 필요 없어요.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0025,dialogue,이세라,lee_sera,그럼 찍지 마.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0026,dialogue,이현우,lee_hyeonu,네.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0027,dialogue,이세라,lee_sera,대신 기억해.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0028,dialogue,이현우,lee_hyeonu,기억할게요. 평생.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0029,narration,,,누나가 웃으며 내 이마에 이마를 맞댔다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0030,narration,,,꽃잎이 두 사람 사이로 천천히 떨어졌다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0031,dialogue,이현우,lee_hyeonu,사진은 못 박는 일이라고 생각했다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0032,dialogue,이현우,lee_hyeonu,그런데 지금 이 순간은 못 박지 않아도 영원했다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0033,dialogue,이세라,lee_sera,현우야.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0034,dialogue,이현우,lee_hyeonu,네.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0035,dialogue,이세라,lee_sera,"이 이야기의 제목, 이제 정해도 될 것 같아.",,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0036,dialogue,이현우,lee_hyeonu,뭐로요.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0037,dialogue,이세라,lee_sera,"『시간의 궤적, 영원의 프레임』.",,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0038,dialogue,이현우,lee_hyeonu,누나 제목이잖아요.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0039,dialogue,이세라,lee_sera,우리 제목이야.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0040,narration,,,우리는 오래 그 거리에서 서로를 바라보았다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0041,narration,,,벚꽃길 끝으로 해가 천천히 졌다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0042,narration,,,"렌즈 뒤에 숨어 있던 소년이 마침내 나를 바라보았을 때, 나의 멈춰 있던 문장들이 비로소 다시 흐르기 시작했다.",,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_h_0043,narration,,,그 문장은 이제 책 속이 아니라 우리의 일상 속에서 이어지고 있었다.,,h,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0001,scene,,,서운대학교 벚꽃길 / 4월 마지막 주 일요일 해 질 녘,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0002,narration,,,"전시가 끝나고 도록 서가도 접힌 저녁, 나는 혼자 벚꽃길 끝에 서 있었다.",TRUE,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0003,narration,,,꽃잎이 길 위에 두껍게 쌓여 분홍빛 카펫처럼 보였다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0004,narration,,,바람이 불 때마다 꽃잎이 낮게 날았다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0005,narration,,,나는 가방에서 카메라를 꺼냈다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0006,narration,,,오늘은 마지막으로 한 장을 찍고 싶었다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0007,narration,,,뷰파인더 안으로 길 끝에서 걸어오는 한 사람이 들어왔다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0008,narration,,,"검은 머리, 은테 안경 없는 회색 눈, 흑청색 코트.",,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0009,narration,,,누나였다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0010,dialogue,이세라,lee_sera,또 말없이 찍으려고.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0011,dialogue,이현우,lee_hyeonu,아니요. 이번엔 허락받고 하는 공개 촬영이에요.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0012,dialogue,이세라,lee_sera,그럼 포즈 잡아야겠네.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0013,dialogue,이현우,lee_hyeonu,포즈 잡지 마요. 그냥 걸어오세요.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0014,narration,,,누나가 천천히 걸어왔다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0015,narration,,,"삼 미터, 이 미터, 일 미터.",,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0016,narration,,,나는 한 걸음도 움직이지 않은 채 숫자가 줄어드는 소리를 들었다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0017,dialogue,이세라,lee_sera,일 미터야.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0018,dialogue,이현우,lee_hyeonu,네.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0019,dialogue,이세라,lee_sera,여기서 찍을래?,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0020,dialogue,이현우,lee_hyeonu,아니요. 더 가까이에서요.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0021,narration,,,누나가 마지막 한 걸음을 더 다가왔다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0022,narration,,,거리는 영 미터가 되었다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0023,narration,,,나는 카메라를 목에 걸고 누나의 얼굴을 두 손으로 감쌌다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0024,dialogue,이현우,lee_hyeonu,이 거리에서는 카메라가 필요 없어요.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0025,dialogue,이세라,lee_sera,그럼 찍지 마.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0026,dialogue,이현우,lee_hyeonu,네.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0027,dialogue,이세라,lee_sera,대신 기억해.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0028,dialogue,이현우,lee_hyeonu,기억할게요. 평생.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0029,narration,,,누나가 웃으며 내 이마에 이마를 맞댔다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0030,narration,,,꽃잎이 두 사람 사이로 천천히 떨어졌다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0031,dialogue,이현우,lee_hyeonu,사진은 못 박는 일이라고 생각했다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0032,dialogue,이현우,lee_hyeonu,그런데 지금 이 순간은 못 박지 않아도 영원했다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0033,dialogue,이세라,lee_sera,현우야.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0034,dialogue,이현우,lee_hyeonu,네.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0035,dialogue,이세라,lee_sera,"이 이야기의 제목, 이제 정해도 될 것 같아.",,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0036,dialogue,이현우,lee_hyeonu,뭐로요.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0037,dialogue,이세라,lee_sera,"『시간의 궤적, 영원의 프레임』.",,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0038,dialogue,이현우,lee_hyeonu,누나 제목이잖아요.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0039,dialogue,이세라,lee_sera,우리 제목이야.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0040,narration,,,우리는 오래 그 거리에서 서로를 바라보았다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0041,narration,,,벚꽃길 끝으로 해가 천천히 졌다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0042,narration,,,"렌즈 뒤에 숨어 있던 소년이 마침내 나를 바라보았을 때, 나의 멈춰 있던 문장들이 비로소 다시 흐르기 시작했다.",,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_t_0043,narration,,,그 문장은 이제 책 속이 아니라 우리의 일상 속에서 이어지고 있었다.,,t,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0001,scene,,,서운대학교 벚꽃길 / 4월 마지막 주 일요일 해 질 녘,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0002,narration,,,"전시가 끝나고 도록 서가도 접힌 저녁, 나는 혼자 벚꽃길 끝에 서 있었다.",TRUE,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0003,narration,,,꽃잎이 길 위에 두껍게 쌓여 분홍빛 카펫처럼 보였다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0004,narration,,,바람이 불 때마다 꽃잎이 낮게 날았다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0005,narration,,,나는 가방에서 카메라를 꺼냈다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0006,narration,,,오늘은 마지막으로 한 장을 찍고 싶었다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0007,narration,,,뷰파인더 안에는 길 끝에 아무도 서 있지 않았다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0008,narration,,,꽃잎만 바람에 흩날렸다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0009,narration,,,나는 그 빈 길을 한 장 찍었다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0010,narration,,,찰칵.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0011,narration,,,이 사진에는 사람이 없었다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0012,narration,,,하지만 눈이 있었다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0013,narration,,,사진 속 길 끝 어딘가에서 누군가 나를 바라보고 있다는 느낌이 있었다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0014,narration,,,나는 카메라를 내리고 하늘을 올려다보았다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0015,dialogue,이현우,lee_hyeonu,"사진은 누군가를 못 박는 일이 아니라, 누군가를 기억하는 일이다.",,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0016,dialogue,이현우,lee_hyeonu,그 기억 안에서 우리는 아직 서로를 보고 있다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0017,narration,,,주머니 속 휴대폰이 진동했다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0018,narration,,,시은 선배의 문자였다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0019,message,백시은,baek_sieun,"현우 씨, 방금 파리에서 엽서가 왔어요. 현우 씨 앞으로예요.",,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0020,narration,,,나는 숨을 멈췄다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0021,message,이현우,lee_hyeonu,……뭐라고 쓰여 있어요?,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0022,message,백시은,baek_sieun,그냥 한 줄이에요. “편지 받았어. 고마워.”,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0023,narration,,,눈앞이 흐려졌다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0024,narration,,,나는 휴대폰을 가슴에 안은 채 한참 서 있었다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0025,narration,,,그 한 줄이면 충분했다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0026,narration,,,꽃잎이 어깨 위로 내려앉았다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0027,narration,,,이 거리는 이제 숫자로 잴 수 없는 곳이 되었다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_s_0028,narration,,,하지만 닿았다는 것만은 분명했다.,,s,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0001,scene,,,서운대학교 벚꽃길 / 4월 마지막 주 일요일 해 질 녘,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0002,narration,,,"전시가 끝나고 도록 서가도 접힌 저녁, 나는 혼자 벚꽃길 끝에 서 있었다.",TRUE,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0003,narration,,,꽃잎이 길 위에 두껍게 쌓여 분홍빛 카펫처럼 보였다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0004,narration,,,바람이 불 때마다 꽃잎이 낮게 날았다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0005,narration,,,나는 가방에서 카메라를 꺼냈다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0006,narration,,,오늘은 마지막으로 한 장을 찍고 싶었다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0007,narration,,,뷰파인더 안에는 길 끝에 낯선 사람들이 오가고 있었다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0008,narration,,,"연인, 학생, 산책하는 노인.",,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0009,narration,,,이 사람들의 눈은 모두 각자의 방향을 보고 있었다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0010,narration,,,나는 천천히 셔터를 눌렀다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0011,narration,,,찰칵.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0012,narration,,,"사진 속에는 수십 개의 눈이 있었고, 그중 어느 눈도 나를 보고 있지 않았다.",,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0013,dialogue,이현우,lee_hyeonu,이 길 위에서는 누구도 나를 보지 않는다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0014,dialogue,이현우,lee_hyeonu,하지만 그것도 괜찮다. 나는 이제 보는 사람이니까.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0015,narration,,,"오랜 시간 렌즈 뒤에 숨어 있던 소년은 이제 렌즈 앞에 서는 법을 잊었지만, 렌즈 뒤에서 사람들을 바라보는 법은 알고 있었다.",,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0016,narration,,,그것이 나에게 남은 유일한 눈이었다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0017,narration,,,나는 카메라를 가방에 넣고 길을 천천히 걸어 내려갔다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0018,narration,,,벚꽃잎이 발밑에서 소리 없이 밟혔다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0019,narration,,,"내려가는 길의 끝에서, 나는 아주 잠깐 뒤를 돌아보았다.",,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0020,narration,,,길 위에는 아무도 서 있지 않았다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0021,narration,,,하지만 꽃잎이 흩날리는 방향이 아주 조금 보랏빛으로 보였다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0022,narration,,,착각일 것이었다.,,b,sera
+sera_dlc,후일담,3,"시간의 궤적, 영원의 프레임",sera_dlc_ep3_b_0023,narration,,,그래도 나는 그 착각을 오래 기억하기로 했다.,,b,sera
